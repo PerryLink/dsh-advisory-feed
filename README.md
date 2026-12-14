@@ -1,6 +1,6 @@
 # DSH Plugin-Level CVE / Advisory / Recall Feed — v0.1 种子版
 
-> **发布状态（2026-12-15）**：GitHub https://github.com/PerryLink/dsh-advisory-feed · npm https://www.npmjs.com/package/dsh-advisory-feed（0.1.0）。本文中“未发布/未 push”是 MVP 定稿时的历史表述；发布后状态以本行为准。
+> **发布状态（2026-12-15）**：GitHub https://github.com/PerryLink/dsh-advisory-feed 已发布（tag v0.1.0）；npm https://www.npmjs.com/package/dsh-advisory-feed 尚未发布（首版 bootstrap 需要有效 npm token 或网页手动发布；OIDC 需包已存在）。本文中“未发布/未 push”是 MVP 定稿时的历史表述。
 
 
 > **快照日期：2026-12-14**（UTC；抓取时间 `2026-12-14T15:15:50.829Z`）

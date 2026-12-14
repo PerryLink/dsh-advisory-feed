@@ -1,0 +1,82 @@
+{
+  "fetched_at": "2026-12-14T15:15:50.829Z",
+  "fetched_date": "2026-12-14",
+  "feed_version": "0.1.0",
+  "tool": "cve-feed/scripts/fetch.mjs",
+  "node_version": "v24.22.3",
+  "sources": [
+    {
+      "id": "nvd",
+      "name": "NIST NVD API 2.0",
+      "endpoint": "https://services.nvd.nist.gov/rest/json/cves/2.0",
+      "queries": [
+        {
+          "name": "deepseek-harness",
+          "total_results": 7
+        },
+        {
+          "name": "deepseek harness",
+          "total_results": 7
+        },
+        {
+          "name": "deepseek",
+          "total_results": 36
+        }
+      ],
+      "direct_cves": [
+        "CVE-2026-111497"
+      ],
+      "cve_count": 15
+    },
+    {
+      "id": "ghsa",
+      "name": "GitHub Security Advisories REST API + github/advisory-database code search",
+      "endpoint": "https://api.github.com/advisories/{ghsa_id}",
+      "advisory_db": "github/advisory-database",
+      "ghsa_count": 28,
+      "discovery_queries": [
+        {
+          "query": "\"@deepseek-ai\" repo:github/advisory-database",
+          "total_count": 1,
+          "error": null
+        },
+        {
+          "query": "\"deepseek-harness\" repo:github/advisory-database",
+          "total_count": 10,
+          "error": null
+        },
+        {
+          "query": "\"dsh-\" repo:github/advisory-database",
+          "total_count": 4,
+          "error": null
+        }
+      ]
+    },
+    {
+      "id": "osv",
+      "name": "OSV API",
+      "endpoint": "https://api.osv.dev/v1/query",
+      "pinned_query_count": 9,
+      "community_packages_checked": 23,
+      "official_packages_checked": 9
+    },
+    {
+      "id": "discussions",
+      "name": "GitHub Discussions GraphQL",
+      "endpoint": "https://api.github.com/graphql",
+      "repo": "deepseek-ai/deepseek-harness",
+      "thread_count": 18,
+      "search_query": "repo:deepseek-ai/deepseek-harness security OR vulnerability OR CVE OR 漏洞 OR 安全",
+      "search_discussion_count": 3977,
+      "bodies_persisted": false
+    }
+  ],
+  "credentials": {
+    "github": {
+      "mode": "authenticated",
+      "source": "workspace:00-live/_key.mjs"
+    },
+    "nvd_api_key": false
+  },
+  "token_policy": "Credentials are loaded at runtime only. Values are never printed, echoed, or written to raw/, advisories.json, reports, or tests."
+}

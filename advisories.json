@@ -1,0 +1,3027 @@
+{
+  "schema_version": "0.1.0",
+  "feed_id": "dsh-advisory-feed",
+  "feed_version": "v0.1-seed",
+  "title": "DSH Plugin-Level CVE / Advisory / Recall Feed (v0.1 seed)",
+  "snapshot_date": "2026-12-14",
+  "generated_at": "2026-12-14T15:15:50.829Z",
+  "license": "Data: CC-BY-4.0; build/query code: MIT",
+  "disclaimer": "Public-source seed feed for DSH plugins and adjacent DSH components. It is not a security certification and makes no safe/secure conclusion: absence of an entry is not evidence that a package or version is safe. Summaries omit PoC code and unfixed exploit steps. Severity/CVSS are reproduced from public sources (NVD, GHSA, OSV, or reporter self-assessment as noted); community reports are not independently confirmed unless stated. Recall advice is advisory only; this feed performs no yanks or removals.",
+  "scope_note": "This seed feed is focused on DSH plugin-level CVE/advisory/recall data. No public plugin-specific CVE/GHSA/OSV advisory was found, so adjacent non-plugin-level entries are included and clearly marked (plugin_level: false, scope fields). See coverage and key_findings.",
+  "coverage": {
+    "total_advisories": 33,
+    "by_scope": {
+      "plugin_runtime": 1,
+      "plugin_ecosystem": 1,
+      "bundled_package": 3,
+      "host": 14,
+      "dependency": 13,
+      "runtime_dependency": 1
+    },
+    "by_kind": {
+      "cve": 14,
+      "dependency-advisory": 13,
+      "runtime-advisory": 1,
+      "community-report": 3,
+      "supply-chain-advisory": 1,
+      "design-advisory": 1
+    },
+    "by_severity": {
+      "critical": 3,
+      "high": 12,
+      "medium": 13,
+      "low": 2,
+      "unscored": 3
+    },
+    "plugin_level_entries": 2,
+    "plugin_specific_entries": 0,
+    "plugin_mechanism_entries": 2,
+    "nvd_dsh_cves_observed": 14,
+    "nvd_dsh_cves_in_feed": 14,
+    "nvd_runtime_cves_in_feed": 1,
+    "dependency_advisories": 13,
+    "discussion_reports": 5,
+    "ghsa_reviewed_for_dsh_package": [
+      "GHSA-8m2g-8cgm-3vcp"
+    ],
+    "osv_plugin_coverage": {
+      "community_packages_checked": 23,
+      "community_packages_with_advisories": 0,
+      "community_packages_with_advisories_list": [],
+      "official_packages_checked": 9,
+      "official_packages_with_advisories": 1,
+      "official_packages_with_advisories_list": [
+        {
+          "package": "@deepseek-ai/dsh-client-connection",
+          "ids": [
+            "GHSA-8m2g-8cgm-3vcp"
+          ]
+        }
+      ],
+      "note": "Package-name queries on OSV; community packages are third-party DSH plugins/ecosystem tools, official packages are @deepseek-ai/dsh-* packages."
+    },
+    "ghsa_advisory_database_discovery": {
+      "queries": [
+        {
+          "query": "\"@deepseek-ai\" repo:github/advisory-database",
+          "total_count": 1,
+          "paths": 1
+        },
+        {
+          "query": "\"deepseek-harness\" repo:github/advisory-database",
+          "total_count": 10,
+          "paths": 10
+        },
+        {
+          "query": "\"dsh-\" repo:github/advisory-database",
+          "total_count": 4,
+          "paths": 4
+        }
+      ],
+      "unique_paths": 10,
+      "reviewed_paths": 1
+    },
+    "discussion_search": {
+      "query": "repo:deepseek-ai/deepseek-harness security OR vulnerability OR CVE OR 漏洞 OR 安全",
+      "discussion_count": 3977,
+      "sampled": 50
+    },
+    "raw_snapshot": {
+      "fetched_at": "2026-12-14T15:15:50.829Z",
+      "snapshot_date": "2026-12-14",
+      "nvd_queries": [
+        {
+          "name": "deepseek-harness",
+          "total_results": 7,
+          "matched_dsh": 7
+        },
+        {
+          "name": "deepseek harness",
+          "total_results": 7,
+          "matched_dsh": 7
+        },
+        {
+          "name": "deepseek",
+          "total_results": 36,
+          "matched_dsh": 14
+        }
+      ],
+      "ghsa_records": 28,
+      "osv_pinned_queries": 9,
+      "discussion_threads": 18
+    }
+  },
+  "key_findings": [
+    "No public plugin-specific CVE, GHSA, or OSV advisory was found for any third-party DSH plugin in the 23-package community sample as of 2026-12-14. The feed therefore marks every entry with an explicit scope; none is a third-party plugin CVE.",
+    "14 NVD CVEs match DeepSeek Harness (all host/runtime-level, none third-party-plugin-specific). One of them, CVE-2026-82533, is also backed by the GitHub-reviewed package advisory GHSA-8m2g-8cgm-3vcp for official package @deepseek-ai/dsh-client-connection.",
+    "2 plugin-level entries are public DSH Discussions reports about the plugin mechanism (DSH-DISC-587 trust boundary; DSH-DISC-9977 dynamic-plugin node:vm escape). Neither has a CVE or a stated fixed version as of the snapshot.",
+    "13 dependency advisories were seeded from OSV/GHSA for packages DSH pinned or declared in DSH Discussions #10847, #15548 and #12376, plus 1 NVD-analyzed runtime CVE (CVE-2026-111497, embedded Node/Brotli; DSH Desktop 0.2.1-rc.2 reported Node 24.21.0 in #10625).",
+    "OSV returned 0 advisories for 23 community DSH plugin/ecosystem packages sampled; 1 of 9 official @deepseek-ai/dsh-* packages sampled had an advisory (GHSA-8m2g-8cgm-3vcp, which maps to CVE-2026-82533). This sample is not exhaustive.",
+    "As observed on 2026-12-14, deepseek-ai/deepseek-harness has no SECURITY.md (repository root and org .github) and GitHub private vulnerability reporting is disabled; multiple public Discussions request a private channel (#1932, #4661, #5001, #6471, #8645, #12690).",
+    "No documented plugin-level yank/recall mechanism was found; every entry has yank_available: false and recall_advice is advisory-only. DSH-DISC-14203 proposes a submit → review → publish → recall flow, and notes recall is manual today."
+  ],
+  "disclosure_process": {
+    "policy": {
+      "coordinated_disclosure_days": 90,
+      "author_response_window_days": 7,
+      "no_unfixed_exploit_details": true,
+      "no_safety_conclusion": true,
+      "recall_actions": "advisory-only; this feed performs no yanks or removals",
+      "notes": "The feed policy is 90-day coordinated disclosure with a 7-day author-response window before any public write-up; unfixed exploit details are not published; the feed never concludes that a version is safe. This policy is the feed’s own editorial policy, not an official DSH policy."
+    },
+    "observed_repo_state": {
+      "checked_at": "2026-12-14T15:15:50.829Z",
+      "security_md_root": "absent",
+      "security_md_org_github": "absent",
+      "private_vulnerability_reporting_enabled": false,
+      "public_reporting_channel_observed": "GitHub Discussions (issues/PRs are not accepted as the security intake in the reports reviewed)",
+      "evidence_discussions": [
+        {
+          "id": "DSH-DISC-1932",
+          "number": 1932,
+          "title": "发现一些DSH的安全问题，请问该通过什么渠道进行反馈？",
+          "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/1932",
+          "created_at": "2026-08-15T12:21:17Z",
+          "category": "Q&A",
+          "comments_total": 2
+        },
+        {
+          "id": "DSH-DISC-4661",
+          "number": 4661,
+          "title": "add a security reporting policy",
+          "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/4661",
+          "created_at": "2026-08-26T15:27:48Z",
+          "category": "Ideas",
+          "comments_total": 0
+        },
+        {
+          "id": "DSH-DISC-5001",
+          "number": 5001,
+          "title": "建议：添加 SECURITY.md 并启用 GitHub 私密漏洞报告功能",
+          "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/5001",
+          "created_at": "2026-08-29T07:07:37Z",
+          "category": "Ideas",
+          "comments_total": 0
+        },
+        {
+          "id": "DSH-DISC-6471",
+          "number": 6471,
+          "title": "Requesting a private disclosure channel for a security report",
+          "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/6471",
+          "created_at": "2026-09-12T17:47:57Z",
+          "category": "Ideas",
+          "comments_total": 2
+        },
+        {
+          "id": "DSH-DISC-8645",
+          "number": 8645,
+          "title": "Security Reporting in Deepseek Harness",
+          "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/8645",
+          "created_at": "2026-10-02T09:01:17Z",
+          "category": "General",
+          "comments_total": 0
+        },
+        {
+          "id": "DSH-DISC-12690",
+          "number": 12690,
+          "title": "Security contact, and a few hardening suggestions for apps that embed DSH",
+          "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/12690",
+          "created_at": "2026-11-08T21:29:26Z",
+          "category": "Ideas",
+          "comments_total": 0
+        }
+      ],
+      "api_checks": [
+        {
+          "name": "SECURITY.md (repository root)",
+          "method": "GET",
+          "path": "/repos/deepseek-ai/deepseek-harness/contents/SECURITY.md",
+          "status": 404,
+          "result": "absent"
+        },
+        {
+          "name": "SECURITY.md (deepseek-ai/.github)",
+          "method": "GET",
+          "path": "/repos/deepseek-ai/.github/contents/SECURITY.md",
+          "status": 404,
+          "result": "absent"
+        },
+        {
+          "name": "GitHub private vulnerability reporting",
+          "method": "GET",
+          "path": "/repos/deepseek-ai/deepseek-harness/private-vulnerability-reporting",
+          "status": 200,
+          "result": {
+            "enabled": false
+          }
+        }
+      ],
+      "notes": "Observed via public GitHub REST API at snapshot time; this state may change. The repo security-channel requests are public Discussions, not evidence of unfixed vulnerabilities."
+    },
+    "recall_process_evidence": [
+      {
+        "id": "DSH-DISC-14203",
+        "number": 14203,
+        "title": "Proposal: an auditable submit → review → publish flow for DSH plugins",
+        "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/14203",
+        "created_at": "2026-11-24T00:40:01Z",
+        "category": "Ideas",
+        "comments_total": 3,
+        "last_comment_at": "2026-12-06T12:21:41Z"
+      }
+    ],
+    "seed_disclosure_summary": {
+      "public_cve_entries": 15,
+      "public_ghsa_entries": 13,
+      "public_discussion_no_advisory": 3,
+      "public_design_or_supply_chain": 2,
+      "entries_with_fixed_version": 16,
+      "entries_without_fixed_version": 17
+    }
+  },
+  "methodology": {
+    "feed_version": "0.1.0",
+    "scope_classes": {
+      "plugin": "A specific third-party DSH plugin package. (0 entries in this snapshot.)",
+      "plugin_runtime": "DSH’s dynamic-plugin execution mechanism (affects plugins generally).",
+      "plugin_ecosystem": "Plugin install/trust model affecting the ecosystem.",
+      "bundled_package": "An official @deepseek-ai/* package shipped with or published by DSH; not a third-party plugin.",
+      "host": "DSH host/runtime core.",
+      "dependency": "Third-party dependency pinned/declared by DSH.",
+      "runtime_dependency": "Embedded runtime (e.g. Node.js in DSH Desktop)."
+    },
+    "plugin_level_definition": "plugin_level is true only for scope plugin, plugin_runtime, or plugin_ecosystem. Every host/bundled/dependency/runtime entry is explicitly plugin_level: false and is included only as adjacent seed data because no third-party plugin CVE was found.",
+    "discovered_date_semantics": "discovered_date is the earliest public source publication date found in the snapshot (NVD published date for CVEs, GHSA published_at for dependency advisories, or Discussion created date for community reports). It is not the private discovery date.",
+    "verification_levels": {
+      "authoritative-nvd": "Published CVE record in NVD; verification notes record NVD status (e.g. Deferred/Analyzed) and CVSS source.",
+      "authoritative-ghsa": "Published GitHub Security Advisory and/or OSV record; ranges/severity from the GHSA API/OSV.",
+      "community-reproduced": "Public DSH Discussion report with reproduction details by the reporter (or a commenter); not independently confirmed unless verification_notes say so.",
+      "community-source-reviewed": "Public DSH Discussion report with at least one additional source-level review comment; no authoritative advisory.",
+      "community-reported": "Public DSH Discussion report without recorded independent verification."
+    },
+    "date_and_range_handling": "affected_ranges are machine-readable SemVer ranges ({introduced, fixed} or {introduced, last_affected}); affected_versions is the human-readable form. commit-only and not-version-bound entries have empty affected_ranges and are reported as undecidable by version.",
+    "no_exploit_material": "Summaries, sources and notes omit PoC code, PoC links and step-by-step exploit instructions. Raw snapshots keep NVD/GHSA/OSV records (public advisories) and Discussion metadata only; full Discussion bodies are not persisted. Some public NVD/GHSA records themselves reference PoC artifacts; the feed and report do not surface or reproduce those references.",
+    "no_safety_conclusion": "The feed never concludes that a package or version is safe. Absence of an advisory in this seed snapshot is not evidence of security.",
+    "recall_semantics": "yank_available is false for all entries: no plugin-level yank/recall mechanism was found in the reviewed sources. recall_advice and replacement are recommendations only.",
+    "reproducibility": "node scripts/fetch.mjs refreshes raw/*.json; node scripts/build.mjs rebuilds advisories.json deterministically from raw + data/curation.mjs; node query.mjs report renders Markdown; node --test runs checks."
+  },
+  "limitations": [
+    "Public sources only. Zero-days, private reports, and unindexed issues are not represented.",
+    "The snapshot is dated 2026-12-14 and will go stale; re-run fetch + build and triage new findings.",
+    "All 14 DSH NVD entries are status \"Deferred\" (VulDB/VulnCheck records; CVE-2026-111497 is \"Analyzed\"); NVD has not independently analyzed the DSH entries, and several do not state a fixed version.",
+    "Some NVD records describe declared design limitations (e.g. code-mode worker; dynamic-plugin vm sandbox) and severity may be disputed.",
+    "Community reports from DSH Discussions are not independently confirmed unless verification_notes state otherwise; they have no CVE/GHSA and may be single-reporter.",
+    "Dependency exposure is based on public reports (#10847, #15548, #12376) and OSV queries; exploitability/reachability inside DSH was not independently tested by this feed.",
+    "OSV plugin coverage samples 23 community packages and 9 official packages; absence of advisories is not evidence of safety.",
+    "discovered_date is the earliest public source date, not the private discovery date.",
+    "No plugin-level yank/recall mechanism exists in the reviewed sources; recall_advice is advisory only."
+  ],
+  "sources_used": [
+    {
+      "id": "nvd",
+      "name": "NIST NVD API 2.0",
+      "endpoint": "https://services.nvd.nist.gov/rest/json/cves/2.0",
+      "queries": [
+        {
+          "name": "deepseek-harness",
+          "total_results": 7
+        },
+        {
+          "name": "deepseek harness",
+          "total_results": 7
+        },
+        {
+          "name": "deepseek",
+          "total_results": 36
+        }
+      ],
+      "direct_cves": [
+        "CVE-2026-111497"
+      ],
+      "cve_count": 15,
+      "accessed_at": "2026-12-14T15:15:50.829Z",
+      "notes": "NVD keyword queries plus direct CVE lookup; NVD raw records are stored unmodified."
+    },
+    {
+      "id": "ghsa",
+      "name": "GitHub Security Advisories REST API + github/advisory-database code search",
+      "endpoint": "https://api.github.com/advisories/{ghsa_id}",
+      "advisory_db": "github/advisory-database",
+      "ghsa_count": 28,
+      "discovery_queries": [
+        {
+          "query": "\"@deepseek-ai\" repo:github/advisory-database",
+          "total_count": 1,
+          "error": null
+        },
+        {
+          "query": "\"deepseek-harness\" repo:github/advisory-database",
+          "total_count": 10,
+          "error": null
+        },
+        {
+          "query": "\"dsh-\" repo:github/advisory-database",
+          "total_count": 4,
+          "error": null
+        }
+      ],
+      "accessed_at": "2026-12-14T15:15:50.829Z",
+      "notes": "GHSA REST records for curated IDs; github/advisory-database code search helps discover/review DSH records."
+    },
+    {
+      "id": "osv",
+      "name": "OSV API",
+      "endpoint": "https://api.osv.dev/v1/query",
+      "pinned_query_count": 9,
+      "community_packages_checked": 23,
+      "official_packages_checked": 9,
+      "accessed_at": "2026-12-14T15:15:50.829Z",
+      "notes": "Pinned dependency queries verify DSH exposure; package-name queries sample plugin coverage."
+    },
+    {
+      "id": "discussions",
+      "name": "GitHub Discussions GraphQL",
+      "endpoint": "https://api.github.com/graphql",
+      "repo": "deepseek-ai/deepseek-harness",
+      "thread_count": 18,
+      "search_query": "repo:deepseek-ai/deepseek-harness security OR vulnerability OR CVE OR 漏洞 OR 安全",
+      "search_discussion_count": 3977,
+      "bodies_persisted": false,
+      "accessed_at": "2026-12-14T15:15:50.829Z",
+      "notes": "Discussion metadata and search counts; full bodies intentionally not persisted."
+    }
+  ],
+  "advisories": [
+    {
+      "id": "DSH-DISC-587",
+      "aliases": [],
+      "kind": "design-advisory",
+      "scope": "plugin_ecosystem",
+      "plugin_level": true,
+      "target_plugin": null,
+      "title": "Third-party plugin trust boundary: in-process boot execution and no install verification",
+      "summary": "A public source-level analysis reports that third-party DSH bundles execute in the core process during boot, before runtime guards, and can rewrite security-relevant config; the install path (dsh plugin add) performs no signature/source/config-diff verification. A commenter reports independent local reproduction and a recheck on 0.2.2-rc.1. This is a plugin-ecosystem trust-model advisory, not a CVE against one plugin.",
+      "package": {
+        "name": "@deepseek-ai/dsh",
+        "ecosystem": "npm",
+        "component": "plugin install and boot trust boundary",
+        "note": "Applies to the plugin mechanism as a whole; no third-party plugin package is named in the report."
+      },
+      "affected_versions": "All tested releases from 0.1.0-rc.6 through 0.2.2-rc.1; not version-bounded (report comments say the trust model is unchanged)",
+      "affected_ranges": [],
+      "version_matching": "not-version-bound",
+      "fixed_version": null,
+      "fixed_versions": [],
+      "severity": "unscored",
+      "cvss": null,
+      "cwe": [],
+      "sources": [
+        {
+          "type": "discussion",
+          "label": "DSH Discussions #587 — [security] Third-party plugins get full config-tree write access at boot, before any runtime guard — and `dsh plugin add` does no signing/source check",
+          "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/587"
+        },
+        {
+          "type": "discussion",
+          "label": "DSH Discussions #14203 — Proposal: an auditable submit → review → publish flow for DSH plugins",
+          "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/14203"
+        }
+      ],
+      "discovered_date": "2026-08-14",
+      "verification_status": "community-reproduced",
+      "verification_notes": "Public source analysis by the reporter plus an independent reproduction comment (local, harmless PoC) and a recheck comment on 0.2.2-rc.1. No NVD CVE, GHSA, or OSV advisory was found for this report as of 2026-12-14.",
+      "disclosure_status": "public-design-advisory",
+      "disclosure_notes": "Posted publicly in DSH Discussions because the repository has no documented private reporting channel; no maintainer response is recorded in the thread metadata. No embargo was requested in the post.",
+      "vendor_response": "no-response-recorded",
+      "recall_advice": "Treat third-party DSH plugins/bundles as trusted in-process code: install only reviewed, pinned packages and review their patch/config layers before boot. There is no plugin signature/source verification in the tested releases and no plugin-level recall/yank mechanism; removal/replacement is manual (remove the package from the profile). This is a structural finding; upgrading within the tested 0.2.x line is not documented as a fix.",
+      "replacement": null,
+      "yank_available": false,
+      "related_ids": [
+        "DSH-DISC-9977",
+        "DSH-DISC-14203"
+      ],
+      "notes": "Plugin-level (ecosystem) entry, not a specific plugin CVE. The full report contains reproduction details; this feed summarizes impact without exploit steps. Related recall/review-flow proposal: DSH-DISC-14203.",
+      "provenance": {
+        "discussions": [
+          587,
+          14203
+        ]
+      }
+    },
+    {
+      "id": "DSH-DISC-9977",
+      "aliases": [],
+      "kind": "community-report",
+      "scope": "plugin_runtime",
+      "plugin_level": true,
+      "target_plugin": null,
+      "title": "Dynamic plugin node:vm sandbox escape in cordis-host-runner (reported on v0.2.1-alpha.5)",
+      "summary": "A public report describes a node:vm escape in the cordis dynamic-plugin host path (cordis-host-runner) at master @ 1517a4d / v0.2.1-alpha.5: model-supplied code evaluated in a vm context with host-realm functions could reach host-process capabilities. The reporter notes the sandbox is documented as non-containment (a declared design limitation) and that host-only dynamic packages lacked the approval applied to client halves.",
+      "package": {
+        "name": "@deepseek-ai/dsh",
+        "ecosystem": "npm",
+        "component": "packages/extensions/cordis-host-runner (dynamic plugin vm sandbox)",
+        "note": "Dynamic plugin mechanism; no third-party plugin package is named."
+      },
+      "affected_versions": "Reported on master @ 1517a4d (described as v0.2.1-alpha.5); not version-bounded; no fixed version stated",
+      "affected_ranges": [],
+      "version_matching": "not-version-bound",
+      "fixed_version": null,
+      "fixed_versions": [],
+      "severity": "unscored",
+      "cvss": null,
+      "cwe": [
+        "CWE-94"
+      ],
+      "sources": [
+        {
+          "type": "discussion",
+          "label": "DSH Discussions #9977 — DeepSeek Harness：cordis 动态插件 node:vm 沙箱逃逸导致宿主机任意代码执行",
+          "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/9977"
+        }
+      ],
+      "discovered_date": "2026-10-17",
+      "verification_status": "community-reproduced",
+      "verification_notes": "Reporter states the escape was reproduced on the reported revision and links an attachment in the thread. Only one reporter is recorded; no independent confirmation or maintainer response is recorded in the thread metadata. Reporter explicitly characterizes the vm sandbox as a documented design limitation rather than a hidden defect. No CVE assigned in the thread; CVE-2026-116367 is a separate NVD record against an earlier version.",
+      "disclosure_status": "public-discussion-no-advisory",
+      "disclosure_notes": "Public DSH Discussion; no CVE/GHSA/OSV advisory found for this report as of 2026-12-14. CVE-2026-116367 is related in file area but differs in reported version and CWE; not merged.",
+      "vendor_response": "no-response-recorded",
+      "recall_advice": "Treat the dynamic-plugin host vm path as untrusted code execution, not a containment boundary: do not give DSH host credentials or sensitive host access when dynamic plugins are enabled, and run in a disposable environment. No fixed version is stated; upgrade only after confirming an upstream fix. Advisory-only: no plugin-level yank.",
+      "replacement": null,
+      "yank_available": false,
+      "related_ids": [
+        "CVE-2026-116367",
+        "DSH-DISC-587"
+      ],
+      "notes": "Plugin-level (runtime) entry. The report includes a PoC; this feed summarizes impact and does not reproduce any exploit code or steps. CVE-2026-116367 is listed separately as a host-level NVD record (affected up to 0.1.0-rc.5).",
+      "provenance": {
+        "discussions": [
+          9977
+        ]
+      }
+    },
+    {
+      "id": "DSH-DISC-12376",
+      "aliases": [],
+      "kind": "supply-chain-advisory",
+      "scope": "bundled_package",
+      "plugin_level": false,
+      "target_plugin": null,
+      "title": "dsh-attachment-local exact-pins sharp, blocking deduplication and security updates downstream",
+      "summary": "A public report describes a supply-chain/maintenance problem in @deepseek-ai/dsh-attachment-local 0.2.2-rc.1: it exact-pins sharp 0.35.5 (a fixed version), which prevents a host that also depends on sharp from deduplicating to one native module. The report cites an enterprise registry blocking an older host sharp 0.35.3 for CVE-2026-96889 and asks for a range or peer dependency. This is not a vulnerability in the pinned 0.35.5 version.",
+      "package": {
+        "name": "@deepseek-ai/dsh-attachment-local",
+        "ecosystem": "npm",
+        "component": "published npm package (sharp dependency pin)"
+      },
+      "affected_versions": "Reported for @deepseek-ai/dsh-attachment-local 0.2.2-rc.1; affects downstream hosts that also depend on sharp != 0.35.5",
+      "affected_ranges": [],
+      "version_matching": "not-version-bound",
+      "fixed_version": null,
+      "fixed_versions": [],
+      "severity": "unscored",
+      "cvss": null,
+      "cwe": [],
+      "sources": [
+        {
+          "type": "discussion",
+          "label": "DSH Discussions #12376 — [Bug] dsh-attachment-local 把 sharp 精确锁定，下游宿主无法去重：安装期即出现两份原生模块，且会被安全网关 403 阻断",
+          "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/12376"
+        },
+        {
+          "type": "ghsa",
+          "label": "sharp advisory GHSA-wq5f-xc86-pv6w (librsvg CVE-2026-96889)",
+          "url": "https://github.com/advisories/GHSA-wq5f-xc86-pv6w"
+        }
+      ],
+      "discovered_date": "2026-11-06",
+      "verification_status": "community-reproduced",
+      "verification_notes": "Reporter provides npm-only reproduction steps (lockfile shows two sharp copies) and a registry-policy failure scenario. No independent confirmation or NVD/GHSA advisory for the pin itself; sharp advisories are tracked separately as GHSA-wq5f-xc86-pv6w and GHSA-rgj7-g3m4-5g8c.",
+      "disclosure_status": "public-supply-chain-advisory",
+      "disclosure_notes": "Public DSH Discussion / bug report; no CVE/GHSA for the pin issue. No maintainer response recorded in thread metadata.",
+      "vendor_response": "no-response-recorded",
+      "recall_advice": "Align the host and DSH copies of sharp to >= 0.35.5 (or use a package-manager override) to avoid two native modules and security-gateway failures. Upstream request: relax the exact pin to a range or peer dependency. Do not recall @deepseek-ai/dsh-attachment-local 0.2.2-rc.1 for this issue; its pinned sharp 0.35.5 is fixed. Advisory-only: no plugin-level yank.",
+      "replacement": null,
+      "yank_available": false,
+      "related_ids": [
+        "GHSA-wq5f-xc86-pv6w",
+        "GHSA-rgj7-g3m4-5g8c",
+        "CVE-2026-96889"
+      ],
+      "notes": "Non-plugin-level: bundled official package supply-chain advisory. Included because it affects downstream plugin/host installability and recall/replacement decisions.",
+      "provenance": {
+        "discussions": [
+          12376
+        ]
+      }
+    },
+    {
+      "id": "DSH-DISC-6004",
+      "aliases": [],
+      "kind": "community-report",
+      "scope": "bundled_package",
+      "plugin_level": false,
+      "target_plugin": null,
+      "title": "Path traversal in @deepseek-ai/dsh-storage-json 0.1.5-alpha.1 legacy bootstrap",
+      "summary": "A public report describes a path-traversal/arbitrary-file-write weakness (CWE-22/CWE-73) in the legacy storage migration of @deepseek-ai/dsh-storage-json 0.1.5-alpha.1: a record key influenced by a legacy file was used as a path segment without the package’s own key validation. An independent commenter reports a source-level review confirming the missing check.",
+      "package": {
+        "name": "@deepseek-ai/dsh-storage-json",
+        "ecosystem": "npm",
+        "component": "packages/storage/storage-json (bootstrapLegacyUnit)"
+      },
+      "affected_versions": "0.1.5-alpha.1 and possibly earlier (reporter; no fixed version stated as of report date)",
+      "affected_ranges": [
+        {
+          "introduced": "0.0.0",
+          "last_affected": "0.1.5-alpha.1"
+        }
+      ],
+      "version_matching": "semver",
+      "fixed_version": null,
+      "fixed_versions": [],
+      "severity": "medium",
+      "cvss": {
+        "version": "3.1",
+        "score": 5.5,
+        "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:H/A:N",
+        "source": "reporter self-assessed in DSH Discussions #6004",
+        "v4": {
+          "score": 5.1,
+          "vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:L/UI:N/VC:N/VI:H/VA:N/SC:N/SI:N/SA:N"
+        }
+      },
+      "cwe": [
+        "CWE-22",
+        "CWE-73"
+      ],
+      "sources": [
+        {
+          "type": "discussion",
+          "label": "DSH Discussions #6004 — [Security]Path traversal / arbitrary file write in `@deepseek-ai/dsh-storage-json` 0.1.5-alpha.1 legacy bootstrap (unvalidated record key)",
+          "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/6004"
+        }
+      ],
+      "discovered_date": "2026-09-09",
+      "verification_status": "community-source-reviewed",
+      "verification_notes": "Reporter analysis plus an independent commenter claiming a line-by-line source review at master 5dda764 / 0.1.5-alpha.1 and confirming the vulnerability. No NVD CVE, GHSA, or OSV advisory was found for this report as of 2026-12-14; no vendor fix is recorded in the thread metadata.",
+      "disclosure_status": "public-discussion-no-advisory",
+      "disclosure_notes": "Public DSH Discussion; no CVE/GHSA/OSV advisory found as of 2026-12-14. No maintainer response is recorded in the thread metadata.",
+      "vendor_response": "no-response-recorded",
+      "recall_advice": "No fixed version is stated as of the report. Upgrade @deepseek-ai/dsh-storage-json beyond 0.1.5-alpha.1 only after confirming an upstream fix; avoid migrating legacy per-record storage from untrusted sources. Advisory-only: no plugin-level yank.",
+      "replacement": null,
+      "yank_available": false,
+      "notes": "Non-plugin-level: bundled official package. No CVE/GHSA/OSV record found; listed as a public-source community report.",
+      "provenance": {
+        "discussions": [
+          6004
+        ]
+      }
+    },
+    {
+      "id": "CVE-2026-82533",
+      "aliases": [
+        "GHSA-8m2g-8cgm-3vcp"
+      ],
+      "kind": "cve",
+      "scope": "bundled_package",
+      "plugin_level": false,
+      "target_plugin": null,
+      "title": "DeepSeek Harness local control-plane authentication bypass (Host header)",
+      "summary": "Authentication bypass in the DSH local agent-control HTTP API: on the default configuration a confined tool process can reach the loopback API without credentials, and an exposed port widens the impact. A vendor fix commit and release are referenced; fixed in 0.1.2-alpha.1.",
+      "package": {
+        "name": "@deepseek-ai/dsh",
+        "ecosystem": "npm",
+        "component": "packages/client/connection",
+        "published_packages": [
+          "@deepseek-ai/dsh-client-connection"
+        ],
+        "note": "GitHub-reviewed GHSA-8m2g-8cgm-3vcp publishes the npm range against @deepseek-ai/dsh-client-connection."
+      },
+      "affected_versions": "< 0.1.2-alpha.1 (all releases before 0.1.2-alpha.1)",
+      "affected_ranges": [
+        {
+          "introduced": "0.0.0",
+          "fixed": "0.1.2-alpha.1"
+        }
+      ],
+      "version_matching": "semver",
+      "fixed_version": "0.1.2-alpha.1",
+      "fixed_versions": [
+        "0.1.2-alpha.1"
+      ],
+      "severity": "critical",
+      "cvss": {
+        "version": "3.1",
+        "score": 9.6,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:H/A:H",
+        "source": "disclosure@vulncheck.com (secondary)",
+        "v4": {
+          "score": 9.4,
+          "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X"
+        }
+      },
+      "cwe": [
+        "CWE-807"
+      ],
+      "sources": [
+        {
+          "type": "nvd",
+          "label": "NVD — CVE-2026-82533",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-82533"
+        },
+        {
+          "type": "ghsa",
+          "label": "GitHub Advisory — GHSA-8m2g-8cgm-3vcp",
+          "url": "https://github.com/advisories/GHSA-8m2g-8cgm-3vcp"
+        },
+        {
+          "type": "osv",
+          "label": "OSV — GHSA-8m2g-8cgm-3vcp",
+          "url": "https://osv.dev/vulnerability/GHSA-8m2g-8cgm-3vcp"
+        },
+        {
+          "type": "vendor-release",
+          "label": "DSH release dsh-v0.1.2-alpha.1",
+          "url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.1.2-alpha.1"
+        },
+        {
+          "type": "vendor-commit",
+          "label": "Vendor fix commit 3e24087",
+          "url": "https://github.com/deepseek-ai/deepseek-harness/commit/3e24087bfaeabe40b58ba2f7b936895b8f93fe27"
+        }
+      ],
+      "discovered_date": "2026-09-08",
+      "verification_status": "authoritative-nvd",
+      "verification_notes": "NVD record published 2026-09-08 (status: Deferred); corroborated by GitHub-reviewed GHSA-8m2g-8cgm-3vcp with an npm package range and by OSV. Primary CVSS is NVD v3.1 (9.6, secondary source disclosure@vulncheck.com); NVD v4.0 (9.4) is also recorded.",
+      "disclosure_status": "public-cve",
+      "disclosure_notes": "Public CVE and GitHub-reviewed GHSA; NVD references the fix commit 3e24087 and the dsh-v0.1.2-alpha.1 release.",
+      "vendor_response": "fix-referenced",
+      "recall_advice": "Upgrade @deepseek-ai/dsh (and @deepseek-ai/dsh-client-connection) to >= 0.1.2-alpha.1. Do not expose the local control-plane port through tunnels, SSH forwards, or reverse proxies. Advisory-only: no plugin-level yank/recall mechanism is available.",
+      "replacement": null,
+      "yank_available": false,
+      "notes": "Non-plugin-level: bundled official DSH package / host control plane. This is the only NVD DSH CVE with a package-version range in a GitHub-reviewed GHSA.",
+      "provenance": {
+        "nvd": "CVE-2026-82533",
+        "ghsa": [
+          "GHSA-8m2g-8cgm-3vcp"
+        ],
+        "discussions": []
+      }
+    },
+    {
+      "id": "CVE-2026-150619",
+      "aliases": [
+        "GHSA-pcwh-62r9-5qxh"
+      ],
+      "kind": "cve",
+      "scope": "host",
+      "plugin_level": false,
+      "target_plugin": null,
+      "title": "DSH macOS Seatbelt profile information disclosure (up to 0.2.3-alpha.4)",
+      "summary": "NVD/VulDB report information disclosure via seatbeltProfileArgs in the sandbox-local profiles up to 0.2.3-alpha.4. Public report DSH-DISC-13799 describes a sandboxed tool process reading the parent DSH environment (provider keys) on macOS. No fixed version is named.",
+      "package": {
+        "name": "@deepseek-ai/dsh",
+        "ecosystem": "npm",
+        "component": "packages/sandbox/sandbox-local/src/profiles.ts"
+      },
+      "affected_versions": "<= 0.2.3-alpha.4 (NVD: up to 0.2.3-alpha.4)",
+      "affected_ranges": [
+        {
+          "introduced": "0.0.0",
+          "last_affected": "0.2.3-alpha.4"
+        }
+      ],
+      "version_matching": "semver",
+      "fixed_version": null,
+      "fixed_versions": [],
+      "severity": "medium",
+      "cvss": {
+        "version": "3.1",
+        "score": 4.3,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:N/A:N",
+        "source": "cna@vuldb.com (primary)",
+        "v4": {
+          "score": 2.1,
+          "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N/E:P/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X"
+        }
+      },
+      "cwe": [
+        "CWE-200",
+        "CWE-284"
+      ],
+      "sources": [
+        {
+          "type": "nvd",
+          "label": "NVD — CVE-2026-150619",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-150619"
+        },
+        {
+          "type": "ghsa",
+          "label": "GitHub Advisory — GHSA-pcwh-62r9-5qxh",
+          "url": "https://github.com/advisories/GHSA-pcwh-62r9-5qxh"
+        },
+        {
+          "type": "discussion",
+          "label": "DSH Discussions #13799 — [Security] Sandboxed tool process can read the dsh parent environment (provider keys), bypassing env scrubbing",
+          "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/13799"
+        }
+      ],
+      "discovered_date": "2026-12-13",
+      "verification_status": "authoritative-nvd",
+      "verification_notes": "NVD record published 2026-12-13 (status: Deferred); GHSA-pcwh-62r9-5qxh mirrors the record. Primary CVSS is v3.1 (4.3, medium, VulDB primary); NVD v4.0 (2.1, low) is also recorded. NVD references DSH Discussions #13799 and says the vendor was contacted early (no outcome stated).",
+      "disclosure_status": "public-cve",
+      "disclosure_notes": "Public CVE and public DSH Discussion #13799; NVD status Deferred.",
+      "vendor_response": "contacted-response-unknown",
+      "recall_advice": "No fixed version is stated. Upgrade after confirming an upstream fix; on macOS do not rely on workspace-write to protect parent-process environment secrets. Advisory-only: no plugin-level yank.",
+      "replacement": null,
+      "yank_available": false,
+      "notes": "Non-plugin-level (host sandbox on macOS).",
+      "provenance": {
+        "nvd": "CVE-2026-150619",
+        "ghsa": [
+          "GHSA-pcwh-62r9-5qxh"
+        ],
+        "discussions": [
+          13799
+        ]
+      }
+    },
+    {
+      "id": "DSH-DISC-14801",
+      "aliases": [],
+      "kind": "community-report",
+      "scope": "host",
+      "plugin_level": false,
+      "target_plugin": null,
+      "title": "workspace-write sandbox escape via hardlink aliasing (reported 0.2.2-rc.5 / 0.2.3-alpha.3)",
+      "summary": "A public report describes a workspace-write sandbox escape via hardlink aliasing (CWE-59/CWE-693): writes through a hardlink inside the workspace can modify inodes outside it, and the sandbox still reports enforcement. The reporter tested 0.2.2-rc.5 and 0.2.3-alpha.3 and self-assigned CVSS 3.1 5.9; no fixed version is stated.",
+      "package": {
+        "name": "@deepseek-ai/dsh",
+        "ecosystem": "npm",
+        "component": "packages/sandbox/sandbox-local"
+      },
+      "affected_versions": "Reported tested on 0.2.2-rc.5 and 0.2.3-alpha.3; reporter assumes earlier 0.2.x affected. No fixed version stated.",
+      "affected_ranges": [
+        {
+          "introduced": "0.2.0-0",
+          "last_affected": "0.2.3-alpha.3"
+        }
+      ],
+      "version_matching": "semver",
+      "fixed_version": null,
+      "fixed_versions": [],
+      "severity": "medium",
+      "cvss": {
+        "version": "3.1",
+        "score": 5.9,
+        "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:R/S:C/C:N/I:H/A:N",
+        "source": "reporter self-assessed in DSH Discussions #14801"
+      },
+      "cwe": [
+        "CWE-59",
+        "CWE-693"
+      ],
+      "sources": [
+        {
+          "type": "discussion",
+          "label": "DSH Discussions #14801 — Security report: workspace-write sandbox escape via hardlink aliasing (0.2.3-alpha.3)",
+          "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/14801"
+        }
+      ],
+      "discovered_date": "2026-12-03",
+      "verification_status": "community-reproduced",
+      "verification_notes": "Reporter provides reproduction details and request logs; no independent confirmation or maintainer response recorded in thread metadata. No NVD CVE, GHSA, or OSV advisory found for this report as of 2026-12-14.",
+      "disclosure_status": "public-discussion-no-advisory",
+      "disclosure_notes": "Public DSH Discussion; no CVE/GHSA/OSV advisory found as of 2026-12-14. No maintainer response recorded.",
+      "vendor_response": "no-response-recorded",
+      "recall_advice": "No fixed version is stated. Upgrade to a release newer than 0.2.3-alpha.3 only after confirming an upstream fix; avoid untrusted hardlinks in workspaces and do not treat workspace-write as a hard boundary against hardlink aliasing. Advisory-only: no plugin-level yank.",
+      "replacement": null,
+      "yank_available": false,
+      "notes": "Non-plugin-level host sandbox report. The report links a PoC repository; this feed does not link or reproduce it. Range start 0.2.0-0 reflects the reporter’s statement that earlier 0.2.x is assumed affected; only 0.2.2-rc.5 and 0.2.3-alpha.3 were tested.",
+      "provenance": {
+        "discussions": [
+          14801
+        ]
+      }
+    },
+    {
+      "id": "CVE-2026-142226",
+      "aliases": [
+        "GHSA-57f4-hq9x-xg3f"
+      ],
+      "kind": "cve",
+      "scope": "host",
+      "plugin_level": false,
+      "target_plugin": null,
+      "title": "DSH experimental inspector RCE via unauthenticated CDP WebSocket (through 0.2.3-alpha.3)",
+      "summary": "NVD/VulnCheck report RCE in the experimental inspector through 0.2.3-alpha.3: local processes or malicious web pages can reach an unauthenticated CDP WebSocket and execute code in the host Node.js process. No fixed version is named.",
+      "package": {
+        "name": "@deepseek-ai/dsh",
+        "ecosystem": "npm",
+        "component": "packages/experimental/inspector"
+      },
+      "affected_versions": "<= 0.2.3-alpha.3 (NVD: through 0.2.3-alpha.3)",
+      "affected_ranges": [
+        {
+          "introduced": "0.0.0",
+          "last_affected": "0.2.3-alpha.3"
+        }
+      ],
+      "version_matching": "semver",
+      "fixed_version": null,
+      "fixed_versions": [],
+      "severity": "high",
+      "cvss": {
+        "version": "3.1",
+        "score": 7.5,
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H",
+        "source": "disclosure@vulncheck.com (secondary)",
+        "v4": {
+          "score": 7.7,
+          "vector": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X"
+        }
+      },
+      "cwe": [
+        "CWE-1385"
+      ],
+      "sources": [
+        {
+          "type": "nvd",
+          "label": "NVD — CVE-2026-142226",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142226"
+        },
+        {
+          "type": "ghsa",
+          "label": "GitHub Advisory — GHSA-57f4-hq9x-xg3f",
+          "url": "https://github.com/advisories/GHSA-57f4-hq9x-xg3f"
+        }
+      ],
+      "discovered_date": "2026-12-02",
+      "verification_status": "authoritative-nvd",
+      "verification_notes": "NVD record published 2026-12-02 (status: Deferred); GHSA-57f4-hq9x-xg3f mirrors the record. Primary CVSS is v3.1 (7.5, high, NVD secondary source disclosure@vulncheck.com); NVD v4.0 (7.7, high) is also recorded. No fixed version is named in the sources.",
+      "disclosure_status": "public-cve",
+      "disclosure_notes": "Public CVE (VulnCheck); NVD status Deferred; no fixed version named. No vendor-response outcome is stated in NVD.",
+      "vendor_response": "unknown",
+      "recall_advice": "Avoid exposing the experimental inspector; upgrade to a release newer than 0.2.3-alpha.3 only after confirming the fix (no fixed version is named). Advisory-only: no plugin-level yank.",
+      "replacement": null,
+      "yank_available": false,
+      "notes": "Non-plugin-level (experimental host inspector).",
+      "provenance": {
+        "nvd": "CVE-2026-142226",
+        "ghsa": [
+          "GHSA-57f4-hq9x-xg3f"
+        ],
+        "discussions": []
+      }
+    },
+    {
+      "id": "CVE-2026-82033",
+      "aliases": [
+        "GHSA-h3m7-c9pq-7995"
+      ],
+      "kind": "cve",
+      "scope": "host",
+      "plugin_level": false,
+      "target_plugin": null,
+      "title": "DSH web profile HTTP/WebSocket RPC missing authentication",
+      "summary": "Missing authentication in the DSH web profile HTTP and WebSocket RPC control plane prior to 0.1.2-alpha.2 allows a local process to reach unauthenticated session RPC methods. A vendor fix commit and release are referenced.",
+      "package": {
+        "name": "@deepseek-ai/dsh",
+        "ecosystem": "npm",
+        "component": "web profile HTTP/WebSocket RPC control plane"
+      },
+      "affected_versions": "< 0.1.2-alpha.2 (prior to 0.1.2-alpha.2)",
+      "affected_ranges": [
+        {
+          "introduced": "0.0.0",
+          "fixed": "0.1.2-alpha.2"
+        }
+      ],
+      "version_matching": "semver",
+      "fixed_version": "0.1.2-alpha.2",
+      "fixed_versions": [
+        "0.1.2-alpha.2"
+      ],
+      "severity": "high",
+      "cvss": {
+        "version": "3.1",
+        "score": 8.4,
+        "vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "source": "disclosure@vulncheck.com (secondary)",
+        "v4": {
+          "score": 8.6,
+          "vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X"
+        }
+      },
+      "cwe": [
+        "CWE-306"
+      ],
+      "sources": [
+        {
+          "type": "nvd",
+          "label": "NVD — CVE-2026-82033",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-82033"
+        },
+        {
+          "type": "ghsa",
+          "label": "GitHub Advisory — GHSA-h3m7-c9pq-7995",
+          "url": "https://github.com/advisories/GHSA-h3m7-c9pq-7995"
+        },
+        {
+          "type": "vendor-release",
+          "label": "DSH release dsh-v0.1.2-alpha.2",
+          "url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.1.2-alpha.2"
+        },
+        {
+          "type": "vendor-commit",
+          "label": "Vendor fix commit 3e24087",
+          "url": "https://github.com/deepseek-ai/deepseek-harness/commit/3e24087bfaeabe40b58ba2f7b936895b8f93fe27"
+        }
+      ],
+      "discovered_date": "2026-11-04",
+      "verification_status": "authoritative-nvd",
+      "verification_notes": "NVD record published 2026-11-04 (status: Deferred); NVD references the fix commit 3e24087 and the dsh-v0.1.2-alpha.2 release. GHSA-h3m7-c9pq-7995 mirrors the record. Primary CVSS is NVD v3.1 (8.4, secondary source disclosure@vulncheck.com); NVD v4.0 (8.6) is also recorded.",
+      "disclosure_status": "public-cve",
+      "disclosure_notes": "Public CVE; NVD references the vendor fix commit and release. No SECURITY.md or private reporting channel was available (see disclosure_process).",
+      "vendor_response": "fix-referenced",
+      "recall_advice": "Upgrade to >= 0.1.2-alpha.2. Treat the local RPC control plane as sensitive and do not rely on loopback binding as authentication. Advisory-only: no plugin-level yank.",
+      "replacement": null,
+      "yank_available": false,
+      "notes": "Non-plugin-level (host RPC control plane).",
+      "provenance": {
+        "nvd": "CVE-2026-82033",
+        "ghsa": [
+          "GHSA-h3m7-c9pq-7995"
+        ],
+        "discussions": []
+      }
+    },
+    {
+      "id": "CVE-2026-116367",
+      "aliases": [
+        "GHSA-87qr-qp63-3pcq"
+      ],
+      "kind": "cve",
+      "scope": "host",
+      "plugin_level": false,
+      "target_plugin": null,
+      "title": "DSH cordis-host-runner sandbox createContext issue (up to 0.1.0-rc.5)",
+      "summary": "NVD/VulDB report a sandbox issue in packages/extensions/cordis-host-runner/src/sandbox.ts (createContext) up to 0.1.0-rc.5. A separate public report, DSH-DISC-9977, describes a node:vm escape in the dynamic plugin host path at a later version.",
+      "package": {
+        "name": "@deepseek-ai/dsh",
+        "ecosystem": "npm",
+        "component": "packages/extensions/cordis-host-runner/src/sandbox.ts"
+      },
+      "affected_versions": "<= 0.1.0-rc.5 (NVD: up to 0.1.0-rc.5)",
+      "affected_ranges": [
+        {
+          "introduced": "0.0.0",
+          "last_affected": "0.1.0-rc.5"
+        }
+      ],
+      "version_matching": "semver",
+      "fixed_version": null,
+      "fixed_versions": [],
+      "severity": "medium",
+      "cvss": {
+        "version": "3.1",
+        "score": 6.3,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:L",
+        "source": "cna@vuldb.com (secondary)",
+        "v4": {
+          "score": 5.3,
+          "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:L/VI:L/VA:L/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X"
+        }
+      },
+      "cwe": [
+        "CWE-264",
+        "CWE-265"
+      ],
+      "sources": [
+        {
+          "type": "nvd",
+          "label": "NVD — CVE-2026-116367",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-116367"
+        },
+        {
+          "type": "ghsa",
+          "label": "GitHub Advisory — GHSA-87qr-qp63-3pcq",
+          "url": "https://github.com/advisories/GHSA-87qr-qp63-3pcq"
+        }
+      ],
+      "discovered_date": "2026-10-26",
+      "verification_status": "authoritative-nvd",
+      "verification_notes": "NVD record published 2026-10-26 (status: Deferred); GHSA-87qr-qp63-3pcq mirrors the record. Primary CVSS is v3.1 (6.3, medium, VulDB secondary); NVD v4.0 (5.3, medium) is also recorded. NVD description states the vendor did not respond.",
+      "disclosure_status": "public-cve",
+      "disclosure_notes": "Public CVE via VulDB; NVD status Deferred; vendor non-response stated in the record.",
+      "vendor_response": "no-response-reported",
+      "recall_advice": "No fixed version is stated. Upgrade after confirming an upstream fix; do not treat the dynamic plugin vm sandbox as a containment boundary (see DSH-DISC-9977). Advisory-only: no plugin-level yank.",
+      "replacement": null,
+      "yank_available": false,
+      "related_ids": [
+        "DSH-DISC-9977"
+      ],
+      "notes": "Non-plugin-level CVE record. Related to plugin runtime, but reported against a different version/CWE than DSH-DISC-9977; not merged.",
+      "provenance": {
+        "nvd": "CVE-2026-116367",
+        "ghsa": [
+          "GHSA-87qr-qp63-3pcq"
+        ],
+        "discussions": []
+      }
+    },
+    {
+      "id": "CVE-2026-116368",
+      "aliases": [
+        "GHSA-4m7q-ghvx-6vx5"
+      ],
+      "kind": "cve",
+      "scope": "host",
+      "plugin_level": false,
+      "target_plugin": null,
+      "title": "DSH browser-auth improper authorization (up to 0.2.0-rc.2)",
+      "summary": "NVD/VulDB report improper authorization in browser auth (packages/client/connection/src/browser-auth.ts) in DSH up to 0.2.0-rc.2; high severity per NVD CVSS v3.1.",
+      "package": {
+        "name": "@deepseek-ai/dsh",
+        "ecosystem": "npm",
+        "component": "packages/client/connection (browser-auth)"
+      },
+      "affected_versions": "<= 0.2.0-rc.2 (NVD: up to 0.2.0-rc.2)",
+      "affected_ranges": [
+        {
+          "introduced": "0.0.0",
+          "last_affected": "0.2.0-rc.2"
+        }
+      ],
+      "version_matching": "semver",
+      "fixed_version": null,
+      "fixed_versions": [],
+      "severity": "high",
+      "cvss": {
+        "version": "3.1",
+        "score": 7.3,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:L",
+        "source": "cna@vuldb.com (secondary)",
+        "v4": {
+          "score": 6.9,
+          "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:L/VA:L/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X"
+        }
+      },
+      "cwe": [
+        "CWE-266",
+        "CWE-285"
+      ],
+      "sources": [
+        {
+          "type": "nvd",
+          "label": "NVD — CVE-2026-116368",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-116368"
+        },
+        {
+          "type": "ghsa",
+          "label": "GitHub Advisory — GHSA-4m7q-ghvx-6vx5",
+          "url": "https://github.com/advisories/GHSA-4m7q-ghvx-6vx5"
+        }
+      ],
+      "discovered_date": "2026-10-26",
+      "verification_status": "authoritative-nvd",
+      "verification_notes": "NVD record published 2026-10-26 (status: Deferred); GHSA-4m7q-ghvx-6vx5 mirrors the record. Primary CVSS is v3.1 (7.3, high, VulDB secondary); NVD v4.0 (6.9, medium) is also recorded. NVD description states the vendor did not respond.",
+      "disclosure_status": "public-cve",
+      "disclosure_notes": "Public CVE via VulDB; NVD status Deferred; vendor non-response stated in the record.",
+      "vendor_response": "no-response-reported",
+      "recall_advice": "No fixed version is stated. Upgrade after confirming an upstream fix; restrict exposure of browser-auth endpoints. Advisory-only: no plugin-level yank.",
+      "replacement": null,
+      "yank_available": false,
+      "notes": "Non-plugin-level (host browser auth).",
+      "provenance": {
+        "nvd": "CVE-2026-116368",
+        "ghsa": [
+          "GHSA-4m7q-ghvx-6vx5"
+        ],
+        "discussions": []
+      }
+    },
+    {
+      "id": "CVE-2026-95182",
+      "aliases": [
+        "GHSA-g5wx-c65h-w9px"
+      ],
+      "kind": "cve",
+      "scope": "host",
+      "plugin_level": false,
+      "target_plugin": null,
+      "title": "DSH untrusted search path at commit c291e796",
+      "summary": "NVD reports an untrusted search path (CWE-426) in DeepSeek Harness at commit c291e796 that may allow code execution when crafted executable files are opened in place of legitimate content. No fixed release is named in the public record.",
+      "package": {
+        "name": "@deepseek-ai/dsh",
+        "ecosystem": "npm",
+        "component": "host runtime (commit c291e796)"
+      },
+      "affected_versions": "commit c291e796 (no release range stated in NVD/GHSA)",
+      "affected_ranges": [],
+      "version_matching": "commit-only",
+      "fixed_version": null,
+      "fixed_versions": [],
+      "severity": "critical",
+      "cvss": {
+        "version": "3.1",
+        "score": 10,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+        "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0 (secondary)"
+      },
+      "cwe": [
+        "CWE-426"
+      ],
+      "sources": [
+        {
+          "type": "nvd",
+          "label": "NVD — CVE-2026-95182",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-95182"
+        },
+        {
+          "type": "ghsa",
+          "label": "GitHub Advisory — GHSA-g5wx-c65h-w9px",
+          "url": "https://github.com/advisories/GHSA-g5wx-c65h-w9px"
+        }
+      ],
+      "discovered_date": "2026-10-16",
+      "verification_status": "authoritative-nvd",
+      "verification_notes": "NVD record published 2026-10-16 (status: Deferred); CVSS v3.1 (10.0, critical) from NVD secondary source. GHSA-g5wx-c65h-w9px mirrors the record. No vendor release is named in the sources.",
+      "disclosure_status": "public-cve",
+      "disclosure_notes": "Public CVE; NVD status Deferred. NVD references public PoC artifacts; this feed intentionally does not link or reproduce them.",
+      "vendor_response": "unknown",
+      "recall_advice": "No fixed release is named in the public record. Track upstream and verify a fix before relying on a newer release; avoid opening untrusted executable files in affected builds. Advisory-only: no plugin-level yank.",
+      "replacement": null,
+      "yank_available": false,
+      "notes": "Non-plugin-level. The record targets a development commit (c291e796); this feed does not map it to a release range.",
+      "provenance": {
+        "nvd": "CVE-2026-95182",
+        "ghsa": [
+          "GHSA-g5wx-c65h-w9px"
+        ],
+        "discussions": []
+      }
+    },
+    {
+      "id": "CVE-2026-95183",
+      "aliases": [
+        "GHSA-8rmg-g7v9-j8x6"
+      ],
+      "kind": "cve",
+      "scope": "host",
+      "plugin_level": false,
+      "target_plugin": null,
+      "title": "DSH context-compaction prompt injection at commit c291e796",
+      "summary": "NVD reports a prompt-injection issue (CWE-94) in DSH context compaction via crafted external content at commit c291e796. No fixed release is named.",
+      "package": {
+        "name": "@deepseek-ai/dsh",
+        "ecosystem": "npm",
+        "component": "context compaction (commit c291e796)"
+      },
+      "affected_versions": "commit c291e796 (no release range stated in NVD/GHSA)",
+      "affected_ranges": [],
+      "version_matching": "commit-only",
+      "fixed_version": null,
+      "fixed_versions": [],
+      "severity": "high",
+      "cvss": {
+        "version": "3.1",
+        "score": 8.8,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+        "source": "134c704f-9b21-4f2e-91b3-4a467353bcc0 (secondary)"
+      },
+      "cwe": [
+        "CWE-94"
+      ],
+      "sources": [
+        {
+          "type": "nvd",
+          "label": "NVD — CVE-2026-95183",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-95183"
+        },
+        {
+          "type": "ghsa",
+          "label": "GitHub Advisory — GHSA-8rmg-g7v9-j8x6",
+          "url": "https://github.com/advisories/GHSA-8rmg-g7v9-j8x6"
+        }
+      ],
+      "discovered_date": "2026-10-16",
+      "verification_status": "authoritative-nvd",
+      "verification_notes": "NVD record published 2026-10-16 (status: Deferred); CVSS v3.1 (8.8, high) from NVD secondary source. GHSA-8rmg-g7v9-j8x6 mirrors the record. No vendor release is named.",
+      "disclosure_status": "public-cve",
+      "disclosure_notes": "Public CVE; NVD status Deferred. NVD references a public gist; this feed intentionally does not link or reproduce it.",
+      "vendor_response": "unknown",
+      "recall_advice": "No fixed release is named in the public record. Treat external content as untrusted input; verify upstream fix status before relying on a newer release. Advisory-only: no plugin-level yank.",
+      "replacement": null,
+      "yank_available": false,
+      "notes": "Non-plugin-level; commit-pinned record.",
+      "provenance": {
+        "nvd": "CVE-2026-95183",
+        "ghsa": [
+          "GHSA-8rmg-g7v9-j8x6"
+        ],
+        "discussions": []
+      }
+    },
+    {
+      "id": "CVE-2026-108788",
+      "aliases": [
+        "GHSA-5mvr-2xwh-9v9q"
+      ],
+      "kind": "cve",
+      "scope": "host",
+      "plugin_level": false,
+      "target_plugin": null,
+      "title": "DSH sandbox spawn profile issue (up to 0.1.1-rc.2)",
+      "summary": "NVD/VulDB report a sandbox issue in the spawn path when manipulating the profile in DSH up to 0.1.1-rc.2; local attack, medium severity.",
+      "package": {
+        "name": "@deepseek-ai/dsh",
+        "ecosystem": "npm",
+        "component": "sandbox spawn (profile handling)"
+      },
+      "affected_versions": "<= 0.1.1-rc.2 (NVD: up to 0.1.1-rc.2)",
+      "affected_ranges": [
+        {
+          "introduced": "0.0.0",
+          "last_affected": "0.1.1-rc.2"
+        }
+      ],
+      "version_matching": "semver",
+      "fixed_version": null,
+      "fixed_versions": [],
+      "severity": "medium",
+      "cvss": {
+        "version": "3.1",
+        "score": 5.3,
+        "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:L",
+        "source": "cna@vuldb.com (secondary)",
+        "v4": {
+          "score": 1.9,
+          "vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:L/UI:N/VC:L/VI:L/VA:L/SC:N/SI:N/SA:N/E:P/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X"
+        }
+      },
+      "cwe": [
+        "CWE-264",
+        "CWE-265"
+      ],
+      "sources": [
+        {
+          "type": "nvd",
+          "label": "NVD — CVE-2026-108788",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-108788"
+        },
+        {
+          "type": "ghsa",
+          "label": "GitHub Advisory — GHSA-5mvr-2xwh-9v9q",
+          "url": "https://github.com/advisories/GHSA-5mvr-2xwh-9v9q"
+        }
+      ],
+      "discovered_date": "2026-10-12",
+      "verification_status": "authoritative-nvd",
+      "verification_notes": "NVD record published 2026-10-12 (status: Deferred); GHSA-5mvr-2xwh-9v9q mirrors the record. Primary CVSS is v3.1 (5.3, medium, VulDB secondary); NVD v4.0 (1.9, low) is also recorded. NVD description states the vendor did not respond.",
+      "disclosure_status": "public-cve",
+      "disclosure_notes": "Public CVE via VulDB; NVD status Deferred; vendor non-response stated in the record.",
+      "vendor_response": "no-response-reported",
+      "recall_advice": "No fixed version is stated. Upgrade after confirming an upstream fix; review profile handling before running untrusted profiles. Advisory-only: no plugin-level yank.",
+      "replacement": null,
+      "yank_available": false,
+      "notes": "Non-plugin-level (host sandbox).",
+      "provenance": {
+        "nvd": "CVE-2026-108788",
+        "ghsa": [
+          "GHSA-5mvr-2xwh-9v9q"
+        ],
+        "discussions": []
+      }
+    },
+    {
+      "id": "CVE-2026-108789",
+      "aliases": [
+        "GHSA-wc99-rg5g-w3c8"
+      ],
+      "kind": "cve",
+      "scope": "host",
+      "plugin_level": false,
+      "target_plugin": null,
+      "title": "DSH workflow worker behavioral-workflow enforcement issue (up to 0.1.1-rc.2)",
+      "summary": "NVD/VulDB report improper enforcement of behavioral workflow (CWE-840/841) in dsh-workflow-worker-thread up to 0.1.1-rc.2. Public report: DSH Discussions #243 (workflow tool vm escape).",
+      "package": {
+        "name": "@deepseek-ai/dsh",
+        "ecosystem": "npm",
+        "component": "dsh-workflow-worker-thread"
+      },
+      "affected_versions": "<= 0.1.1-rc.2 (NVD: up to 0.1.1-rc.2)",
+      "affected_ranges": [
+        {
+          "introduced": "0.0.0",
+          "last_affected": "0.1.1-rc.2"
+        }
+      ],
+      "version_matching": "semver",
+      "fixed_version": null,
+      "fixed_versions": [],
+      "severity": "medium",
+      "cvss": {
+        "version": "3.1",
+        "score": 5.5,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:U/C:L/I:L/A:L",
+        "source": "cna@vuldb.com (secondary)",
+        "v4": {
+          "score": 2,
+          "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:P/VC:L/VI:L/VA:L/SC:N/SI:N/SA:N/E:P/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X"
+        }
+      },
+      "cwe": [
+        "CWE-840",
+        "CWE-841"
+      ],
+      "sources": [
+        {
+          "type": "nvd",
+          "label": "NVD — CVE-2026-108789",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-108789"
+        },
+        {
+          "type": "ghsa",
+          "label": "GitHub Advisory — GHSA-wc99-rg5g-w3c8",
+          "url": "https://github.com/advisories/GHSA-wc99-rg5g-w3c8"
+        },
+        {
+          "type": "discussion",
+          "label": "DSH Discussions #243 — Security: workflow tool vm escape via injected host-realm functions (user-privilege file/network access, sandbox bypass)",
+          "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/243"
+        }
+      ],
+      "discovered_date": "2026-10-12",
+      "verification_status": "authoritative-nvd",
+      "verification_notes": "NVD record published 2026-10-12 (status: Deferred); GHSA-wc99-rg5g-w3c8 mirrors the record. Primary CVSS is v3.1 (5.5, medium, VulDB secondary); NVD v4.0 (2.0, low) is also recorded. NVD references DSH Discussions #243 and states the vendor did not respond.",
+      "disclosure_status": "public-cve",
+      "disclosure_notes": "Public CVE via VulDB and public DSH Discussion #243; NVD status Deferred; vendor non-response stated.",
+      "vendor_response": "no-response-reported",
+      "recall_advice": "No fixed version is stated. Upgrade after confirming an upstream fix; do not treat workflow worker threads as a sandbox boundary. Advisory-only: no plugin-level yank.",
+      "replacement": null,
+      "yank_available": false,
+      "notes": "Non-plugin-level (host workflow worker).",
+      "provenance": {
+        "nvd": "CVE-2026-108789",
+        "ghsa": [
+          "GHSA-wc99-rg5g-w3c8"
+        ],
+        "discussions": [
+          243
+        ]
+      }
+    },
+    {
+      "id": "CVE-2026-101078",
+      "aliases": [
+        "GHSA-23q9-h232-4q79"
+      ],
+      "kind": "cve",
+      "scope": "host",
+      "plugin_level": false,
+      "target_plugin": null,
+      "title": "DSH Landlock sandbox backend isolation weakness (up to 0.1.7-rc.2)",
+      "summary": "NVD/VulDB report an improper isolation/compartmentalization issue (CWE-653) in the Linux Landlock sandbox backend (packages/sandbox/sandbox-local/src/profiles.ts) in DSH up to 0.1.7-rc.2; local attack.",
+      "package": {
+        "name": "@deepseek-ai/dsh",
+        "ecosystem": "npm",
+        "component": "packages/sandbox/sandbox-local (Landlock backend)"
+      },
+      "affected_versions": "<= 0.1.7-rc.2 (NVD: up to 0.1.7-rc.2)",
+      "affected_ranges": [
+        {
+          "introduced": "0.0.0",
+          "last_affected": "0.1.7-rc.2"
+        }
+      ],
+      "version_matching": "semver",
+      "fixed_version": null,
+      "fixed_versions": [],
+      "severity": "medium",
+      "cvss": {
+        "version": "3.1",
+        "score": 6.3,
+        "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:C/C:L/I:L/A:L",
+        "source": "cna@vuldb.com (secondary)",
+        "v4": {
+          "score": 1.9,
+          "vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:L/UI:N/VC:L/VI:L/VA:L/SC:L/SI:L/SA:L/E:P/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X"
+        }
+      },
+      "cwe": [
+        "CWE-653"
+      ],
+      "sources": [
+        {
+          "type": "nvd",
+          "label": "NVD — CVE-2026-101078",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-101078"
+        },
+        {
+          "type": "ghsa",
+          "label": "GitHub Advisory — GHSA-23q9-h232-4q79",
+          "url": "https://github.com/advisories/GHSA-23q9-h232-4q79"
+        }
+      ],
+      "discovered_date": "2026-09-28",
+      "verification_status": "authoritative-nvd",
+      "verification_notes": "NVD record published 2026-09-28 (status: Deferred); GHSA-23q9-h232-4q79 mirrors the record. Primary CVSS is v3.1 (6.3, medium, VulDB secondary); NVD v4.0 (1.9, low) is also recorded. NVD description states the vendor was contacted and did not respond.",
+      "disclosure_status": "public-cve",
+      "disclosure_notes": "Public CVE via VulDB; NVD status Deferred; vendor non-response stated in the record.",
+      "vendor_response": "no-response-reported",
+      "recall_advice": "No fixed version is stated. Upgrade to a release newer than 0.1.7-rc.2 only after confirming the fix; do not treat the Landlock backend as a hard boundary for untrusted local code. Advisory-only: no plugin-level yank.",
+      "replacement": null,
+      "yank_available": false,
+      "notes": "Non-plugin-level (host sandbox backend).",
+      "provenance": {
+        "nvd": "CVE-2026-101078",
+        "ghsa": [
+          "GHSA-23q9-h232-4q79"
+        ],
+        "discussions": []
+      }
+    },
+    {
+      "id": "CVE-2026-101102",
+      "aliases": [
+        "GHSA-m9ww-cpfc-8cf2"
+      ],
+      "kind": "cve",
+      "scope": "host",
+      "plugin_level": false,
+      "target_plugin": null,
+      "title": "DSH code-mode run_code sandbox issue (up to 0.1.0-rc.7)",
+      "summary": "NVD/VulDB report a sandbox isolation issue in the code-mode run_code path (Code Mode Sandbox) up to 0.1.0-rc.7; the record itself notes DSH documents the worker as containment, not a security boundary.",
+      "package": {
+        "name": "@deepseek-ai/dsh",
+        "ecosystem": "npm",
+        "component": "code-mode sandbox (run_code)"
+      },
+      "affected_versions": "<= 0.1.0-rc.7 (NVD: up to 0.1.0-rc.7)",
+      "affected_ranges": [
+        {
+          "introduced": "0.0.0",
+          "last_affected": "0.1.0-rc.7"
+        }
+      ],
+      "version_matching": "semver",
+      "fixed_version": null,
+      "fixed_versions": [],
+      "severity": "medium",
+      "cvss": {
+        "version": "3.1",
+        "score": 6.3,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:L",
+        "source": "cna@vuldb.com (secondary)",
+        "v4": {
+          "score": 5.3,
+          "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:L/VI:L/VA:L/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X"
+        }
+      },
+      "cwe": [
+        "CWE-264",
+        "CWE-265"
+      ],
+      "sources": [
+        {
+          "type": "nvd",
+          "label": "NVD — CVE-2026-101102",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-101102"
+        },
+        {
+          "type": "ghsa",
+          "label": "GitHub Advisory — GHSA-m9ww-cpfc-8cf2",
+          "url": "https://github.com/advisories/GHSA-m9ww-cpfc-8cf2"
+        }
+      ],
+      "discovered_date": "2026-09-28",
+      "verification_status": "authoritative-nvd",
+      "verification_notes": "NVD record published 2026-09-28 (status: Deferred); GHSA-m9ww-cpfc-8cf2 mirrors the record. Primary CVSS is v3.1 (6.3, medium, VulDB secondary); NVD v4.0 (5.3, medium) is also recorded. NVD description states the vendor did not respond and cites DSH design notes saying the worker is not a security boundary.",
+      "disclosure_status": "public-cve",
+      "disclosure_notes": "Public CVE via VulDB; NVD status Deferred; vendor non-response stated in the record.",
+      "vendor_response": "no-response-reported",
+      "recall_advice": "No fixed version is stated. Upgrade after confirming an upstream fix; do not run code-mode with host credentials or rely on the worker as an isolation boundary. Advisory-only: no plugin-level yank.",
+      "replacement": null,
+      "yank_available": false,
+      "notes": "Non-plugin-level (host code-mode worker).",
+      "provenance": {
+        "nvd": "CVE-2026-101102",
+        "ghsa": [
+          "GHSA-m9ww-cpfc-8cf2"
+        ],
+        "discussions": []
+      }
+    },
+    {
+      "id": "CVE-2026-101131",
+      "aliases": [
+        "GHSA-vcc3-4jvw-qx89"
+      ],
+      "kind": "cve",
+      "scope": "host",
+      "plugin_level": false,
+      "target_plugin": null,
+      "title": "DSH E2B integration untrusted input in security decision (up to 0.1.5-rc.3)",
+      "summary": "Low-severity NVD/VulDB record for reliance on untrusted input in the E2B integration (E2B_API_KEY handling) in DSH up to 0.1.5-rc.3; local access required.",
+      "package": {
+        "name": "@deepseek-ai/dsh",
+        "ecosystem": "npm",
+        "component": "packages/e2b/e2b"
+      },
+      "affected_versions": "<= 0.1.5-rc.3 (NVD: up to 0.1.5-rc.3)",
+      "affected_ranges": [
+        {
+          "introduced": "0.0.0",
+          "last_affected": "0.1.5-rc.3"
+        }
+      ],
+      "version_matching": "semver",
+      "fixed_version": null,
+      "fixed_versions": [],
+      "severity": "low",
+      "cvss": {
+        "version": "3.1",
+        "score": 3.3,
+        "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N",
+        "source": "cna@vuldb.com (primary)",
+        "v4": {
+          "score": 1.9,
+          "vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:L/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N/E:P/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X"
+        }
+      },
+      "cwe": [
+        "CWE-20",
+        "CWE-807"
+      ],
+      "sources": [
+        {
+          "type": "nvd",
+          "label": "NVD — CVE-2026-101131",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-101131"
+        },
+        {
+          "type": "ghsa",
+          "label": "GitHub Advisory — GHSA-vcc3-4jvw-qx89",
+          "url": "https://github.com/advisories/GHSA-vcc3-4jvw-qx89"
+        }
+      ],
+      "discovered_date": "2026-09-28",
+      "verification_status": "authoritative-nvd",
+      "verification_notes": "NVD record published 2026-09-28 (status: Deferred); GHSA-vcc3-4jvw-qx89 mirrors the record. Primary CVSS is v3.1 (3.3, low, VulDB primary); NVD v4.0 (1.9, low) is also recorded. NVD description states the vendor did not respond.",
+      "disclosure_status": "public-cve",
+      "disclosure_notes": "Public CVE via VulDB; NVD status Deferred; vendor non-response stated in the record.",
+      "vendor_response": "no-response-reported",
+      "recall_advice": "Low severity; no fixed version is stated. Upgrade after confirming an upstream fix; avoid exposing E2B credentials to untrusted local environments. Advisory-only: no plugin-level yank.",
+      "replacement": null,
+      "yank_available": false,
+      "notes": "Non-plugin-level (host E2B integration).",
+      "provenance": {
+        "nvd": "CVE-2026-101131",
+        "ghsa": [
+          "GHSA-vcc3-4jvw-qx89"
+        ],
+        "discussions": []
+      }
+    },
+    {
+      "id": "CVE-2026-101132",
+      "aliases": [
+        "GHSA-rh7q-h525-wx9f"
+      ],
+      "kind": "cve",
+      "scope": "host",
+      "plugin_level": false,
+      "target_plugin": null,
+      "title": "DSH bundle patch path traversal in loadProfile (up to 0.1.7-rc.2)",
+      "summary": "NVD/VulDB report path traversal (CWE-22) via the dsh.bundle.patch manifest field in loadProfile (packages/boot/app-boot/src/profile.ts) up to 0.1.7-rc.2. Public report: DSH Discussions #3354.",
+      "package": {
+        "name": "@deepseek-ai/dsh",
+        "ecosystem": "npm",
+        "component": "packages/boot/app-boot (bundle patch handler)"
+      },
+      "affected_versions": "<= 0.1.7-rc.2 (NVD: up to 0.1.7-rc.2)",
+      "affected_ranges": [
+        {
+          "introduced": "0.0.0",
+          "last_affected": "0.1.7-rc.2"
+        }
+      ],
+      "version_matching": "semver",
+      "fixed_version": null,
+      "fixed_versions": [],
+      "severity": "low",
+      "cvss": {
+        "version": "3.1",
+        "score": 3.1,
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:L/I:N/A:N",
+        "source": "cna@vuldb.com (secondary)",
+        "v4": {
+          "score": 1.3,
+          "vector": "CVSS:4.0/AV:N/AC:H/AT:N/PR:N/UI:P/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N/E:P/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X"
+        }
+      },
+      "cwe": [
+        "CWE-22"
+      ],
+      "sources": [
+        {
+          "type": "nvd",
+          "label": "NVD — CVE-2026-101132",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-101132"
+        },
+        {
+          "type": "ghsa",
+          "label": "GitHub Advisory — GHSA-rh7q-h525-wx9f",
+          "url": "https://github.com/advisories/GHSA-rh7q-h525-wx9f"
+        },
+        {
+          "type": "discussion",
+          "label": "DSH Discussions #3354 — [Security]DeepSeek Harness `dsh.bundle.patch` 清单字段路径遍历，可读取 bundle 包目录之外的任意 YAML/JSON 文件",
+          "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/3354"
+        }
+      ],
+      "discovered_date": "2026-09-28",
+      "verification_status": "authoritative-nvd",
+      "verification_notes": "NVD record published 2026-09-28 (status: Deferred); GHSA-rh7q-h525-wx9f mirrors the record. Primary CVSS is v3.1 (3.1, low, VulDB secondary); NVD v4.0 (1.3, low) is also recorded. NVD references DSH Discussions #3354 as the public report and states the vendor did not respond.",
+      "disclosure_status": "public-cve",
+      "disclosure_notes": "Public CVE via VulDB and public DSH Discussion #3354; NVD status Deferred; vendor non-response stated.",
+      "vendor_response": "no-response-reported",
+      "recall_advice": "No fixed version is stated. Upgrade after upstream confirmation; do not install untrusted bundles or rely on bundle patch paths being confined. Advisory-only: no plugin-level yank.",
+      "replacement": null,
+      "yank_available": false,
+      "notes": "Non-plugin-level, but directly relevant to how plugins/bundles are installed.",
+      "provenance": {
+        "nvd": "CVE-2026-101132",
+        "ghsa": [
+          "GHSA-rh7q-h525-wx9f"
+        ],
+        "discussions": [
+          3354
+        ]
+      }
+    },
+    {
+      "id": "GHSA-7c32-79xj-j3jp",
+      "aliases": [
+        "CVE-2026-140240"
+      ],
+      "kind": "dependency-advisory",
+      "scope": "dependency",
+      "plugin_level": false,
+      "target_plugin": null,
+      "title": "node-tar: A small archive exhausts memory or CPU through path-reservation bookkeeping",
+      "summary": "node-tar path-reservation bookkeeping can be made to exhaust memory or CPU with a small archive. Fixed in tar 8.0.2.",
+      "package": {
+        "name": "tar",
+        "ecosystem": "npm"
+      },
+      "affected_versions": "< 8.0.2",
+      "affected_ranges": [
+        {
+          "introduced": "0",
+          "fixed": "8.0.2"
+        }
+      ],
+      "version_matching": "semver",
+      "fixed_version": "8.0.2",
+      "fixed_versions": [
+        "8.0.2"
+      ],
+      "severity": "high",
+      "cvss": {
+        "version": "4.0",
+        "score": null,
+        "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
+        "source": "OSV/GHSA vector (GHSA API did not provide a base score)"
+      },
+      "cwe": [],
+      "sources": [
+        {
+          "type": "ghsa",
+          "label": "GitHub Advisory — GHSA-7c32-79xj-j3jp",
+          "url": "https://github.com/advisories/GHSA-7c32-79xj-j3jp"
+        },
+        {
+          "type": "osv",
+          "label": "OSV — GHSA-7c32-79xj-j3jp",
+          "url": "https://osv.dev/vulnerability/GHSA-7c32-79xj-j3jp"
+        },
+        {
+          "type": "nvd",
+          "label": "NVD — CVE-2026-140240",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140240"
+        },
+        {
+          "type": "discussion",
+          "label": "DSH Discussions #15548 — Security: update @modelcontextprotocol/server and tar dependencies",
+          "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/15548"
+        },
+        {
+          "type": "discussion",
+          "label": "DSH Discussions #10847 — [Security] Exact-pinned vulnerable deps in 0.2.1-rc.2 / rc.3 / master: undici 8.11.2, zod 4.4.3, @modelcontextprotocol/client 2.2.0, fflate 0.8.2",
+          "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/10847"
+        }
+      ],
+      "discovered_date": "2026-12-02",
+      "verification_status": "authoritative-ghsa",
+      "verification_notes": "GitHub Security Advisory GHSA-7c32-79xj-j3jp (published 2026-12-02, severity high), CVE CVE-2026-140240. Ranges/fixed versions come from the GHSA API; OSV query for tar@7.5.24 returned this advisory on 2026-12-14.",
+      "disclosure_status": "public-ghsa",
+      "disclosure_notes": "Public GitHub Security Advisory / OSV record. DSH exposure: Resolved tar 7.5.24 reported in DSH 0.3.0-alpha.1 (#10847); DSH 0.3.0-rc.1 still declares tar ranges such as ^7.5.22 and a packaged tree reported tar <= 8.0.1 (#15548). Fixing requires a major-range review (tar >= 8.0.2). (DSH-DISC-10847, DSH-DISC-15548)",
+      "vendor_response": "fix-referenced",
+      "recall_advice": "Upgrade tar to >= 8.0.2. For DSH, a direct major-version range update and compatibility review is required (lockfile-only fixes are insufficient); verify the packaged tree. Advisory-only: no plugin-level yank.",
+      "replacement": null,
+      "yank_available": false,
+      "dsh_exposure": {
+        "pinned_version": "7.5.24",
+        "pinned_in": [
+          "dsh-upstream-skills / direct tar ranges such as ^7.5.22"
+        ],
+        "reported_versions": [
+          "0.3.0-alpha.1",
+          "0.3.0-rc.1"
+        ],
+        "status": "Resolved tar 7.5.24 reported in DSH 0.3.0-alpha.1 (#10847); DSH 0.3.0-rc.1 still declares tar ranges such as ^7.5.22 and a packaged tree reported tar <= 8.0.1 (#15548). Fixing requires a major-range review (tar >= 8.0.2).",
+        "sources": [
+          "DSH-DISC-10847",
+          "DSH-DISC-15548"
+        ]
+      },
+      "notes": "OSV query for tar@7.5.24 returned 22 advisories on 2026-12-14; this feed seeds the 2 cited in #15548. Use npm audit/OSV for the full set.",
+      "provenance": {
+        "ghsa": "GHSA-7c32-79xj-j3jp",
+        "osv": [
+          "tar@7.5.24"
+        ],
+        "discussions": [
+          10847,
+          15548
+        ]
+      }
+    },
+    {
+      "id": "GHSA-mhqm-9wj8-w7r4",
+      "aliases": [
+        "CVE-2026-140244"
+      ],
+      "kind": "dependency-advisory",
+      "scope": "dependency",
+      "plugin_level": false,
+      "target_plugin": null,
+      "title": "node-tar: Symlink containment bypass via nested symlink + '..' (lexical linkpath check)",
+      "summary": "node-tar symlink containment bypass via a nested symlink combined with \"..\" in a lexical linkpath check. Fixed in tar 8.0.0.",
+      "package": {
+        "name": "tar",
+        "ecosystem": "npm"
+      },
+      "affected_versions": "< 8.0.0",
+      "affected_ranges": [
+        {
+          "introduced": "0",
+          "fixed": "8.0.0"
+        }
+      ],
+      "version_matching": "semver",
+      "fixed_version": "8.0.0",
+      "fixed_versions": [
+        "8.0.0"
+      ],
+      "severity": "high",
+      "cvss": {
+        "version": "4.0",
+        "score": null,
+        "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:L/VI:H/VA:L/SC:N/SI:N/SA:N",
+        "source": "OSV/GHSA vector (GHSA API did not provide a base score)"
+      },
+      "cwe": [],
+      "sources": [
+        {
+          "type": "ghsa",
+          "label": "GitHub Advisory — GHSA-mhqm-9wj8-w7r4",
+          "url": "https://github.com/advisories/GHSA-mhqm-9wj8-w7r4"
+        },
+        {
+          "type": "osv",
+          "label": "OSV — GHSA-mhqm-9wj8-w7r4",
+          "url": "https://osv.dev/vulnerability/GHSA-mhqm-9wj8-w7r4"
+        },
+        {
+          "type": "nvd",
+          "label": "NVD — CVE-2026-140244",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140244"
+        },
+        {
+          "type": "discussion",
+          "label": "DSH Discussions #15548 — Security: update @modelcontextprotocol/server and tar dependencies",
+          "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/15548"
+        },
+        {
+          "type": "discussion",
+          "label": "DSH Discussions #10847 — [Security] Exact-pinned vulnerable deps in 0.2.1-rc.2 / rc.3 / master: undici 8.11.2, zod 4.4.3, @modelcontextprotocol/client 2.2.0, fflate 0.8.2",
+          "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/10847"
+        }
+      ],
+      "discovered_date": "2026-12-02",
+      "verification_status": "authoritative-ghsa",
+      "verification_notes": "GitHub Security Advisory GHSA-mhqm-9wj8-w7r4 (published 2026-12-02, severity high), CVE CVE-2026-140244. Ranges/fixed versions come from the GHSA API; OSV query for tar@7.5.24 returned this advisory on 2026-12-14.",
+      "disclosure_status": "public-ghsa",
+      "disclosure_notes": "Public GitHub Security Advisory / OSV record. DSH exposure: Resolved tar 7.5.24 reported in DSH 0.3.0-alpha.1 (#10847); DSH 0.3.0-rc.1 packaged tree reported tar <= 8.0.1 (#15548). Fixing requires tar >= 8.0.0 (recommend >= 8.0.2 to also clear GHSA-7c32-79xj-j3jp). (DSH-DISC-10847, DSH-DISC-15548)",
+      "vendor_response": "fix-referenced",
+      "recall_advice": "Upgrade tar to >= 8.0.0; prefer >= 8.0.2 to clear both seeded tar advisories. For DSH, a direct major-version range update and compatibility review is required; verify the packaged tree. Advisory-only: no plugin-level yank.",
+      "replacement": null,
+      "yank_available": false,
+      "dsh_exposure": {
+        "pinned_version": "7.5.24",
+        "pinned_in": [
+          "dsh-upstream-skills / direct tar ranges such as ^7.5.22"
+        ],
+        "reported_versions": [
+          "0.3.0-alpha.1",
+          "0.3.0-rc.1"
+        ],
+        "status": "Resolved tar 7.5.24 reported in DSH 0.3.0-alpha.1 (#10847); DSH 0.3.0-rc.1 packaged tree reported tar <= 8.0.1 (#15548). Fixing requires tar >= 8.0.0 (recommend >= 8.0.2 to also clear GHSA-7c32-79xj-j3jp).",
+        "sources": [
+          "DSH-DISC-10847",
+          "DSH-DISC-15548"
+        ]
+      },
+      "related_ids": [
+        "GHSA-7c32-79xj-j3jp"
+      ],
+      "notes": "OSV query for tar@7.5.24 returned 22 advisories on 2026-12-14; this feed seeds the 2 cited in #15548. #15548 recommends tar >= 8.0.2 to clear reported ranges.",
+      "provenance": {
+        "ghsa": "GHSA-mhqm-9wj8-w7r4",
+        "osv": [
+          "tar@7.5.24"
+        ],
+        "discussions": [
+          10847,
+          15548
+        ]
+      }
+    },
+    {
+      "id": "GHSA-4qv8-2p9j-2685",
+      "aliases": [
+        "CVE-2026-109924"
+      ],
+      "kind": "dependency-advisory",
+      "scope": "dependency",
+      "plugin_level": false,
+      "target_plugin": null,
+      "title": "undici vulnerable to Denial of Service via unbounded memory in the EventSource parser",
+      "summary": "undici EventSource parser can be driven to exhaust process memory by a malicious or compromised SSE peer. Fixed in undici 8.12.2 (8.x), 7.30.1 (7.x) and 6.29.1 (6.x).",
+      "package": {
+        "name": "undici",
+        "ecosystem": "npm"
+      },
+      "affected_versions": ">= 6.5.0, < 6.29.1; >= 7.0.0, < 7.30.1; >= 8.0.0, < 8.12.2",
+      "affected_ranges": [
+        {
+          "introduced": "6.5.0",
+          "fixed": "6.29.1"
+        },
+        {
+          "introduced": "7.0.0",
+          "fixed": "7.30.1"
+        },
+        {
+          "introduced": "8.0.0",
+          "fixed": "8.12.2"
+        }
+      ],
+      "version_matching": "semver",
+      "fixed_version": "8.12.2",
+      "fixed_versions": [
+        "6.29.1",
+        "7.30.1",
+        "8.12.2"
+      ],
+      "severity": "medium",
+      "cvss": {
+        "version": "3.1",
+        "score": 5.9,
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "source": "GitHub Security Advisory API"
+      },
+      "cwe": [],
+      "sources": [
+        {
+          "type": "ghsa",
+          "label": "GitHub Advisory — GHSA-4qv8-2p9j-2685",
+          "url": "https://github.com/advisories/GHSA-4qv8-2p9j-2685"
+        },
+        {
+          "type": "osv",
+          "label": "OSV — GHSA-4qv8-2p9j-2685",
+          "url": "https://osv.dev/vulnerability/GHSA-4qv8-2p9j-2685"
+        },
+        {
+          "type": "nvd",
+          "label": "NVD — CVE-2026-109924",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-109924"
+        },
+        {
+          "type": "discussion",
+          "label": "DSH Discussions #10847 — [Security] Exact-pinned vulnerable deps in 0.2.1-rc.2 / rc.3 / master: undici 8.11.2, zod 4.4.3, @modelcontextprotocol/client 2.2.0, fflate 0.8.2",
+          "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/10847"
+        }
+      ],
+      "discovered_date": "2026-10-23",
+      "verification_status": "authoritative-ghsa",
+      "verification_notes": "GitHub Security Advisory GHSA-4qv8-2p9j-2685 (published 2026-10-23, severity medium), CVE CVE-2026-109924. Ranges/fixed versions come from the GHSA API; OSV query for undici@8.11.2 returned this advisory on 2026-12-14.",
+      "disclosure_status": "public-ghsa",
+      "disclosure_notes": "Public GitHub Security Advisory / OSV record. DSH exposure: Reported in DSH 0.2.1-rc.2 / 0.2.1-rc.3 (#10847); follow-up says DSH 0.3.0-alpha.1 resolves undici 8.12.4 (resolved). (DSH-DISC-10847)",
+      "vendor_response": "fix-referenced",
+      "recall_advice": "Upgrade undici to >= 8.12.2 for the 8.x line (or 6.29.1 / 7.30.1 for older lines). For DSH, use a release resolving undici >= 8.12.2; verify the resolved tree. Advisory-only: no plugin-level yank.",
+      "replacement": null,
+      "yank_available": false,
+      "dsh_exposure": {
+        "pinned_version": "8.11.2",
+        "pinned_in": [
+          "packages/util/http-proxy",
+          "packages/web/web-fetch-http"
+        ],
+        "reported_versions": [
+          "0.2.1-rc.2",
+          "0.2.1-rc.3"
+        ],
+        "status": "Reported in DSH 0.2.1-rc.2 / 0.2.1-rc.3 (#10847); follow-up says DSH 0.3.0-alpha.1 resolves undici 8.12.4 (resolved).",
+        "sources": [
+          "DSH-DISC-10847"
+        ]
+      },
+      "notes": "OSV query for undici@8.11.2 returned 8 advisories on 2026-12-14; this feed seeds the 3 cited in DSH Discussions #10847.",
+      "provenance": {
+        "ghsa": "GHSA-4qv8-2p9j-2685",
+        "osv": [
+          "undici@8.11.2"
+        ],
+        "discussions": [
+          10847
+        ]
+      }
+    },
+    {
+      "id": "GHSA-f72v-6w45-q472",
+      "aliases": [
+        "CVE-2026-109841"
+      ],
+      "kind": "dependency-advisory",
+      "scope": "dependency",
+      "plugin_level": false,
+      "target_plugin": null,
+      "title": "undici vulnerable to Subresource Integrity bypass via non-lowercase algorithm tokens",
+      "summary": "undici fetch() Subresource Integrity validation can be bypassed by a non-lowercase algorithm token. Fixed in undici 8.12.2 (8.x) and 7.30.1 (7.x).",
+      "package": {
+        "name": "undici",
+        "ecosystem": "npm"
+      },
+      "affected_versions": ">= 7.15.0, < 7.30.1; >= 8.0.0, < 8.12.2",
+      "affected_ranges": [
+        {
+          "introduced": "7.15.0",
+          "fixed": "7.30.1"
+        },
+        {
+          "introduced": "8.0.0",
+          "fixed": "8.12.2"
+        }
+      ],
+      "version_matching": "semver",
+      "fixed_version": "8.12.2",
+      "fixed_versions": [
+        "7.30.1",
+        "8.12.2"
+      ],
+      "severity": "medium",
+      "cvss": {
+        "version": "3.1",
+        "score": 5.9,
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:H/A:N",
+        "source": "GitHub Security Advisory API"
+      },
+      "cwe": [],
+      "sources": [
+        {
+          "type": "ghsa",
+          "label": "GitHub Advisory — GHSA-f72v-6w45-q472",
+          "url": "https://github.com/advisories/GHSA-f72v-6w45-q472"
+        },
+        {
+          "type": "osv",
+          "label": "OSV — GHSA-f72v-6w45-q472",
+          "url": "https://osv.dev/vulnerability/GHSA-f72v-6w45-q472"
+        },
+        {
+          "type": "nvd",
+          "label": "NVD — CVE-2026-109841",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-109841"
+        },
+        {
+          "type": "discussion",
+          "label": "DSH Discussions #10847 — [Security] Exact-pinned vulnerable deps in 0.2.1-rc.2 / rc.3 / master: undici 8.11.2, zod 4.4.3, @modelcontextprotocol/client 2.2.0, fflate 0.8.2",
+          "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/10847"
+        }
+      ],
+      "discovered_date": "2026-10-23",
+      "verification_status": "authoritative-ghsa",
+      "verification_notes": "GitHub Security Advisory GHSA-f72v-6w45-q472 (published 2026-10-23, severity medium), CVE CVE-2026-109841. Ranges/fixed versions come from the GHSA API; OSV query for undici@8.11.2 returned this advisory on 2026-12-14.",
+      "disclosure_status": "public-ghsa",
+      "disclosure_notes": "Public GitHub Security Advisory / OSV record. DSH exposure: Reported in DSH 0.2.1-rc.2 / 0.2.1-rc.3 (#10847); follow-up says DSH 0.3.0-alpha.1 resolves undici 8.12.4 (resolved). (DSH-DISC-10847)",
+      "vendor_response": "fix-referenced",
+      "recall_advice": "Upgrade undici to >= 8.12.2 for the 8.x line (or 7.30.1 for 7.x). For DSH, use a release resolving undici >= 8.12.2; verify the resolved tree. Advisory-only: no plugin-level yank.",
+      "replacement": null,
+      "yank_available": false,
+      "dsh_exposure": {
+        "pinned_version": "8.11.2",
+        "pinned_in": [
+          "packages/util/http-proxy",
+          "packages/web/web-fetch-http"
+        ],
+        "reported_versions": [
+          "0.2.1-rc.2",
+          "0.2.1-rc.3"
+        ],
+        "status": "Reported in DSH 0.2.1-rc.2 / 0.2.1-rc.3 (#10847); follow-up says DSH 0.3.0-alpha.1 resolves undici 8.12.4 (resolved).",
+        "sources": [
+          "DSH-DISC-10847"
+        ]
+      },
+      "notes": "OSV query for undici@8.11.2 returned 8 advisories on 2026-12-14; this feed seeds the 3 cited in DSH Discussions #10847.",
+      "provenance": {
+        "ghsa": "GHSA-f72v-6w45-q472",
+        "osv": [
+          "undici@8.11.2"
+        ],
+        "discussions": [
+          10847
+        ]
+      }
+    },
+    {
+      "id": "GHSA-xjj6-f33q-929c",
+      "aliases": [
+        "CVE-2026-109869"
+      ],
+      "kind": "dependency-advisory",
+      "scope": "dependency",
+      "plugin_level": false,
+      "target_plugin": null,
+      "title": "undici vulnerable to Denial of Service via unhandled error on excessive content-encodings",
+      "summary": "A malicious server can crash the Node.js process through an unhandled error when a response carries more than five content-encodings. Fixed in undici 8.12.2 (8.x), 7.30.1 (7.x) and 6.29.1 (6.x).",
+      "package": {
+        "name": "undici",
+        "ecosystem": "npm"
+      },
+      "affected_versions": ">= 6.23.0, < 6.29.1; >= 7.18.0, < 7.30.1; >= 8.0.0, < 8.12.2",
+      "affected_ranges": [
+        {
+          "introduced": "6.23.0",
+          "fixed": "6.29.1"
+        },
+        {
+          "introduced": "7.18.0",
+          "fixed": "7.30.1"
+        },
+        {
+          "introduced": "8.0.0",
+          "fixed": "8.12.2"
+        }
+      ],
+      "version_matching": "semver",
+      "fixed_version": "8.12.2",
+      "fixed_versions": [
+        "6.29.1",
+        "7.30.1",
+        "8.12.2"
+      ],
+      "severity": "high",
+      "cvss": {
+        "version": "3.1",
+        "score": 7.5,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "source": "GitHub Security Advisory API"
+      },
+      "cwe": [],
+      "sources": [
+        {
+          "type": "ghsa",
+          "label": "GitHub Advisory — GHSA-xjj6-f33q-929c",
+          "url": "https://github.com/advisories/GHSA-xjj6-f33q-929c"
+        },
+        {
+          "type": "osv",
+          "label": "OSV — GHSA-xjj6-f33q-929c",
+          "url": "https://osv.dev/vulnerability/GHSA-xjj6-f33q-929c"
+        },
+        {
+          "type": "nvd",
+          "label": "NVD — CVE-2026-109869",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-109869"
+        },
+        {
+          "type": "discussion",
+          "label": "DSH Discussions #10847 — [Security] Exact-pinned vulnerable deps in 0.2.1-rc.2 / rc.3 / master: undici 8.11.2, zod 4.4.3, @modelcontextprotocol/client 2.2.0, fflate 0.8.2",
+          "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/10847"
+        }
+      ],
+      "discovered_date": "2026-10-23",
+      "verification_status": "authoritative-ghsa",
+      "verification_notes": "GitHub Security Advisory GHSA-xjj6-f33q-929c (published 2026-10-23, severity high), CVE CVE-2026-109869. Ranges/fixed versions come from the GHSA API; OSV query for undici@8.11.2 returned this advisory on 2026-12-14.",
+      "disclosure_status": "public-ghsa",
+      "disclosure_notes": "Public GitHub Security Advisory / OSV record. DSH exposure: Reported in DSH 0.2.1-rc.2 / 0.2.1-rc.3 (#10847); follow-up says DSH 0.3.0-alpha.1 resolves undici 8.12.4 (resolved). (DSH-DISC-10847)",
+      "vendor_response": "fix-referenced",
+      "recall_advice": "Upgrade undici to >= 8.12.2 for the 8.x line (or 6.29.1 / 7.30.1 for older lines). For DSH, use a release resolving undici >= 8.12.2; npm overrides are a fragile workaround. Verify the actual resolved tree with npm audit/OSV. Advisory-only: no plugin-level yank.",
+      "replacement": null,
+      "yank_available": false,
+      "dsh_exposure": {
+        "pinned_version": "8.11.2",
+        "pinned_in": [
+          "packages/util/http-proxy",
+          "packages/web/web-fetch-http"
+        ],
+        "reported_versions": [
+          "0.2.1-rc.2",
+          "0.2.1-rc.3"
+        ],
+        "status": "Reported in DSH 0.2.1-rc.2 / 0.2.1-rc.3 (#10847); follow-up says DSH 0.3.0-alpha.1 resolves undici 8.12.4 (resolved).",
+        "sources": [
+          "DSH-DISC-10847"
+        ]
+      },
+      "notes": "OSV query for undici@8.11.2 returned 8 advisories on 2026-12-14; this feed seeds the 3 cited in DSH Discussions #10847.",
+      "provenance": {
+        "ghsa": "GHSA-xjj6-f33q-929c",
+        "osv": [
+          "undici@8.11.2"
+        ],
+        "discussions": [
+          10847
+        ]
+      }
+    },
+    {
+      "id": "GHSA-46jr-4wx8-v453",
+      "aliases": [
+        "CVE-2026-111768"
+      ],
+      "kind": "dependency-advisory",
+      "scope": "dependency",
+      "plugin_level": false,
+      "target_plugin": null,
+      "title": "MCP TypeScript SDK: One HTTP request within the default size limit could exhaust server memory during validation",
+      "summary": "MCP TypeScript server SDK put no limit on array elements/object keys validated in one request, so a request within the default size limit could exhaust server memory. Fixed in @modelcontextprotocol/server 2.3.0 (SDK 1.32.0).",
+      "package": {
+        "name": "@modelcontextprotocol/server",
+        "ecosystem": "npm",
+        "other_affected_packages": [
+          "@modelcontextprotocol/sdk"
+        ]
+      },
+      "affected_versions": ">= 2.0.0, < 2.3.0",
+      "affected_ranges": [
+        {
+          "introduced": "2.0.0",
+          "fixed": "2.3.0"
+        }
+      ],
+      "version_matching": "semver",
+      "fixed_version": "2.3.0",
+      "fixed_versions": [
+        "2.3.0"
+      ],
+      "severity": "high",
+      "cvss": {
+        "version": "3.1",
+        "score": 7.5,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "source": "GitHub Security Advisory API"
+      },
+      "cwe": [],
+      "sources": [
+        {
+          "type": "ghsa",
+          "label": "GitHub Advisory — GHSA-46jr-4wx8-v453",
+          "url": "https://github.com/advisories/GHSA-46jr-4wx8-v453"
+        },
+        {
+          "type": "osv",
+          "label": "OSV — GHSA-46jr-4wx8-v453",
+          "url": "https://osv.dev/vulnerability/GHSA-46jr-4wx8-v453"
+        },
+        {
+          "type": "discussion",
+          "label": "DSH Discussions #15548 — Security: update @modelcontextprotocol/server and tar dependencies",
+          "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/15548"
+        },
+        {
+          "type": "discussion",
+          "label": "DSH Discussions #10847 — [Security] Exact-pinned vulnerable deps in 0.2.1-rc.2 / rc.3 / master: undici 8.11.2, zod 4.4.3, @modelcontextprotocol/client 2.2.0, fflate 0.8.2",
+          "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/10847"
+        }
+      ],
+      "discovered_date": "2026-10-20",
+      "verification_status": "authoritative-ghsa",
+      "verification_notes": "GitHub Security Advisory GHSA-46jr-4wx8-v453 (published 2026-10-20, severity high), CVE CVE-2026-111768. Ranges/fixed versions come from the GHSA API; OSV query for @modelcontextprotocol/server@2.2.0 returned this advisory on 2026-12-14.",
+      "disclosure_status": "public-ghsa",
+      "disclosure_notes": "Public GitHub Security Advisory / OSV record. DSH exposure: Reported in DSH 0.3.0-alpha.1 (#10847) and still pinned in 0.3.0-rc.1 (#15548). (DSH-DISC-10847, DSH-DISC-15548)",
+      "vendor_response": "fix-referenced",
+      "recall_advice": "Upgrade @modelcontextprotocol/server to >= 2.3.0 (or @modelcontextprotocol/sdk to >= 1.32.0). For DSH, use a release that updates cua-mcp/mcp-client pins; verify the packaged tree. Advisory-only: no plugin-level yank.",
+      "replacement": null,
+      "yank_available": false,
+      "dsh_exposure": {
+        "pinned_version": "2.2.0",
+        "pinned_in": [
+          "packages/experimental/cua-mcp (runtime dependency)",
+          "packages/mcp/mcp-client (dev dependency)"
+        ],
+        "reported_versions": [
+          "0.3.0-alpha.1",
+          "0.3.0-rc.1"
+        ],
+        "status": "Reported in DSH 0.3.0-alpha.1 (#10847) and still pinned in 0.3.0-rc.1 (#15548).",
+        "sources": [
+          "DSH-DISC-10847",
+          "DSH-DISC-15548"
+        ]
+      },
+      "notes": "One of 3 advisories OSV returned for @modelcontextprotocol/server@2.2.0 on 2026-12-14.",
+      "provenance": {
+        "ghsa": "GHSA-46jr-4wx8-v453",
+        "osv": [
+          "@modelcontextprotocol/server@2.2.0"
+        ],
+        "discussions": [
+          10847,
+          15548
+        ]
+      }
+    },
+    {
+      "id": "GHSA-6prh-2h8m-c8cw",
+      "aliases": [
+        "CVE-2026-111769"
+      ],
+      "kind": "dependency-advisory",
+      "scope": "dependency",
+      "plugin_level": false,
+      "target_plugin": null,
+      "title": "MCP TypeScript client SDK: HTTP client transports and OAuth requests followed cross-origin redirects and re-sent custom headers and request bodies",
+      "summary": "MCP TypeScript SDK HTTP client transports and OAuth flows followed cross-origin redirects and re-sent custom headers and request bodies. Fixed in @modelcontextprotocol/client 2.3.0 (SDK 1.32.0).",
+      "package": {
+        "name": "@modelcontextprotocol/client",
+        "ecosystem": "npm",
+        "other_affected_packages": [
+          "@modelcontextprotocol/sdk"
+        ]
+      },
+      "affected_versions": ">= 2.0.0, < 2.3.0",
+      "affected_ranges": [
+        {
+          "introduced": "2.0.0",
+          "fixed": "2.3.0"
+        }
+      ],
+      "version_matching": "semver",
+      "fixed_version": "2.3.0",
+      "fixed_versions": [
+        "2.3.0"
+      ],
+      "severity": "medium",
+      "cvss": {
+        "version": "3.1",
+        "score": 6.5,
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:L/A:N",
+        "source": "GitHub Security Advisory API"
+      },
+      "cwe": [],
+      "sources": [
+        {
+          "type": "ghsa",
+          "label": "GitHub Advisory — GHSA-6prh-2h8m-c8cw",
+          "url": "https://github.com/advisories/GHSA-6prh-2h8m-c8cw"
+        },
+        {
+          "type": "osv",
+          "label": "OSV — GHSA-6prh-2h8m-c8cw",
+          "url": "https://osv.dev/vulnerability/GHSA-6prh-2h8m-c8cw"
+        },
+        {
+          "type": "discussion",
+          "label": "DSH Discussions #10847 — [Security] Exact-pinned vulnerable deps in 0.2.1-rc.2 / rc.3 / master: undici 8.11.2, zod 4.4.3, @modelcontextprotocol/client 2.2.0, fflate 0.8.2",
+          "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/10847"
+        }
+      ],
+      "discovered_date": "2026-10-20",
+      "verification_status": "authoritative-ghsa",
+      "verification_notes": "GitHub Security Advisory GHSA-6prh-2h8m-c8cw (published 2026-10-20, severity medium), CVE CVE-2026-111769. Ranges/fixed versions come from the GHSA API; OSV query for @modelcontextprotocol/client@2.2.0 returned this advisory on 2026-12-14.",
+      "disclosure_status": "public-ghsa",
+      "disclosure_notes": "Public GitHub Security Advisory / OSV record. DSH exposure: Reported in DSH 0.2.1-rc.2 / 0.2.1-rc.3 (#10847); follow-up says @deepseek-ai/dsh-mcp-client still pins @modelcontextprotocol/client@2.2.0 in 0.3.0-alpha.1 (still affected). (DSH-DISC-10847)",
+      "vendor_response": "fix-referenced",
+      "recall_advice": "Upgrade @modelcontextprotocol/client to >= 2.3.0 (or @modelcontextprotocol/sdk to >= 1.32.0). For DSH, use a release that updates dsh-mcp-client beyond 2.2.0; npm overrides are a fragile workaround. Verify the resolved tree. Advisory-only: no plugin-level yank.",
+      "replacement": null,
+      "yank_available": false,
+      "dsh_exposure": {
+        "pinned_version": "2.2.0",
+        "pinned_in": [
+          "@deepseek-ai/dsh-mcp-client"
+        ],
+        "reported_versions": [
+          "0.2.1-rc.2",
+          "0.2.1-rc.3",
+          "0.3.0-alpha.1"
+        ],
+        "status": "Reported in DSH 0.2.1-rc.2 / 0.2.1-rc.3 (#10847); follow-up says @deepseek-ai/dsh-mcp-client still pins @modelcontextprotocol/client@2.2.0 in 0.3.0-alpha.1 (still affected).",
+        "sources": [
+          "DSH-DISC-10847"
+        ]
+      },
+      "notes": "GHSA affects both @modelcontextprotocol/client and @modelcontextprotocol/sdk; this entry is keyed to the package DSH pins and lists the SDK as another affected package.",
+      "provenance": {
+        "ghsa": "GHSA-6prh-2h8m-c8cw",
+        "osv": [
+          "@modelcontextprotocol/client@2.2.0"
+        ],
+        "discussions": [
+          10847
+        ]
+      }
+    },
+    {
+      "id": "GHSA-jm63-cq47-j5jp",
+      "aliases": [
+        "CVE-2026-111770"
+      ],
+      "kind": "dependency-advisory",
+      "scope": "dependency",
+      "plugin_level": false,
+      "target_plugin": null,
+      "title": "MCP TypeScript server SDK: Shared transport or server instances delivered one HTTP client's messages to another",
+      "summary": "MCP TypeScript server SDK could deliver one HTTP client’s messages to another when clients shared a stateless transport or a server instance. Fixed in @modelcontextprotocol/server 2.3.0.",
+      "package": {
+        "name": "@modelcontextprotocol/server",
+        "ecosystem": "npm"
+      },
+      "affected_versions": ">= 2.0.0, < 2.3.0",
+      "affected_ranges": [
+        {
+          "introduced": "2.0.0",
+          "fixed": "2.3.0"
+        }
+      ],
+      "version_matching": "semver",
+      "fixed_version": "2.3.0",
+      "fixed_versions": [
+        "2.3.0"
+      ],
+      "severity": "high",
+      "cvss": {
+        "version": "3.1",
+        "score": 7.7,
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:L/A:H",
+        "source": "GitHub Security Advisory API"
+      },
+      "cwe": [],
+      "sources": [
+        {
+          "type": "ghsa",
+          "label": "GitHub Advisory — GHSA-jm63-cq47-j5jp",
+          "url": "https://github.com/advisories/GHSA-jm63-cq47-j5jp"
+        },
+        {
+          "type": "osv",
+          "label": "OSV — GHSA-jm63-cq47-j5jp",
+          "url": "https://osv.dev/vulnerability/GHSA-jm63-cq47-j5jp"
+        },
+        {
+          "type": "discussion",
+          "label": "DSH Discussions #15548 — Security: update @modelcontextprotocol/server and tar dependencies",
+          "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/15548"
+        },
+        {
+          "type": "discussion",
+          "label": "DSH Discussions #10847 — [Security] Exact-pinned vulnerable deps in 0.2.1-rc.2 / rc.3 / master: undici 8.11.2, zod 4.4.3, @modelcontextprotocol/client 2.2.0, fflate 0.8.2",
+          "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/10847"
+        }
+      ],
+      "discovered_date": "2026-10-20",
+      "verification_status": "authoritative-ghsa",
+      "verification_notes": "GitHub Security Advisory GHSA-jm63-cq47-j5jp (published 2026-10-20, severity high), CVE CVE-2026-111770. Ranges/fixed versions come from the GHSA API; OSV query for @modelcontextprotocol/server@2.2.0 returned this advisory on 2026-12-14.",
+      "disclosure_status": "public-ghsa",
+      "disclosure_notes": "Public GitHub Security Advisory / OSV record. DSH exposure: Reported in DSH 0.3.0-alpha.1 (#10847) and still pinned in 0.3.0-rc.1 (#15548). (DSH-DISC-10847, DSH-DISC-15548)",
+      "vendor_response": "fix-referenced",
+      "recall_advice": "Upgrade @modelcontextprotocol/server to >= 2.3.0. For DSH, use a release that updates cua-mcp/mcp-client pins; verify the packaged tree. Avoid sharing one stateless transport or server instance across clients in the meantime. Advisory-only: no plugin-level yank.",
+      "replacement": null,
+      "yank_available": false,
+      "dsh_exposure": {
+        "pinned_version": "2.2.0",
+        "pinned_in": [
+          "packages/experimental/cua-mcp (runtime dependency)",
+          "packages/mcp/mcp-client (dev dependency)"
+        ],
+        "reported_versions": [
+          "0.3.0-alpha.1",
+          "0.3.0-rc.1"
+        ],
+        "status": "Reported in DSH 0.3.0-alpha.1 (#10847) and still pinned in 0.3.0-rc.1 (#15548).",
+        "sources": [
+          "DSH-DISC-10847",
+          "DSH-DISC-15548"
+        ]
+      },
+      "notes": "One of 3 advisories OSV returned for @modelcontextprotocol/server@2.2.0 on 2026-12-14.",
+      "provenance": {
+        "ghsa": "GHSA-jm63-cq47-j5jp",
+        "osv": [
+          "@modelcontextprotocol/server@2.2.0"
+        ],
+        "discussions": [
+          10847,
+          15548
+        ]
+      }
+    },
+    {
+      "id": "GHSA-rvq5-wwqv-78pq",
+      "aliases": [
+        "CVE-2026-111771"
+      ],
+      "kind": "dependency-advisory",
+      "scope": "dependency",
+      "plugin_level": false,
+      "target_plugin": null,
+      "title": "MCP TypeScript SDK: Server bearer authentication accepted tokens issued for another service",
+      "summary": "MCP TypeScript server SDK bearer authentication accepted tokens issued for another service. Fixed in @modelcontextprotocol/server 2.3.0 (SDK 1.32.0).",
+      "package": {
+        "name": "@modelcontextprotocol/server",
+        "ecosystem": "npm",
+        "other_affected_packages": [
+          "@modelcontextprotocol/express",
+          "@modelcontextprotocol/sdk",
+          "@modelcontextprotocol/server-legacy"
+        ]
+      },
+      "affected_versions": ">= 2.0.0, < 2.3.0",
+      "affected_ranges": [
+        {
+          "introduced": "2.0.0",
+          "fixed": "2.3.0"
+        }
+      ],
+      "version_matching": "semver",
+      "fixed_version": "2.3.0",
+      "fixed_versions": [
+        "2.3.0"
+      ],
+      "severity": "medium",
+      "cvss": {
+        "version": "3.1",
+        "score": 6.8,
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:N",
+        "source": "GitHub Security Advisory API"
+      },
+      "cwe": [],
+      "sources": [
+        {
+          "type": "ghsa",
+          "label": "GitHub Advisory — GHSA-rvq5-wwqv-78pq",
+          "url": "https://github.com/advisories/GHSA-rvq5-wwqv-78pq"
+        },
+        {
+          "type": "osv",
+          "label": "OSV — GHSA-rvq5-wwqv-78pq",
+          "url": "https://osv.dev/vulnerability/GHSA-rvq5-wwqv-78pq"
+        },
+        {
+          "type": "discussion",
+          "label": "DSH Discussions #15548 — Security: update @modelcontextprotocol/server and tar dependencies",
+          "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/15548"
+        },
+        {
+          "type": "discussion",
+          "label": "DSH Discussions #10847 — [Security] Exact-pinned vulnerable deps in 0.2.1-rc.2 / rc.3 / master: undici 8.11.2, zod 4.4.3, @modelcontextprotocol/client 2.2.0, fflate 0.8.2",
+          "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/10847"
+        }
+      ],
+      "discovered_date": "2026-10-20",
+      "verification_status": "authoritative-ghsa",
+      "verification_notes": "GitHub Security Advisory GHSA-rvq5-wwqv-78pq (published 2026-10-20, severity medium), CVE CVE-2026-111771. Ranges/fixed versions come from the GHSA API; OSV query for @modelcontextprotocol/server@2.2.0 returned this advisory on 2026-12-14.",
+      "disclosure_status": "public-ghsa",
+      "disclosure_notes": "Public GitHub Security Advisory / OSV record. DSH exposure: Reported in DSH 0.3.0-alpha.1 (#10847) and still pinned in 0.3.0-rc.1 (#15548). (DSH-DISC-10847, DSH-DISC-15548)",
+      "vendor_response": "fix-referenced",
+      "recall_advice": "Upgrade @modelcontextprotocol/server to >= 2.3.0. For DSH, use a release that updates cua-mcp/mcp-client pins; verify the packaged tree. Advisory-only: no plugin-level yank.",
+      "replacement": null,
+      "yank_available": false,
+      "dsh_exposure": {
+        "pinned_version": "2.2.0",
+        "pinned_in": [
+          "packages/experimental/cua-mcp (runtime dependency)",
+          "packages/mcp/mcp-client (dev dependency)"
+        ],
+        "reported_versions": [
+          "0.3.0-alpha.1",
+          "0.3.0-rc.1"
+        ],
+        "status": "Reported in DSH 0.3.0-alpha.1 (#10847) and still pinned in 0.3.0-rc.1 (#15548).",
+        "sources": [
+          "DSH-DISC-10847",
+          "DSH-DISC-15548"
+        ]
+      },
+      "notes": "Third advisory OSV returned for @modelcontextprotocol/server@2.2.0; #15548 cited two server advisories, this feed seeds all three returned by OSV.",
+      "provenance": {
+        "ghsa": "GHSA-rvq5-wwqv-78pq",
+        "osv": [
+          "@modelcontextprotocol/server@2.2.0"
+        ],
+        "discussions": [
+          10847,
+          15548
+        ]
+      }
+    },
+    {
+      "id": "GHSA-wq5f-xc86-pv6w",
+      "aliases": [
+        "CVE-2026-114111"
+      ],
+      "kind": "dependency-advisory",
+      "scope": "dependency",
+      "plugin_level": false,
+      "target_plugin": null,
+      "title": "sharp : Vulnerability in librsvg dependency CVE-2026-96889",
+      "summary": "sharp bundles an affected librsvg dependency (upstream CVE-2026-96889); fixed in sharp 0.35.5. DSH 0.2.2-rc.1 itself pins sharp 0.35.5; the risk described in #12376 is for downstream hosts that also depend on an older sharp.",
+      "package": {
+        "name": "sharp",
+        "ecosystem": "npm"
+      },
+      "affected_versions": "< 0.35.5",
+      "affected_ranges": [
+        {
+          "introduced": "0",
+          "fixed": "0.35.5"
+        }
+      ],
+      "version_matching": "semver",
+      "fixed_version": "0.35.5",
+      "fixed_versions": [
+        "0.35.5"
+      ],
+      "severity": "high",
+      "cvss": {
+        "version": "4.0",
+        "score": null,
+        "vector": "CVSS:4.0/AV:L/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H",
+        "source": "OSV/GHSA vector (GHSA API did not provide a base score)"
+      },
+      "cwe": [],
+      "sources": [
+        {
+          "type": "ghsa",
+          "label": "GitHub Advisory — GHSA-wq5f-xc86-pv6w",
+          "url": "https://github.com/advisories/GHSA-wq5f-xc86-pv6w"
+        },
+        {
+          "type": "osv",
+          "label": "OSV — GHSA-wq5f-xc86-pv6w",
+          "url": "https://osv.dev/vulnerability/GHSA-wq5f-xc86-pv6w"
+        },
+        {
+          "type": "discussion",
+          "label": "DSH Discussions #12376 — [Bug] dsh-attachment-local 把 sharp 精确锁定，下游宿主无法去重：安装期即出现两份原生模块，且会被安全网关 403 阻断",
+          "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/12376"
+        }
+      ],
+      "discovered_date": "2026-10-06",
+      "verification_status": "authoritative-ghsa",
+      "verification_notes": "GitHub Security Advisory GHSA-wq5f-xc86-pv6w (published 2026-10-06, severity high). Ranges/fixed versions come from the GHSA API; OSV query for sharp@0.35.3 returned this advisory on 2026-12-14.",
+      "disclosure_status": "public-ghsa",
+      "disclosure_notes": "Public GitHub Security Advisory / OSV record. DSH exposure: DSH 0.2.2-rc.1 pins sharp 0.35.5 (fixed). Downstream hosts that also depend on sharp < 0.35.5 can end up with two copies of sharp; #12376 reports an enterprise registry blocking sharp 0.35.3. (DSH-DISC-12376)",
+      "vendor_response": "fix-referenced",
+      "recall_advice": "Use sharp >= 0.35.5 and align the host and DSH copies to one version. DSH 0.2.2-rc.1 already pins 0.35.5; the actionable issue is the exact pin preventing deduplication, tracked as DSH-DISC-12376. Advisory-only: no plugin-level yank.",
+      "replacement": null,
+      "yank_available": false,
+      "dsh_exposure": {
+        "pinned_version": "0.35.5",
+        "pinned_in": [
+          "@deepseek-ai/dsh-attachment-local (exact pin in 0.2.2-rc.1)"
+        ],
+        "reported_versions": [],
+        "status": "DSH 0.2.2-rc.1 pins sharp 0.35.5 (fixed). Downstream hosts that also depend on sharp < 0.35.5 can end up with two copies of sharp; #12376 reports an enterprise registry blocking sharp 0.35.3.",
+        "sources": [
+          "DSH-DISC-12376"
+        ]
+      },
+      "related_ids": [
+        "DSH-DISC-12376"
+      ],
+      "notes": "GHSA reference also cites upstream librsvg CVE-2026-96889 (not the same as the npm package alias). The sharp vulnerability is not present in DSH’s own 0.35.5 pin.",
+      "provenance": {
+        "ghsa": "GHSA-wq5f-xc86-pv6w",
+        "osv": [
+          "sharp@0.35.3"
+        ],
+        "discussions": [
+          12376
+        ]
+      }
+    },
+    {
+      "id": "GHSA-mrhx-c7xc-m3w5",
+      "aliases": [
+        "CVE-2023-54404"
+      ],
+      "kind": "dependency-advisory",
+      "scope": "dependency",
+      "plugin_level": false,
+      "target_plugin": null,
+      "title": "Zod can exhaust memory while validating oversized constrained collections",
+      "summary": "zod schemas can exhaust memory when validating oversized constrained collections. Fixed in zod 4.6.6.",
+      "package": {
+        "name": "zod",
+        "ecosystem": "npm"
+      },
+      "affected_versions": "< 4.6.6",
+      "affected_ranges": [
+        {
+          "introduced": "0",
+          "fixed": "4.6.6"
+        }
+      ],
+      "version_matching": "semver",
+      "fixed_version": "4.6.6",
+      "fixed_versions": [
+        "4.6.6"
+      ],
+      "severity": "high",
+      "cvss": {
+        "version": "3.1",
+        "score": 7.5,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "source": "GitHub Security Advisory API"
+      },
+      "cwe": [],
+      "sources": [
+        {
+          "type": "ghsa",
+          "label": "GitHub Advisory — GHSA-mrhx-c7xc-m3w5",
+          "url": "https://github.com/advisories/GHSA-mrhx-c7xc-m3w5"
+        },
+        {
+          "type": "osv",
+          "label": "OSV — GHSA-mrhx-c7xc-m3w5",
+          "url": "https://osv.dev/vulnerability/GHSA-mrhx-c7xc-m3w5"
+        },
+        {
+          "type": "nvd",
+          "label": "NVD — CVE-2023-54404",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-54404"
+        },
+        {
+          "type": "discussion",
+          "label": "DSH Discussions #10847 — [Security] Exact-pinned vulnerable deps in 0.2.1-rc.2 / rc.3 / master: undici 8.11.2, zod 4.4.3, @modelcontextprotocol/client 2.2.0, fflate 0.8.2",
+          "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/10847"
+        }
+      ],
+      "discovered_date": "2026-10-01",
+      "verification_status": "authoritative-ghsa",
+      "verification_notes": "GitHub Security Advisory GHSA-mrhx-c7xc-m3w5 (published 2026-10-01, severity high), CVE CVE-2023-54404. Ranges/fixed versions come from the GHSA API; OSV query for zod@4.4.3 returned this advisory on 2026-12-14.",
+      "disclosure_status": "public-ghsa",
+      "disclosure_notes": "Public GitHub Security Advisory / OSV record. DSH exposure: Reported in DSH 0.2.1-rc.2 / 0.2.1-rc.3 (#10847); follow-up comment says six official packages still pinned zod 4.4.3 in 0.2.2-alpha.3; DSH 0.3.0-alpha.1 resolves zod 4.6.6 (resolved). (DSH-DISC-10847)",
+      "vendor_response": "fix-referenced",
+      "recall_advice": "Upgrade zod to >= 4.6.6. For DSH, prefer a release that resolves zod >= 4.6.6 (reported resolved in 0.3.0-alpha.1); npm overrides work only if all pins are overridden. Verify the published tree with npm audit/OSV. Advisory-only: no plugin-level yank.",
+      "replacement": null,
+      "yank_available": false,
+      "dsh_exposure": {
+        "pinned_version": "4.4.3",
+        "pinned_in": [
+          "~50 @deepseek-ai/dsh-* packages (e.g. mcp-client, dsh-agent-loop, dsh-api-*-controller)"
+        ],
+        "reported_versions": [
+          "0.2.1-rc.2",
+          "0.2.1-rc.3",
+          "0.2.2-alpha.3"
+        ],
+        "status": "Reported in DSH 0.2.1-rc.2 / 0.2.1-rc.3 (#10847); follow-up comment says six official packages still pinned zod 4.4.3 in 0.2.2-alpha.3; DSH 0.3.0-alpha.1 resolves zod 4.6.6 (resolved).",
+        "sources": [
+          "DSH-DISC-10847"
+        ]
+      },
+      "notes": "The GHSA/OSV alias is CVE-2023-54404; the 2026 GHSA publication date reflects advisory publication, not the original discovery date.",
+      "provenance": {
+        "ghsa": "GHSA-mrhx-c7xc-m3w5",
+        "osv": [
+          "zod@4.4.3"
+        ],
+        "discussions": [
+          10847
+        ]
+      }
+    },
+    {
+      "id": "GHSA-rgj7-g3m4-5g8c",
+      "aliases": [
+        "CVE-2026-114112"
+      ],
+      "kind": "dependency-advisory",
+      "scope": "dependency",
+      "plugin_level": false,
+      "target_plugin": null,
+      "title": "sharp: Vulnerabilities in libheif: GHSA-g89c-p67h-r497 and GHSA-2jg2-4ch7-h545",
+      "summary": "sharp bundles affected libheif dependencies (two upstream advisories, one critical). Fixed in sharp 0.35.4; DSH 0.2.2-rc.1 pins sharp 0.35.5, which also includes this fix.",
+      "package": {
+        "name": "sharp",
+        "ecosystem": "npm"
+      },
+      "affected_versions": "< 0.35.4",
+      "affected_ranges": [
+        {
+          "introduced": "0",
+          "fixed": "0.35.4"
+        }
+      ],
+      "version_matching": "semver",
+      "fixed_version": "0.35.4",
+      "fixed_versions": [
+        "0.35.4"
+      ],
+      "severity": "high",
+      "cvss": {
+        "version": "4.0",
+        "score": null,
+        "vector": "CVSS:4.0/AV:L/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H",
+        "source": "OSV/GHSA vector (GHSA API did not provide a base score)"
+      },
+      "cwe": [],
+      "sources": [
+        {
+          "type": "ghsa",
+          "label": "GitHub Advisory — GHSA-rgj7-g3m4-5g8c",
+          "url": "https://github.com/advisories/GHSA-rgj7-g3m4-5g8c"
+        },
+        {
+          "type": "osv",
+          "label": "OSV — GHSA-rgj7-g3m4-5g8c",
+          "url": "https://osv.dev/vulnerability/GHSA-rgj7-g3m4-5g8c"
+        },
+        {
+          "type": "discussion",
+          "label": "DSH Discussions #12376 — [Bug] dsh-attachment-local 把 sharp 精确锁定，下游宿主无法去重：安装期即出现两份原生模块，且会被安全网关 403 阻断",
+          "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/12376"
+        }
+      ],
+      "discovered_date": "2026-09-08",
+      "verification_status": "authoritative-ghsa",
+      "verification_notes": "GitHub Security Advisory GHSA-rgj7-g3m4-5g8c (published 2026-09-08, severity high). Ranges/fixed versions come from the GHSA API; OSV query for sharp@0.35.3 returned this advisory on 2026-12-14.",
+      "disclosure_status": "public-ghsa",
+      "disclosure_notes": "Public GitHub Security Advisory / OSV record. DSH exposure: DSH 0.2.2-rc.1 pins sharp 0.35.5 (fixed). Downstream hosts that also depend on sharp < 0.35.4 are exposed; #12376 describes how an older host copy (0.35.3) was blocked by a registry policy. (DSH-DISC-12376)",
+      "vendor_response": "fix-referenced",
+      "recall_advice": "Use sharp >= 0.35.5 (which clears both seeded sharp advisories) and align host/DSH copies. Advisory-only: no plugin-level yank.",
+      "replacement": null,
+      "yank_available": false,
+      "dsh_exposure": {
+        "pinned_version": "0.35.5",
+        "pinned_in": [
+          "@deepseek-ai/dsh-attachment-local (exact pin in 0.2.2-rc.1)"
+        ],
+        "reported_versions": [],
+        "status": "DSH 0.2.2-rc.1 pins sharp 0.35.5 (fixed). Downstream hosts that also depend on sharp < 0.35.4 are exposed; #12376 describes how an older host copy (0.35.3) was blocked by a registry policy.",
+        "sources": [
+          "DSH-DISC-12376"
+        ]
+      },
+      "related_ids": [
+        "DSH-DISC-12376"
+      ],
+      "notes": "Second sharp advisory returned by OSV for sharp@0.35.3; DSH 0.2.2-rc.1 pins 0.35.5, which satisfies it.",
+      "provenance": {
+        "ghsa": "GHSA-rgj7-g3m4-5g8c",
+        "osv": [
+          "sharp@0.35.3"
+        ],
+        "discussions": [
+          12376
+        ]
+      }
+    },
+    {
+      "id": "GHSA-px8p-9vwx-vf98",
+      "aliases": [
+        "CVE-2026-45820"
+      ],
+      "kind": "dependency-advisory",
+      "scope": "dependency",
+      "plugin_level": false,
+      "target_plugin": null,
+      "title": "fflate unzipSync can enter an infinite loop when parsing malformed ZIP64 archives",
+      "summary": "fflate unzipSync() can enter an infinite loop on malformed ZIP64 archives, causing denial of service. Fixed in fflate 0.8.3 (and corresponding earlier lines).",
+      "package": {
+        "name": "fflate",
+        "ecosystem": "npm"
+      },
+      "affected_versions": ">= 0.4.5, < 0.4.9; >= 0.5.0, < 0.5.4; >= 0.6.0, < 0.6.11; >= 0.7.0, < 0.7.5; >= 0.8.0, < 0.8.3",
+      "affected_ranges": [
+        {
+          "introduced": "0.4.5",
+          "fixed": "0.4.9"
+        },
+        {
+          "introduced": "0.5.0",
+          "fixed": "0.5.4"
+        },
+        {
+          "introduced": "0.6.0",
+          "fixed": "0.6.11"
+        },
+        {
+          "introduced": "0.7.0",
+          "fixed": "0.7.5"
+        },
+        {
+          "introduced": "0.8.0",
+          "fixed": "0.8.3"
+        }
+      ],
+      "version_matching": "semver",
+      "fixed_version": "0.8.3",
+      "fixed_versions": [
+        "0.4.9",
+        "0.5.4",
+        "0.6.11",
+        "0.7.5",
+        "0.8.3"
+      ],
+      "severity": "medium",
+      "cvss": {
+        "version": "3.1",
+        "score": 7.5,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "source": "GitHub Security Advisory API"
+      },
+      "cwe": [],
+      "sources": [
+        {
+          "type": "ghsa",
+          "label": "GitHub Advisory — GHSA-px8p-9vwx-vf98",
+          "url": "https://github.com/advisories/GHSA-px8p-9vwx-vf98"
+        },
+        {
+          "type": "osv",
+          "label": "OSV — GHSA-px8p-9vwx-vf98",
+          "url": "https://osv.dev/vulnerability/GHSA-px8p-9vwx-vf98"
+        },
+        {
+          "type": "nvd",
+          "label": "NVD — CVE-2026-45820",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-45820"
+        },
+        {
+          "type": "discussion",
+          "label": "DSH Discussions #10847 — [Security] Exact-pinned vulnerable deps in 0.2.1-rc.2 / rc.3 / master: undici 8.11.2, zod 4.4.3, @modelcontextprotocol/client 2.2.0, fflate 0.8.2",
+          "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/10847"
+        }
+      ],
+      "discovered_date": "2026-07-22",
+      "verification_status": "authoritative-ghsa",
+      "verification_notes": "GitHub Security Advisory GHSA-px8p-9vwx-vf98 (published 2026-07-22, severity medium), CVE CVE-2026-45820. Ranges/fixed versions come from the GHSA API; OSV query for fflate@0.8.2 returned this advisory on 2026-12-14.",
+      "disclosure_status": "public-ghsa",
+      "disclosure_notes": "Public GitHub Security Advisory / OSV record. DSH exposure: Reported in DSH 0.2.1-rc.2 / 0.2.1-rc.3 (#10847); follow-up says @deepseek-ai/libreoffice-kit@0.2.5 still pins fflate@0.8.2 as a nested dependency in 0.3.0-alpha.1 (still affected). (DSH-DISC-10847)",
+      "vendor_response": "fix-referenced",
+      "recall_advice": "Upgrade fflate to >= 0.8.3; for DSH, update @deepseek-ai/libreoffice-kit to a release that resolves fflate >= 0.8.3. A top-level fflate override may not replace the nested copy; verify the resolved tree. Advisory-only: no plugin-level yank.",
+      "replacement": null,
+      "yank_available": false,
+      "dsh_exposure": {
+        "pinned_version": "0.8.2",
+        "pinned_in": [
+          "@deepseek-ai/libreoffice-kit (nested dependency)"
+        ],
+        "reported_versions": [
+          "0.2.1-rc.2",
+          "0.2.1-rc.3",
+          "0.3.0-alpha.1"
+        ],
+        "status": "Reported in DSH 0.2.1-rc.2 / 0.2.1-rc.3 (#10847); follow-up says @deepseek-ai/libreoffice-kit@0.2.5 still pins fflate@0.8.2 as a nested dependency in 0.3.0-alpha.1 (still affected).",
+        "sources": [
+          "DSH-DISC-10847"
+        ]
+      },
+      "notes": "GHSA labels this medium while its CVSS v3.1 vector scores 7.5; both are shown as published, without overriding the source severity label.",
+      "provenance": {
+        "ghsa": "GHSA-px8p-9vwx-vf98",
+        "osv": [
+          "fflate@0.8.2"
+        ],
+        "discussions": [
+          10847
+        ]
+      }
+    },
+    {
+      "id": "CVE-2026-111497",
+      "aliases": [
+        "GHSA-9v8h-qqgm-4m35"
+      ],
+      "kind": "runtime-advisory",
+      "scope": "runtime_dependency",
+      "plugin_level": false,
+      "target_plugin": null,
+      "title": "Node.js / Brotli decoder out-of-bounds write (embedded DSH runtime)",
+      "summary": "NVD-analyzed critical buffer overflow in the Brotli decoder affecting Node.js lines that include 24.21.0. DSH Desktop 0.2.1-rc.2 reported an embedded Node 24.21.0 (DSH Discussions #10625); fixed Node releases include 22.23.4, 24.22.1 and 26.12.1.",
+      "package": {
+        "name": "node",
+        "ecosystem": "runtime",
+        "component": "embedded Node.js runtime (Desktop/Electron)",
+        "note": "DSH Desktop 0.2.1-rc.2 reported embedded Node 24.21.0 in DSH Discussions #10625; the embedded version in 0.3.0-rc.2 was not checked for this snapshot."
+      },
+      "affected_versions": "Node.js < 22.23.4; >= 23.0.0 < 24.22.1; >= 25.0.0 < 26.12.1 (Node CPE ranges in NVD; Brotli 1.0.3–1.2.0). DSH Desktop 0.2.1-rc.2 reported Node 24.21.0.",
+      "affected_ranges": [
+        {
+          "introduced": "0.0.0",
+          "fixed": "22.23.4"
+        },
+        {
+          "introduced": "23.0.0",
+          "fixed": "24.22.1"
+        },
+        {
+          "introduced": "25.0.0",
+          "fixed": "26.12.1"
+        }
+      ],
+      "version_matching": "semver",
+      "fixed_version": "24.22.1",
+      "fixed_versions": [
+        "22.23.4",
+        "24.22.1",
+        "26.12.1"
+      ],
+      "severity": "critical",
+      "cvss": {
+        "version": "3.1",
+        "score": 9.8,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "source": "nvd@nist.gov (primary)",
+        "v4": {
+          "score": 9.2,
+          "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X"
+        }
+      },
+      "cwe": [
+        "CWE-252",
+        "CWE-787"
+      ],
+      "sources": [
+        {
+          "type": "nvd",
+          "label": "NVD — CVE-2026-111497",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-111497"
+        },
+        {
+          "type": "ghsa",
+          "label": "GitHub Advisory — GHSA-9v8h-qqgm-4m35",
+          "url": "https://github.com/advisories/GHSA-9v8h-qqgm-4m35"
+        },
+        {
+          "type": "vendor-advisory",
+          "label": "Node.js October 2026 security releases",
+          "url": "https://nodejs.org/en/blog/vulnerability/october-2026-security-releases"
+        },
+        {
+          "type": "discussion",
+          "label": "DSH Discussions #10625 — 建议升级内嵌 Node：24.21.0 受 CVE-2026-111497（Brotli 越界写）等影响，修复版 24.22.1",
+          "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/10625"
+        }
+      ],
+      "discovered_date": "2026-10-22",
+      "verification_status": "authoritative-nvd",
+      "verification_notes": "NVD record published 2026-10-22, status: Analyzed. Primary CVSS is NVD v3.1 (9.8, critical); NVD v4.0 (9.2, critical) is also recorded. GHSA-9v8h-qqgm-4m35 covers the same issue. Node CPE ranges and fixed versions are taken from NVD configurations; the DSH embedded version is from DSH Discussions #10625.",
+      "disclosure_status": "public-cve",
+      "disclosure_notes": "Public CVE and GHSA; Node security releases are referenced by NVD; DSH exposure was raised publicly in DSH Discussions #10625.",
+      "vendor_response": "fix-referenced",
+      "recall_advice": "Upgrade the embedded runtime to Node >= 24.22.1 (or >= 22.23.4 on the 22.x line / >= 26.12.1 on the 26.x line). Check process.versions.node in the DSH Desktop build; do not rely on a DSH version string alone. Advisory-only: no plugin-level yank.",
+      "replacement": null,
+      "yank_available": false,
+      "dsh_exposure": {
+        "pinned_version": "24.21.0",
+        "reported_versions": [
+          "0.2.1-rc.2"
+        ],
+        "status": "DSH Desktop 0.2.1-rc.2 reported embedded Node 24.21.0 (DSH Discussions #10625). The embedded Node version in 0.3.0-rc.2 was not verified in this snapshot.",
+        "sources": [
+          "DSH-DISC-10625"
+        ]
+      },
+      "notes": "Non-plugin-level runtime dependency. NVD record also lists non-Node Brotli CPEs; this entry only maps the Node.js runtime range relevant to DSH.",
+      "provenance": {
+        "nvd": "CVE-2026-111497",
+        "ghsa": [
+          "GHSA-9v8h-qqgm-4m35"
+        ],
+        "discussions": [
+          10625
+        ]
+      }
+    }
+  ]
+}

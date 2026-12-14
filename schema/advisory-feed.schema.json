@@ -1,0 +1,191 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:dsh-advisory-feed:schema:0.1.0",
+  "title": "DSH Plugin-Level Advisory Feed (schema 0.1.0)",
+  "description": "Public-source seed feed of DSH plugin-level and adjacent advisories. Not a security certification; absence of an entry is not evidence of safety.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "feed_id",
+    "feed_version",
+    "title",
+    "snapshot_date",
+    "generated_at",
+    "license",
+    "disclaimer",
+    "scope_note",
+    "coverage",
+    "key_findings",
+    "disclosure_process",
+    "methodology",
+    "limitations",
+    "sources_used",
+    "advisories"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "const": "0.1.0" },
+    "feed_id": { "type": "string", "const": "dsh-advisory-feed" },
+    "feed_version": { "type": "string" },
+    "title": { "type": "string" },
+    "snapshot_date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "license": { "type": "string" },
+    "disclaimer": { "type": "string", "minLength": 40 },
+    "scope_note": { "type": "string" },
+    "coverage": { "type": "object" },
+    "key_findings": { "type": "array", "items": { "type": "string" } },
+    "disclosure_process": { "type": "object" },
+    "methodology": { "type": "object" },
+    "limitations": { "type": "array", "items": { "type": "string" } },
+    "sources_used": { "type": "array", "items": { "type": "object" } },
+    "advisories": {
+      "type": "array",
+      "minItems": 5,
+      "items": { "$ref": "#/$defs/advisory" }
+    }
+  },
+  "$defs": {
+    "source": {
+      "type": "object",
+      "required": ["type", "url"],
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "e.g. nvd, ghsa, osv, discussion, vendor-release, vendor-commit, vendor-advisory"
+        },
+        "label": { "type": "string" },
+        "url": { "type": "string", "pattern": "^https://" }
+      }
+    },
+    "range": {
+      "type": "object",
+      "description": "SemVer range. introduced inclusive ('0' = all); fixed exclusive; last_affected inclusive. Must have fixed or last_affected.",
+      "properties": {
+        "introduced": { "type": "string" },
+        "fixed": { "type": "string" },
+        "last_affected": { "type": "string" }
+      },
+      "anyOf": [
+        { "required": ["fixed"] },
+        { "required": ["last_affected"] }
+      ]
+    },
+    "cvss": {
+      "type": "object",
+      "required": ["version", "vector", "source"],
+      "properties": {
+        "version": { "type": "string" },
+        "score": { "type": ["number", "null"], "minimum": 0, "maximum": 10 },
+        "vector": { "type": "string", "pattern": "^CVSS:" },
+        "source": { "type": "string" },
+        "v4": {
+          "type": "object",
+          "properties": {
+            "score": { "type": ["number", "null"] },
+            "vector": { "type": ["string", "null"] }
+          }
+        }
+      }
+    },
+    "advisory": {
+      "type": "object",
+      "required": [
+        "id",
+        "aliases",
+        "kind",
+        "scope",
+        "plugin_level",
+        "target_plugin",
+        "title",
+        "summary",
+        "package",
+        "affected_versions",
+        "affected_ranges",
+        "version_matching",
+        "fixed_version",
+        "fixed_versions",
+        "severity",
+        "cvss",
+        "cwe",
+        "sources",
+        "discovered_date",
+        "verification_status",
+        "verification_notes",
+        "disclosure_status",
+        "disclosure_notes",
+        "vendor_response",
+        "recall_advice",
+        "replacement",
+        "yank_available",
+        "notes",
+        "provenance"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^(CVE-\\d{4}-\\d{4,}|GHSA-[a-z0-9]{4}-[a-z0-9]{4}-[a-z0-9]{4}|DSH-DISC-\\d+)$"
+        },
+        "aliases": { "type": "array", "items": { "type": "string" } },
+        "kind": {
+          "enum": ["cve", "ghsa", "dependency-advisory", "runtime-advisory", "community-report", "supply-chain-advisory", "design-advisory"]
+        },
+        "scope": {
+          "enum": ["plugin", "plugin_runtime", "plugin_ecosystem", "bundled_package", "host", "dependency", "runtime_dependency"]
+        },
+        "plugin_level": { "type": "boolean" },
+        "target_plugin": { "type": ["string", "null"] },
+        "title": { "type": "string" },
+        "summary": { "type": "string" },
+        "package": {
+          "type": "object",
+          "required": ["name", "ecosystem"],
+          "properties": {
+            "name": { "type": "string" },
+            "ecosystem": { "type": "string" },
+            "component": { "type": "string" },
+            "note": { "type": "string" },
+            "published_packages": { "type": "array", "items": { "type": "string" } },
+            "other_affected_packages": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "affected_versions": { "type": "string" },
+        "affected_ranges": { "type": "array", "items": { "$ref": "#/$defs/range" } },
+        "version_matching": { "enum": ["semver", "commit-only", "not-version-bound"] },
+        "fixed_version": { "type": ["string", "null"] },
+        "fixed_versions": { "type": "array", "items": { "type": "string" } },
+        "severity": { "enum": ["critical", "high", "medium", "low", "unscored"] },
+        "cvss": { "oneOf": [{ "$ref": "#/$defs/cvss" }, { "type": "null" }] },
+        "cwe": { "type": "array", "items": { "type": "string", "pattern": "^CWE-\\d+$" } },
+        "sources": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/source" } },
+        "discovered_date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "verification_status": {
+          "enum": ["authoritative-nvd", "authoritative-ghsa", "community-reproduced", "community-source-reviewed", "community-reported"]
+        },
+        "verification_notes": { "type": "string" },
+        "disclosure_status": {
+          "enum": ["public-cve", "public-ghsa", "public-discussion-no-advisory", "public-design-advisory", "public-supply-chain-advisory"]
+        },
+        "disclosure_notes": { "type": "string" },
+        "vendor_response": {
+          "enum": ["fix-referenced", "no-response-reported", "no-response-recorded", "contacted-response-unknown", "unknown"]
+        },
+        "recall_advice": { "type": "string" },
+        "replacement": { "type": ["string", "null"] },
+        "yank_available": { "type": "boolean" },
+        "dsh_exposure": {
+          "type": "object",
+          "properties": {
+            "pinned_version": { "type": ["string", "null"] },
+            "pinned_in": { "type": "array", "items": { "type": "string" } },
+            "reported_versions": { "type": "array", "items": { "type": "string" } },
+            "status": { "type": "string" },
+            "sources": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "related_ids": { "type": "array", "items": { "type": "string" } },
+        "notes": { "type": "string" },
+        "provenance": { "type": "object" }
+      }
+    }
+  }
+}

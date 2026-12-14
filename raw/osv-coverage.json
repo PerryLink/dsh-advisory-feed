@@ -1,0 +1,43 @@
+{
+  "fetched_at": "2026-12-14T15:15:50.829Z",
+  "source": "OSV API v1 (package name query, no version)",
+  "note": "Community packages are third-party DSH plugins/ecosystem tools; official packages are @deepseek-ai/dsh-* packages (not third-party plugins).",
+  "community": {
+    "dshmarket": [],
+    "dsh-plugin-catalog": [],
+    "dsh-trust-check": [],
+    "dsh-market-pro": [],
+    "@noob-stupid/dsh-plugin-console": [],
+    "dsh-plugin-health": [],
+    "dsh-undo-savepoint": [],
+    "dsh-open-market": [],
+    "@jieai/dsh-plugin-vet": [],
+    "dsh-score": [],
+    "dsh-secure-audit": [],
+    "dsh-policy-ledger": [],
+    "dsh-plugin-compat-check": [],
+    "dsh-hcb": [],
+    "testatum": [],
+    "dsh-attachment-local": [],
+    "dsh-tool-codereview": [],
+    "dsh-security": [],
+    "dsh-redteam-model": [],
+    "dsh-memento": [],
+    "dsh-plugin-shop": [],
+    "dsh-ee": [],
+    "dsh-client-connection": []
+  },
+  "official": {
+    "@deepseek-ai/dsh-attachment-local": [],
+    "@deepseek-ai/dsh-storage-json": [],
+    "@deepseek-ai/dsh-commands": [],
+    "@deepseek-ai/dsh-llm": [],
+    "@deepseek-ai/dsh-sandbox-policy": [],
+    "@deepseek-ai/dsh-session-projection": [],
+    "@deepseek-ai/dsh-session-title": [],
+    "@deepseek-ai/dsh-tool-todo": [],
+    "@deepseek-ai/dsh-client-connection": [
+      "GHSA-8m2g-8cgm-3vcp"
+    ]
+  }
+}

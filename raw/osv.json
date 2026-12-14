@@ -1,0 +1,3333 @@
+{
+  "fetched_at": "2026-12-14T15:15:50.829Z",
+  "source": "OSV API v1",
+  "api_url": "https://api.osv.dev/v1/query",
+  "pinned_queries": [
+    {
+      "package": "undici",
+      "version": "8.11.2",
+      "context": "Pinned by DSH 0.2.1-rc.2 / 0.2.1-rc.3 (DSH Discussions #10847)",
+      "returned_ids": [
+        "GHSA-2m5v-pch6-74hx",
+        "GHSA-4qv8-2p9j-2685",
+        "GHSA-4w7w-5xrc-9h26",
+        "GHSA-55wc-3pg8-jfw6",
+        "GHSA-9fm3-97px-rjf6",
+        "GHSA-f72v-6w45-q472",
+        "GHSA-qrxm-fqhp-jwvm",
+        "GHSA-xjj6-f33q-929c"
+      ],
+      "advisories": {
+        "GHSA-2m5v-pch6-74hx": {
+          "id": "GHSA-2m5v-pch6-74hx",
+          "aliases": [
+            "CVE-2026-109383"
+          ],
+          "summary": "undici vulnerable to TLS certificate validation bypass via dropped tls options in Agent",
+          "published": "2026-10-27T19:02:26Z",
+          "modified": "2026-10-27T19:15:22.407771210Z",
+          "severity": [
+            {
+              "type": "CVSS_V3",
+              "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N"
+            }
+          ],
+          "affected": [
+            {
+              "package": {
+                "name": "undici",
+                "ecosystem": "npm",
+                "purl": "pkg:npm/undici"
+              },
+              "ranges": [
+                {
+                  "type": "SEMVER",
+                  "events": [
+                    {
+                      "introduced": "4.0.0"
+                    },
+                    {
+                      "fixed": "6.29.1"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "package": {
+                "name": "undici",
+                "ecosystem": "npm",
+                "purl": "pkg:npm/undici"
+              },
+              "ranges": [
+                {
+                  "type": "SEMVER",
+                  "events": [
+                    {
+                      "introduced": "7.0.0"
+                    },
+                    {
+                      "fixed": "7.30.1"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "package": {
+                "name": "undici",
+                "ecosystem": "npm",
+                "purl": "pkg:npm/undici"
+              },
+              "ranges": [
+                {
+                  "type": "SEMVER",
+                  "events": [
+                    {
+                      "introduced": "8.0.0"
+                    },
+                    {
+                      "fixed": "8.12.2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "references": [
+            {
+              "type": "WEB",
+              "url": "https://github.com/nodejs/undici/security/advisories/GHSA-2m5v-pch6-74hx"
+            },
+            {
+              "type": "ADVISORY",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-109383"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/nodejs/undici/commit/04cb74b1db131ff8f5b4557dce811cbf5f4664b4"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/nodejs/undici/commit/8c59f6b302898cb2e9b0f7962cd7212b6e597c9f"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/nodejs/undici/commit/f75eac00ac177f7b2e6c8bfbd52d4113164286e6"
+            },
+            {
+              "type": "WEB",
+              "url": "https://cna.openjsf.org/security-advisories.html"
+            },
+            {
+              "type": "PACKAGE",
+              "url": "https://github.com/nodejs/undici"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/nodejs/undici/releases/tag/v6.29.1"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/nodejs/undici/releases/tag/v7.30.1"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/nodejs/undici/releases/tag/v8.12.2"
+            }
+          ],
+          "database_specific": {
+            "cwe_ids": [
+              "CWE-295"
+            ],
+            "severity": "HIGH",
+            "github_reviewed": true,
+            "github_reviewed_at": "2026-10-27T19:02:26Z",
+            "nvd_published_at": "2026-10-15T19:17:20Z"
+          }
+        },
+        "GHSA-4qv8-2p9j-2685": {
+          "id": "GHSA-4qv8-2p9j-2685",
+          "aliases": [
+            "CVE-2026-109924"
+          ],
+          "summary": "undici vulnerable to Denial of Service via unbounded memory in the EventSource parser",
+          "published": "2026-10-23T22:13:29Z",
+          "modified": "2026-10-23T22:30:04.104974737Z",
+          "severity": [
+            {
+              "type": "CVSS_V3",
+              "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+            }
+          ],
+          "affected": [
+            {
+              "package": {
+                "name": "undici",
+                "ecosystem": "npm",
+                "purl": "pkg:npm/undici"
+              },
+              "ranges": [
+                {
+                  "type": "SEMVER",
+                  "events": [
+                    {
+                      "introduced": "6.5.0"
+                    },
+                    {
+                      "fixed": "6.29.1"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "package": {
+                "name": "undici",
+                "ecosystem": "npm",
+                "purl": "pkg:npm/undici"
+              },
+              "ranges": [
+                {
+                  "type": "SEMVER",
+                  "events": [
+                    {
+                      "introduced": "7.0.0"
+                    },
+                    {
+                      "fixed": "7.30.1"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "package": {
+                "name": "undici",
+                "ecosystem": "npm",
+                "purl": "pkg:npm/undici"
+              },
+              "ranges": [
+                {
+                  "type": "SEMVER",
+                  "events": [
+                    {
+                      "introduced": "8.0.0"
+                    },
+                    {
+                      "fixed": "8.12.2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "references": [
+            {
+              "type": "WEB",
+              "url": "https://github.com/nodejs/undici/security/advisories/GHSA-4qv8-2p9j-2685"
+            },
+            {
+              "type": "ADVISORY",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-109924"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/nodejs/undici/commit/299162740d5f39120092277e70efacb4d151c1c6"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/nodejs/undici/commit/789ef26461c648480433846607154f52d74ec9ab"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/nodejs/undici/commit/c43b23fdc6b37e1283d4347408bb16800f867d9e"
+            },
+            {
+              "type": "WEB",
+              "url": "https://cna.openjsf.org/security-advisories.html"
+            },
+            {
+              "type": "PACKAGE",
+              "url": "https://github.com/nodejs/undici"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/nodejs/undici/releases/tag/v6.29.1"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/nodejs/undici/releases/tag/v7.30.1"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/nodejs/undici/releases/tag/v8.12.2"
+            }
+          ],
+          "database_specific": {
+            "github_reviewed": true,
+            "github_reviewed_at": "2026-10-23T22:13:29Z",
+            "nvd_published_at": "2026-10-15T19:17:22Z",
+            "cwe_ids": [
+              "CWE-770"
+            ],
+            "severity": "MODERATE"
+          }
+        },
+        "GHSA-4w7w-5xrc-9h26": {
+          "id": "GHSA-4w7w-5xrc-9h26",
+          "aliases": [
+            "CVE-2026-109829"
+          ],
+          "summary": "undici vulnerable to cache poisoning and cross-user disclosure via cross-origin redirects",
+          "published": "2026-10-27T19:02:31Z",
+          "modified": "2026-10-27T19:15:22.403656345Z",
+          "severity": [
+            {
+              "type": "CVSS_V3",
+              "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N"
+            }
+          ],
+          "affected": [
+            {
+              "package": {
+                "name": "undici",
+                "ecosystem": "npm",
+                "purl": "pkg:npm/undici"
+              },
+              "ranges": [
+                {
+                  "type": "SEMVER",
+                  "events": [
+                    {
+                      "introduced": "7.0.0"
+                    },
+                    {
+                      "fixed": "7.30.1"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "package": {
+                "name": "undici",
+                "ecosystem": "npm",
+                "purl": "pkg:npm/undici"
+              },
+              "ranges": [
+                {
+                  "type": "SEMVER",
+                  "events": [
+                    {
+                      "introduced": "8.0.0"
+                    },
+                    {
+                      "fixed": "8.12.2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "references": [
+            {
+              "type": "WEB",
+              "url": "https://github.com/nodejs/undici/security/advisories/GHSA-4w7w-5xrc-9h26"
+            },
+            {
+              "type": "ADVISORY",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-109829"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/nodejs/undici/commit/26c2bfb3def0b67241ce878e80657ed5d6c3efa8"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/nodejs/undici/commit/b20b82ad80a405a12b6ce1f341bcd418de390aa0"
+            },
+            {
+              "type": "WEB",
+              "url": "https://cna.openjsf.org/security-advisories.html"
+            },
+            {
+              "type": "PACKAGE",
+              "url": "https://github.com/nodejs/undici"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/nodejs/undici/releases/tag/v7.30.1"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/nodejs/undici/releases/tag/v8.12.2"
+            }
+          ],
+          "database_specific": {
+            "github_reviewed": true,
+            "github_reviewed_at": "2026-10-27T19:02:31Z",
+            "nvd_published_at": "2026-10-15T19:17:21Z",
+            "cwe_ids": [
+              "CWE-346",
+              "CWE-524"
+            ],
+            "severity": "HIGH"
+          }
+        },
+        "GHSA-55wc-3pg8-jfw6": {
+          "id": "GHSA-55wc-3pg8-jfw6",
+          "aliases": [
+            "CVE-2026-87029"
+          ],
+          "summary": "undici vulnerable to Denial of Service via unhandled exception in the decompress interceptor",
+          "published": "2026-10-27T19:02:10Z",
+          "modified": "2026-10-27T19:15:22.392692308Z",
+          "severity": [
+            {
+              "type": "CVSS_V3",
+              "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+            }
+          ],
+          "affected": [
+            {
+              "package": {
+                "name": "undici",
+                "ecosystem": "npm",
+                "purl": "pkg:npm/undici"
+              },
+              "ranges": [
+                {
+                  "type": "SEMVER",
+                  "events": [
+                    {
+                      "introduced": "7.15.0"
+                    },
+                    {
+                      "fixed": "7.30.1"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "package": {
+                "name": "undici",
+                "ecosystem": "npm",
+                "purl": "pkg:npm/undici"
+              },
+              "ranges": [
+                {
+                  "type": "SEMVER",
+                  "events": [
+                    {
+                      "introduced": "8.0.0"
+                    },
+                    {
+                      "fixed": "8.12.2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "references": [
+            {
+              "type": "WEB",
+              "url": "https://github.com/nodejs/undici/security/advisories/GHSA-55wc-3pg8-jfw6"
+            },
+            {
+              "type": "ADVISORY",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-87029"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/nodejs/undici/commit/63cba7712ca012b2603c6aeeb4c72d8692332cd0"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/nodejs/undici/commit/f851f315db1f2acce0ea668f88d9d0fa61c8420c"
+            },
+            {
+              "type": "WEB",
+              "url": "https://cna.openjsf.org/security-advisories.html"
+            },
+            {
+              "type": "PACKAGE",
+              "url": "https://github.com/nodejs/undici"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/nodejs/undici/releases/tag/v7.30.1"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/nodejs/undici/releases/tag/v8.12.2"
+            }
+          ],
+          "database_specific": {
+            "nvd_published_at": "2026-10-15T19:17:47Z",
+            "cwe_ids": [
+              "CWE-248"
+            ],
+            "severity": "MODERATE",
+            "github_reviewed": true,
+            "github_reviewed_at": "2026-10-27T19:02:10Z"
+          }
+        },
+        "GHSA-9fm3-97px-rjf6": {
+          "id": "GHSA-9fm3-97px-rjf6",
+          "aliases": [
+            "CVE-2026-109932"
+          ],
+          "summary": "undici WebSocket client vulnerable to Denial of Service via unbounded automatic PONG buffering",
+          "published": "2026-10-27T19:02:15Z",
+          "modified": "2026-10-27T19:15:22.400702743Z",
+          "severity": [
+            {
+              "type": "CVSS_V3",
+              "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+            }
+          ],
+          "affected": [
+            {
+              "package": {
+                "name": "undici",
+                "ecosystem": "npm",
+                "purl": "pkg:npm/undici"
+              },
+              "ranges": [
+                {
+                  "type": "SEMVER",
+                  "events": [
+                    {
+                      "introduced": "5.15.0"
+                    },
+                    {
+                      "fixed": "6.29.1"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "package": {
+                "name": "undici",
+                "ecosystem": "npm",
+                "purl": "pkg:npm/undici"
+              },
+              "ranges": [
+                {
+                  "type": "SEMVER",
+                  "events": [
+                    {
+                      "introduced": "7.0.0"
+                    },
+                    {
+                      "fixed": "7.30.1"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "package": {
+                "name": "undici",
+                "ecosystem": "npm",
+                "purl": "pkg:npm/undici"
+              },
+              "ranges": [
+                {
+                  "type": "SEMVER",
+                  "events": [
+                    {
+                      "introduced": "8.0.0"
+                    },
+                    {
+                      "fixed": "8.12.2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "references": [
+            {
+              "type": "WEB",
+              "url": "https://github.com/nodejs/undici/security/advisories/GHSA-9fm3-97px-rjf6"
+            },
+            {
+              "type": "ADVISORY",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-109932"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/nodejs/undici/commit/39f93e142df03e559fe7c3d1fc7fba9beee2c185"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/nodejs/undici/commit/53944624462b6797560288c55dbd8c66857bb495"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/nodejs/undici/commit/b217373bb024cd93f85eb5b3ffd25684855f60f8"
+            },
+            {
+              "type": "WEB",
+              "url": "https://cna.openjsf.org/security-advisories.html"
+            },
+            {
+              "type": "PACKAGE",
+              "url": "https://github.com/nodejs/undici"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/nodejs/undici/releases/tag/v6.29.1"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/nodejs/undici/releases/tag/v7.30.1"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/nodejs/undici/releases/tag/v8.12.2"
+            }
+          ],
+          "database_specific": {
+            "severity": "MODERATE",
+            "github_reviewed": true,
+            "github_reviewed_at": "2026-10-27T19:02:15Z",
+            "nvd_published_at": "2026-10-15T19:17:22Z",
+            "cwe_ids": [
+              "CWE-400",
+              "CWE-405",
+              "CWE-770"
+            ]
+          }
+        },
+        "GHSA-f72v-6w45-q472": {
+          "id": "GHSA-f72v-6w45-q472",
+          "aliases": [
+            "CVE-2026-109841"
+          ],
+          "summary": "undici vulnerable to Subresource Integrity bypass via non-lowercase algorithm tokens",
+          "published": "2026-10-23T22:12:57Z",
+          "modified": "2026-10-23T22:30:04.094314933Z",
+          "severity": [
+            {
+              "type": "CVSS_V3",
+              "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:H/A:N"
+            }
+          ],
+          "affected": [
+            {
+              "package": {
+                "name": "undici",
+                "ecosystem": "npm",
+                "purl": "pkg:npm/undici"
+              },
+              "ranges": [
+                {
+                  "type": "SEMVER",
+                  "events": [
+                    {
+                      "introduced": "7.15.0"
+                    },
+                    {
+                      "fixed": "7.30.1"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "package": {
+                "name": "undici",
+                "ecosystem": "npm",
+                "purl": "pkg:npm/undici"
+              },
+              "ranges": [
+                {
+                  "type": "SEMVER",
+                  "events": [
+                    {
+                      "introduced": "8.0.0"
+                    },
+                    {
+                      "fixed": "8.12.2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "references": [
+            {
+              "type": "WEB",
+              "url": "https://github.com/nodejs/undici/security/advisories/GHSA-f72v-6w45-q472"
+            },
+            {
+              "type": "ADVISORY",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-109841"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/nodejs/undici/commit/18bc8a1e09d15bc45815154a289dcf6fd5254d00"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/nodejs/undici/commit/4f7ef6806e532ab9e29ccd6229b1b9d241e1b1f0"
+            },
+            {
+              "type": "WEB",
+              "url": "https://cna.openjsf.org/security-advisories.html"
+            },
+            {
+              "type": "PACKAGE",
+              "url": "https://github.com/nodejs/undici"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/nodejs/undici/releases/tag/v7.30.1"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/nodejs/undici/releases/tag/v8.12.2"
+            }
+          ],
+          "database_specific": {
+            "github_reviewed_at": "2026-10-23T22:12:57Z",
+            "nvd_published_at": "2026-10-15T19:17:21Z",
+            "cwe_ids": [
+              "CWE-178"
+            ],
+            "severity": "MODERATE",
+            "github_reviewed": true
+          }
+        },
+        "GHSA-qrxm-fqhp-jwvm": {
+          "id": "GHSA-qrxm-fqhp-jwvm",
+          "aliases": [
+            "CVE-2026-87018"
+          ],
+          "summary": "undici vulnerable to Denial of Service via TLS 1.2 certificate-changing renegotiation",
+          "published": "2026-10-27T19:02:21Z",
+          "modified": "2026-10-27T19:15:22.403573595Z",
+          "severity": [
+            {
+              "type": "CVSS_V3",
+              "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+            }
+          ],
+          "affected": [
+            {
+              "package": {
+                "name": "undici",
+                "ecosystem": "npm",
+                "purl": "pkg:npm/undici"
+              },
+              "ranges": [
+                {
+                  "type": "SEMVER",
+                  "events": [
+                    {
+                      "introduced": "4.2.1"
+                    },
+                    {
+                      "fixed": "6.29.1"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "package": {
+                "name": "undici",
+                "ecosystem": "npm",
+                "purl": "pkg:npm/undici"
+              },
+              "ranges": [
+                {
+                  "type": "SEMVER",
+                  "events": [
+                    {
+                      "introduced": "7.0.0"
+                    },
+                    {
+                      "fixed": "7.30.1"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "package": {
+                "name": "undici",
+                "ecosystem": "npm",
+                "purl": "pkg:npm/undici"
+              },
+              "ranges": [
+                {
+                  "type": "SEMVER",
+                  "events": [
+                    {
+                      "introduced": "8.0.0"
+                    },
+                    {
+                      "fixed": "8.12.2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "references": [
+            {
+              "type": "WEB",
+              "url": "https://github.com/nodejs/undici/security/advisories/GHSA-qrxm-fqhp-jwvm"
+            },
+            {
+              "type": "ADVISORY",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-87018"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/nodejs/undici/commit/12cfd96c3f430897656e3edc1c5e02be8c1cd309"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/nodejs/undici/commit/b40fbfc0651703cf9fa9f6ced68b679f28d8bb28"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/nodejs/undici/commit/e257e9f8fb42eedd50727b9cf65e548c8925e4a8"
+            },
+            {
+              "type": "WEB",
+              "url": "https://cna.openjsf.org/security-advisories.html"
+            },
+            {
+              "type": "PACKAGE",
+              "url": "https://github.com/nodejs/undici"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/nodejs/undici/releases/tag/v6.29.1"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/nodejs/undici/releases/tag/v7.30.1"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/nodejs/undici/releases/tag/v8.12.2"
+            }
+          ],
+          "database_specific": {
+            "severity": "HIGH",
+            "github_reviewed": true,
+            "github_reviewed_at": "2026-10-27T19:02:21Z",
+            "nvd_published_at": "2026-10-15T19:17:46Z",
+            "cwe_ids": [
+              "CWE-248",
+              "CWE-617"
+            ]
+          }
+        },
+        "GHSA-xjj6-f33q-929c": {
+          "id": "GHSA-xjj6-f33q-929c",
+          "aliases": [
+            "CVE-2026-109869"
+          ],
+          "summary": "undici vulnerable to Denial of Service via unhandled error on excessive content-encodings",
+          "published": "2026-10-23T22:14:31Z",
+          "modified": "2026-10-23T22:30:05.007687918Z",
+          "severity": [
+            {
+              "type": "CVSS_V3",
+              "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+            }
+          ],
+          "affected": [
+            {
+              "package": {
+                "name": "undici",
+                "ecosystem": "npm",
+                "purl": "pkg:npm/undici"
+              },
+              "ranges": [
+                {
+                  "type": "SEMVER",
+                  "events": [
+                    {
+                      "introduced": "6.23.0"
+                    },
+                    {
+                      "fixed": "6.29.1"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "package": {
+                "name": "undici",
+                "ecosystem": "npm",
+                "purl": "pkg:npm/undici"
+              },
+              "ranges": [
+                {
+                  "type": "SEMVER",
+                  "events": [
+                    {
+                      "introduced": "7.18.0"
+                    },
+                    {
+                      "fixed": "7.30.1"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "package": {
+                "name": "undici",
+                "ecosystem": "npm",
+                "purl": "pkg:npm/undici"
+              },
+              "ranges": [
+                {
+                  "type": "SEMVER",
+                  "events": [
+                    {
+                      "introduced": "8.0.0"
+                    },
+                    {
+                      "fixed": "8.12.2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "references": [
+            {
+              "type": "WEB",
+              "url": "https://github.com/nodejs/undici/security/advisories/GHSA-xjj6-f33q-929c"
+            },
+            {
+              "type": "ADVISORY",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-109869"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/nodejs/undici/commit/07ded4941b1e72afec862958c3b8ddf468f3b429"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/nodejs/undici/commit/1325a87dfb3492f8e87e6b0a84b3bda4e82e3436"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/nodejs/undici/commit/b5084c7dc239172d75c336b1cd51ddac023938a5"
+            },
+            {
+              "type": "WEB",
+              "url": "https://cna.openjsf.org/security-advisories.html"
+            },
+            {
+              "type": "PACKAGE",
+              "url": "https://github.com/nodejs/undici"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/nodejs/undici/releases/tag/v6.29.1"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/nodejs/undici/releases/tag/v7.30.1"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/nodejs/undici/releases/tag/v8.12.2"
+            }
+          ],
+          "database_specific": {
+            "cwe_ids": [
+              "CWE-248",
+              "CWE-459"
+            ],
+            "severity": "HIGH",
+            "github_reviewed": true,
+            "github_reviewed_at": "2026-10-23T22:14:31Z",
+            "nvd_published_at": "2026-10-15T19:17:21Z"
+          }
+        }
+      }
+    },
+    {
+      "package": "zod",
+      "version": "4.4.3",
+      "context": "Pinned by ~50 @deepseek-ai/dsh-* packages in DSH 0.2.1-rc.2 / 0.2.1-rc.3 (DSH Discussions #10847)",
+      "returned_ids": [
+        "GHSA-mrhx-c7xc-m3w5"
+      ],
+      "advisories": {
+        "GHSA-mrhx-c7xc-m3w5": {
+          "id": "GHSA-mrhx-c7xc-m3w5",
+          "aliases": [
+            "CVE-2023-54404"
+          ],
+          "summary": "Zod can exhaust memory while validating oversized constrained collections",
+          "published": "2026-10-01T18:32:46Z",
+          "modified": "2026-10-23T18:30:09.376405885Z",
+          "severity": [
+            {
+              "type": "CVSS_V3",
+              "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+            },
+            {
+              "type": "CVSS_V4",
+              "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N"
+            }
+          ],
+          "affected": [
+            {
+              "package": {
+                "name": "zod",
+                "ecosystem": "npm",
+                "purl": "pkg:npm/zod"
+              },
+              "ranges": [
+                {
+                  "type": "SEMVER",
+                  "events": [
+                    {
+                      "introduced": "0"
+                    },
+                    {
+                      "fixed": "4.6.6"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "references": [
+            {
+              "type": "ADVISORY",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-54404"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/colinhacks/zod/issues/1872"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/colinhacks/zod/pull/6475"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/colinhacks/zod/pull/6652"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/colinhacks/zod/commit/a0ebf970f2d752e5f58527cd2942ff48be4f46bd"
+            },
+            {
+              "type": "PACKAGE",
+              "url": "https://github.com/colinhacks/zod"
+            },
+            {
+              "type": "WEB",
+              "url": "https://www.vulncheck.com/advisories/zod-uncontrolled-resource-consumption-via-array-validation"
+            }
+          ],
+          "database_specific": {
+            "github_reviewed": true,
+            "github_reviewed_at": "2026-10-23T18:26:50Z",
+            "nvd_published_at": "2026-10-01T18:17:11Z",
+            "cwe_ids": [
+              "CWE-770"
+            ],
+            "severity": "HIGH"
+          }
+        }
+      }
+    },
+    {
+      "package": "@modelcontextprotocol/client",
+      "version": "2.2.0",
+      "context": "Pinned by dsh-mcp-client; reported still pinned in DSH 0.3.0-alpha.1 (DSH Discussions #10847)",
+      "returned_ids": [
+        "GHSA-6prh-2h8m-c8cw"
+      ],
+      "advisories": {
+        "GHSA-6prh-2h8m-c8cw": {
+          "id": "GHSA-6prh-2h8m-c8cw",
+          "aliases": [
+            "CVE-2026-111769"
+          ],
+          "summary": "MCP TypeScript client SDK: HTTP client transports and OAuth requests followed cross-origin redirects and re-sent custom headers and request bodies",
+          "published": "2026-10-20T18:26:30Z",
+          "modified": "2026-10-20T18:45:09.465104395Z",
+          "severity": [
+            {
+              "type": "CVSS_V3",
+              "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:L/A:N"
+            }
+          ],
+          "affected": [
+            {
+              "package": {
+                "name": "@modelcontextprotocol/sdk",
+                "ecosystem": "npm",
+                "purl": "pkg:npm/%40modelcontextprotocol/sdk"
+              },
+              "ranges": [
+                {
+                  "type": "SEMVER",
+                  "events": [
+                    {
+                      "introduced": "0"
+                    },
+                    {
+                      "fixed": "1.32.0"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "package": {
+                "name": "@modelcontextprotocol/client",
+                "ecosystem": "npm",
+                "purl": "pkg:npm/%40modelcontextprotocol/client"
+              },
+              "ranges": [
+                {
+                  "type": "SEMVER",
+                  "events": [
+                    {
+                      "introduced": "2.0.0"
+                    },
+                    {
+                      "fixed": "2.3.0"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "references": [
+            {
+              "type": "WEB",
+              "url": "https://github.com/modelcontextprotocol/typescript-sdk/security/advisories/GHSA-6prh-2h8m-c8cw"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/modelcontextprotocol/typescript-sdk/pull/2901"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/modelcontextprotocol/typescript-sdk/pull/2902"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/modelcontextprotocol/typescript-sdk/commit/30bfe5139f4b0825c90cd725f9a7e3f9af5e120d"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/modelcontextprotocol/typescript-sdk/commit/433eb413dc305ebeb93b8ebcde0095a8fc0d5fa0"
+            },
+            {
+              "type": "PACKAGE",
+              "url": "https://github.com/modelcontextprotocol/typescript-sdk"
+            }
+          ],
+          "database_specific": {
+            "severity": "MODERATE",
+            "github_reviewed": true,
+            "github_reviewed_at": "2026-10-20T18:26:30Z",
+            "nvd_published_at": null,
+            "cwe_ids": [
+              "CWE-200"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "package": "fflate",
+      "version": "0.8.2",
+      "context": "Nested pin in @deepseek-ai/libreoffice-kit; reported still pinned in DSH 0.3.0-alpha.1 (DSH Discussions #10847)",
+      "returned_ids": [
+        "GHSA-px8p-9vwx-vf98"
+      ],
+      "advisories": {
+        "GHSA-px8p-9vwx-vf98": {
+          "id": "GHSA-px8p-9vwx-vf98",
+          "aliases": [
+            "CVE-2026-45820"
+          ],
+          "summary": "fflate unzipSync can enter an infinite loop when parsing malformed ZIP64 archives",
+          "published": "2026-07-22T09:32:13Z",
+          "modified": "2026-09-10T03:50:52.758792289Z",
+          "severity": [
+            {
+              "type": "CVSS_V3",
+              "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+            },
+            {
+              "type": "CVSS_V4",
+              "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N/E:U/S:N/AU:Y/R:U/V:D/RE:M/U:Amber"
+            }
+          ],
+          "affected": [
+            {
+              "package": {
+                "name": "fflate",
+                "ecosystem": "npm",
+                "purl": "pkg:npm/fflate"
+              },
+              "ranges": [
+                {
+                  "type": "SEMVER",
+                  "events": [
+                    {
+                      "introduced": "0.4.5"
+                    },
+                    {
+                      "fixed": "0.4.9"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "package": {
+                "name": "fflate",
+                "ecosystem": "npm",
+                "purl": "pkg:npm/fflate"
+              },
+              "ranges": [
+                {
+                  "type": "SEMVER",
+                  "events": [
+                    {
+                      "introduced": "0.5.0"
+                    },
+                    {
+                      "fixed": "0.5.4"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "package": {
+                "name": "fflate",
+                "ecosystem": "npm",
+                "purl": "pkg:npm/fflate"
+              },
+              "ranges": [
+                {
+                  "type": "SEMVER",
+                  "events": [
+                    {
+                      "introduced": "0.6.0"
+                    },
+                    {
+                      "fixed": "0.6.11"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "package": {
+                "name": "fflate",
+                "ecosystem": "npm",
+                "purl": "pkg:npm/fflate"
+              },
+              "ranges": [
+                {
+                  "type": "SEMVER",
+                  "events": [
+                    {
+                      "introduced": "0.7.0"
+                    },
+                    {
+                      "fixed": "0.7.5"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "package": {
+                "name": "fflate",
+                "ecosystem": "npm",
+                "purl": "pkg:npm/fflate"
+              },
+              "ranges": [
+                {
+                  "type": "SEMVER",
+                  "events": [
+                    {
+                      "introduced": "0.8.0"
+                    },
+                    {
+                      "fixed": "0.8.3"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "references": [
+            {
+              "type": "ADVISORY",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-45820"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/101arrowz/fflate/commit/e6d5e6e1076892f72770ac732d83c81da9f3316e"
+            },
+            {
+              "type": "PACKAGE",
+              "url": "https://github.com/101arrowz/fflate"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/101arrowz/fflate/blob/f7873560ad229c22c4b23b06c6a3806ffde77569/src/index.ts#L2714"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/101arrowz/fflate/releases/tag/v0.8.3"
+            }
+          ],
+          "database_specific": {
+            "github_reviewed": true,
+            "github_reviewed_at": "2026-09-03T14:58:12Z",
+            "nvd_published_at": "2026-07-22T08:16:23Z",
+            "cwe_ids": [
+              "CWE-400"
+            ],
+            "severity": "MODERATE"
+          }
+        }
+      }
+    },
+    {
+      "package": "@modelcontextprotocol/server",
+      "version": "2.2.0",
+      "context": "Pinned by dsh-cua-mcp / mcp-client; reported in DSH 0.3.0-alpha.1 and 0.3.0-rc.1 (DSH Discussions #10847, #15548)",
+      "returned_ids": [
+        "GHSA-46jr-4wx8-v453",
+        "GHSA-jm63-cq47-j5jp",
+        "GHSA-rvq5-wwqv-78pq"
+      ],
+      "advisories": {
+        "GHSA-46jr-4wx8-v453": {
+          "id": "GHSA-46jr-4wx8-v453",
+          "aliases": [
+            "CVE-2026-111768"
+          ],
+          "summary": "MCP TypeScript SDK: One HTTP request within the default size limit could exhaust server memory during validation",
+          "published": "2026-10-20T20:06:35Z",
+          "modified": "2026-10-20T20:15:05.222078887Z",
+          "severity": [
+            {
+              "type": "CVSS_V3",
+              "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+            }
+          ],
+          "affected": [
+            {
+              "package": {
+                "name": "@modelcontextprotocol/sdk",
+                "ecosystem": "npm",
+                "purl": "pkg:npm/%40modelcontextprotocol/sdk"
+              },
+              "ranges": [
+                {
+                  "type": "SEMVER",
+                  "events": [
+                    {
+                      "introduced": "1.3.0"
+                    },
+                    {
+                      "fixed": "1.32.0"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "package": {
+                "name": "@modelcontextprotocol/server",
+                "ecosystem": "npm",
+                "purl": "pkg:npm/%40modelcontextprotocol/server"
+              },
+              "ranges": [
+                {
+                  "type": "SEMVER",
+                  "events": [
+                    {
+                      "introduced": "2.0.0"
+                    },
+                    {
+                      "fixed": "2.3.0"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "references": [
+            {
+              "type": "WEB",
+              "url": "https://github.com/modelcontextprotocol/typescript-sdk/security/advisories/GHSA-46jr-4wx8-v453"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/modelcontextprotocol/typescript-sdk/pull/2926"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/modelcontextprotocol/typescript-sdk/pull/2927"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/modelcontextprotocol/typescript-sdk/commit/6d8dbc6cb590edf766fcb66b636ca6b654e99c37"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/modelcontextprotocol/typescript-sdk/commit/fd26801b3b387742fe24a90ed4b275dd6072209f"
+            },
+            {
+              "type": "PACKAGE",
+              "url": "https://github.com/modelcontextprotocol/typescript-sdk"
+            }
+          ],
+          "database_specific": {
+            "cwe_ids": [
+              "CWE-770"
+            ],
+            "severity": "HIGH",
+            "github_reviewed": true,
+            "github_reviewed_at": "2026-10-20T20:06:35Z",
+            "nvd_published_at": null
+          }
+        },
+        "GHSA-jm63-cq47-j5jp": {
+          "id": "GHSA-jm63-cq47-j5jp",
+          "aliases": [
+            "CVE-2026-111770"
+          ],
+          "summary": "MCP  TypeScript server SDK: Shared transport or server instances delivered one HTTP client's messages to another",
+          "published": "2026-10-20T20:07:29Z",
+          "modified": "2026-10-20T20:15:05.217388038Z",
+          "severity": [
+            {
+              "type": "CVSS_V3",
+              "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:L/A:H"
+            }
+          ],
+          "affected": [
+            {
+              "package": {
+                "name": "@modelcontextprotocol/server",
+                "ecosystem": "npm",
+                "purl": "pkg:npm/%40modelcontextprotocol/server"
+              },
+              "ranges": [
+                {
+                  "type": "SEMVER",
+                  "events": [
+                    {
+                      "introduced": "2.0.0"
+                    },
+                    {
+                      "fixed": "2.3.0"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "references": [
+            {
+              "type": "WEB",
+              "url": "https://github.com/modelcontextprotocol/typescript-sdk/security/advisories/GHSA-jm63-cq47-j5jp"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/modelcontextprotocol/typescript-sdk/pull/2918"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/modelcontextprotocol/typescript-sdk/commit/84804c22e45a662675a198f853b7f00063838a8d"
+            },
+            {
+              "type": "PACKAGE",
+              "url": "https://github.com/modelcontextprotocol/typescript-sdk"
+            }
+          ],
+          "database_specific": {
+            "cwe_ids": [
+              "CWE-362"
+            ],
+            "severity": "HIGH",
+            "github_reviewed": true,
+            "github_reviewed_at": "2026-10-20T20:07:29Z",
+            "nvd_published_at": null
+          }
+        },
+        "GHSA-rvq5-wwqv-78pq": {
+          "id": "GHSA-rvq5-wwqv-78pq",
+          "aliases": [
+            "CVE-2026-111771"
+          ],
+          "summary": "MCP TypeScript SDK: Server bearer authentication accepted tokens issued for another service",
+          "published": "2026-10-20T19:43:36Z",
+          "modified": "2026-10-20T20:00:04.595309934Z",
+          "severity": [
+            {
+              "type": "CVSS_V3",
+              "score": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:N"
+            }
+          ],
+          "affected": [
+            {
+              "package": {
+                "name": "@modelcontextprotocol/sdk",
+                "ecosystem": "npm",
+                "purl": "pkg:npm/%40modelcontextprotocol/sdk"
+              },
+              "ranges": [
+                {
+                  "type": "SEMVER",
+                  "events": [
+                    {
+                      "introduced": "1.6.0"
+                    },
+                    {
+                      "fixed": "1.32.0"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "package": {
+                "name": "@modelcontextprotocol/server",
+                "ecosystem": "npm",
+                "purl": "pkg:npm/%40modelcontextprotocol/server"
+              },
+              "ranges": [
+                {
+                  "type": "SEMVER",
+                  "events": [
+                    {
+                      "introduced": "2.0.0"
+                    },
+                    {
+                      "fixed": "2.3.0"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "package": {
+                "name": "@modelcontextprotocol/express",
+                "ecosystem": "npm",
+                "purl": "pkg:npm/%40modelcontextprotocol/express"
+              },
+              "ranges": [
+                {
+                  "type": "SEMVER",
+                  "events": [
+                    {
+                      "introduced": "2.0.0"
+                    },
+                    {
+                      "fixed": "2.0.2"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "package": {
+                "name": "@modelcontextprotocol/server-legacy",
+                "ecosystem": "npm",
+                "purl": "pkg:npm/%40modelcontextprotocol/server-legacy"
+              },
+              "ranges": [
+                {
+                  "type": "SEMVER",
+                  "events": [
+                    {
+                      "introduced": "2.0.0"
+                    },
+                    {
+                      "fixed": "2.3.1"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "references": [
+            {
+              "type": "WEB",
+              "url": "https://github.com/modelcontextprotocol/typescript-sdk/security/advisories/GHSA-rvq5-wwqv-78pq"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/modelcontextprotocol/typescript-sdk/commit/40f8f4e229d963cd7fd2890bda2aeebe7005299a"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/modelcontextprotocol/typescript-sdk/commit/5a0724d14cf34a27a3b070224d2996cdd611df9f"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/modelcontextprotocol/typescript-sdk/commit/5a1867390b91b8836f49af76c45427279f513325"
+            },
+            {
+              "type": "PACKAGE",
+              "url": "https://github.com/modelcontextprotocol/typescript-sdk"
+            }
+          ],
+          "database_specific": {
+            "github_reviewed": true,
+            "github_reviewed_at": "2026-10-20T19:43:36Z",
+            "nvd_published_at": null,
+            "cwe_ids": [
+              "CWE-863"
+            ],
+            "severity": "MODERATE"
+          }
+        }
+      }
+    },
+    {
+      "package": "tar",
+      "version": "7.5.24",
+      "context": "Resolved in DSH 0.3.0-alpha.1; DSH declares tar ranges such as ^7.5.22 (DSH Discussions #10847, #15548)",
+      "returned_ids": [
+        "GHSA-25mm-r35j-6hgm",
+        "GHSA-343g-5v7x-x325",
+        "GHSA-3wwj-8j6r-q339",
+        "GHSA-4pf9-5fpx-xmr6",
+        "GHSA-5qxq-cgm8-6j7r",
+        "GHSA-6wwr-g865-f46r",
+        "GHSA-72fp-85cc-g945",
+        "GHSA-7c32-79xj-j3jp",
+        "GHSA-9239-v992-p74f",
+        "GHSA-98v3-7xjr-fg83",
+        "GHSA-9hmx-4f52-v64x",
+        "GHSA-ffhw-4r4q-5cwv",
+        "GHSA-gvrf-jx37-rjv5",
+        "GHSA-hqgx-p3r3-2cfg",
+        "GHSA-jmj2-9c5q-vw73",
+        "GHSA-mhqm-9wj8-w7r4",
+        "GHSA-mpg7-vg3p-wc3m",
+        "GHSA-p96f-8xj2-g85p",
+        "GHSA-qv2w-fc3h-pm27",
+        "GHSA-rgjp-p5j7-w36x",
+        "GHSA-wpwg-r92p-fjjh",
+        "GHSA-xm6h-2993-3ch9"
+      ],
+      "advisories": {
+        "GHSA-25mm-r35j-6hgm": {
+          "id": "GHSA-25mm-r35j-6hgm",
+          "aliases": [
+            "CVE-2026-140252"
+          ],
+          "summary": "node-tar UnpackSync never completes sync-stream extraction after any failing entry (PEND/UNPEND imbalance)",
+          "published": "2026-12-01T19:27:34Z",
+          "modified": "2026-12-01T19:45:12.860725013Z",
+          "severity": [
+            {
+              "type": "CVSS_V4",
+              "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N"
+            }
+          ],
+          "affected": [
+            {
+              "package": {
+                "name": "tar",
+                "ecosystem": "npm",
+                "purl": "pkg:npm/tar"
+              },
+              "ranges": [
+                {
+                  "type": "SEMVER",
+                  "events": [
+                    {
+                      "introduced": "7.5.22"
+                    },
+                    {
+                      "fixed": "8.0.0"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "references": [
+            {
+              "type": "WEB",
+              "url": "https://github.com/isaacs/node-tar/security/advisories/GHSA-25mm-r35j-6hgm"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/isaacs/node-tar/commit/73b352e0010d6c99794ea7374800816a46d3bdb2"
+            },
+            {
+              "type": "PACKAGE",
+              "url": "https://github.com/isaacs/node-tar"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/isaacs/node-tar/releases/tag/v8.0.0"
+            }
+          ],
+          "database_specific": {
+            "github_reviewed": true,
+            "github_reviewed_at": "2026-12-01T19:27:34Z",
+            "nvd_published_at": null,
+            "cwe_ids": [
+              "CWE-667",
+              "CWE-696",
+              "CWE-911"
+            ],
+            "severity": "HIGH"
+          }
+        },
+        "GHSA-343g-5v7x-x325": {
+          "id": "GHSA-343g-5v7x-x325",
+          "aliases": [
+            "CVE-2026-140118"
+          ],
+          "summary": "node-tar: Uncapped linkpath drives quadratic getDirs in async path reservation causing uncatchable OOM DoS",
+          "published": "2026-12-07T15:34:18Z",
+          "modified": "2026-12-07T15:45:09.449093368Z",
+          "severity": [
+            {
+              "type": "CVSS_V4",
+              "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N"
+            }
+          ],
+          "affected": [
+            {
+              "package": {
+                "name": "tar",
+                "ecosystem": "npm",
+                "purl": "pkg:npm/tar"
+              },
+              "ranges": [
+                {
+                  "type": "SEMVER",
+                  "events": [
+                    {
+                      "introduced": "0"
+                    },
+                    {
+                      "fixed": "8.0.0"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "references": [
+            {
+              "type": "WEB",
+              "url": "https://github.com/isaacs/node-tar/security/advisories/GHSA-343g-5v7x-x325"
+            },
+            {
+              "type": "ADVISORY",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140118"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/isaacs/node-tar/commit/73b352e0010d6c99794ea7374800816a46d3bdb2"
+            },
+            {
+              "type": "PACKAGE",
+              "url": "https://github.com/isaacs/node-tar"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/isaacs/node-tar/releases/tag/v8.0.0"
+            }
+          ],
+          "database_specific": {
+            "github_reviewed_at": "2026-12-07T15:34:18Z",
+            "nvd_published_at": "2026-12-01T17:17:35Z",
+            "cwe_ids": [
+              "CWE-400",
+              "CWE-407"
+            ],
+            "severity": "HIGH",
+            "github_reviewed": true
+          }
+        },
+        "GHSA-3wwj-8j6r-q339": {
+          "id": "GHSA-3wwj-8j6r-q339",
+          "aliases": [
+            "CVE-2026-140250"
+          ],
+          "summary": "node-tar: Symlink containment bypass via chained symlinks lets tar.x() create links that resolve outside the extraction directory (regression since 7.5.5)",
+          "published": "2026-12-02T00:54:08Z",
+          "modified": "2026-12-02T01:45:50.627948823Z",
+          "severity": [
+            {
+              "type": "CVSS_V4",
+              "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:L/VI:H/VA:L/SC:N/SI:N/SA:N"
+            }
+          ],
+          "affected": [
+            {
+              "package": {
+                "name": "tar",
+                "ecosystem": "npm",
+                "purl": "pkg:npm/tar"
+              },
+              "ranges": [
+                {
+                  "type": "SEMVER",
+                  "events": [
+                    {
+                      "introduced": "7.5.5"
+                    },
+                    {
+                      "fixed": "8.0.0"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "references": [
+            {
+              "type": "WEB",
+              "url": "https://github.com/isaacs/node-tar/security/advisories/GHSA-3wwj-8j6r-q339"
+            },
+            {
+              "type": "ADVISORY",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140250"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/isaacs/node-tar/commit/23b368128b6cf7d4c26f2e302c0e4a82f70a6e3d"
+            },
+            {
+              "type": "PACKAGE",
+              "url": "https://github.com/isaacs/node-tar"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/isaacs/node-tar/releases/tag/v8.0.0"
+            }
+          ],
+          "database_specific": {
+            "severity": "HIGH",
+            "github_reviewed": true,
+            "github_reviewed_at": "2026-12-02T00:54:08Z",
+            "nvd_published_at": "2026-12-01T19:17:14Z",
+            "cwe_ids": [
+              "CWE-22",
+              "CWE-59"
+            ]
+          }
+        },
+        "GHSA-4pf9-5fpx-xmr6": {
+          "id": "GHSA-4pf9-5fpx-xmr6",
+          "aliases": [
+            "CVE-2026-140249"
+          ],
+          "summary": "node-tar: Symlink target escapes the extraction directory through an in-archive symlink chain",
+          "published": "2026-12-02T00:57:44Z",
+          "modified": "2026-12-02T01:45:49.665652623Z",
+          "severity": [
+            {
+              "type": "CVSS_V4",
+              "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:L/VI:H/VA:L/SC:N/SI:N/SA:N"
+            }
+          ],
+          "affected": [
+            {
+              "package": {
+                "name": "tar",
+                "ecosystem": "npm",
+                "purl": "pkg:npm/tar"
+              },
+              "ranges": [
+                {
+                  "type": "SEMVER",
+                  "events": [
+                    {
+                      "introduced": "7.5.5"
+                    },
+                    {
+                      "fixed": "8.0.0"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "references": [
+            {
+              "type": "WEB",
+              "url": "https://github.com/isaacs/node-tar/security/advisories/GHSA-4pf9-5fpx-xmr6"
+            },
+            {
+              "type": "ADVISORY",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140249"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/isaacs/node-tar/commit/23b368128b6cf7d4c26f2e302c0e4a82f70a6e3d"
+            },
+            {
+              "type": "PACKAGE",
+              "url": "https://github.com/isaacs/node-tar"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/isaacs/node-tar/releases/tag/v8.0.0"
+            }
+          ],
+          "database_specific": {
+            "github_reviewed": true,
+            "github_reviewed_at": "2026-12-02T00:57:44Z",
+            "nvd_published_at": "2026-12-01T18:17:29Z",
+            "cwe_ids": [
+              "CWE-22",
+              "CWE-59"
+            ],
+            "severity": "HIGH"
+          }
+        },
+        "GHSA-5qxq-cgm8-6j7r": {
+          "id": "GHSA-5qxq-cgm8-6j7r",
+          "aliases": [
+            "CVE-2026-140119"
+          ],
+          "summary": "node-tar async extract: deep symlink linkpath reaches quadratic getDirs, causing uncatchable heap-exhaustion DoS",
+          "published": "2026-12-07T15:34:40Z",
+          "modified": "2026-12-07T15:45:09.446620826Z",
+          "severity": [
+            {
+              "type": "CVSS_V4",
+              "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N"
+            }
+          ],
+          "affected": [
+            {
+              "package": {
+                "name": "tar",
+                "ecosystem": "npm",
+                "purl": "pkg:npm/tar"
+              },
+              "ranges": [
+                {
+                  "type": "SEMVER",
+                  "events": [
+                    {
+                      "introduced": "0"
+                    },
+                    {
+                      "fixed": "8.0.0"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "references": [
+            {
+              "type": "WEB",
+              "url": "https://github.com/isaacs/node-tar/security/advisories/GHSA-5qxq-cgm8-6j7r"
+            },
+            {
+              "type": "ADVISORY",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140119"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/isaacs/node-tar/commit/73b352e0010d6c99794ea7374800816a46d3bdb2"
+            },
+            {
+              "type": "PACKAGE",
+              "url": "https://github.com/isaacs/node-tar"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/isaacs/node-tar/releases/tag/v8.0.0"
+            }
+          ],
+          "database_specific": {
+            "cwe_ids": [
+              "CWE-400",
+              "CWE-407"
+            ],
+            "severity": "HIGH",
+            "github_reviewed": true,
+            "github_reviewed_at": "2026-12-07T15:34:40Z",
+            "nvd_published_at": "2026-12-01T17:17:35Z"
+          }
+        },
+        "GHSA-6wwr-g865-f46r": {
+          "id": "GHSA-6wwr-g865-f46r",
+          "aliases": [
+            "CVE-2026-140248"
+          ],
+          "summary": "node-tar: Nested symlink target can escape node-tar extraction root",
+          "published": "2026-12-02T00:58:18Z",
+          "modified": "2026-12-02T01:45:49.561022478Z",
+          "severity": [
+            {
+              "type": "CVSS_V4",
+              "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:L/VI:H/VA:L/SC:N/SI:N/SA:N"
+            }
+          ],
+          "affected": [
+            {
+              "package": {
+                "name": "tar",
+                "ecosystem": "npm",
+                "purl": "pkg:npm/tar"
+              },
+              "ranges": [
+                {
+                  "type": "SEMVER",
+                  "events": [
+                    {
+                      "introduced": "7.5.22"
+                    },
+                    {
+                      "fixed": "8.0.0"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "references": [
+            {
+              "type": "WEB",
+              "url": "https://github.com/isaacs/node-tar/security/advisories/GHSA-6wwr-g865-f46r"
+            },
+            {
+              "type": "ADVISORY",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140248"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/isaacs/node-tar/commit/23b368128b6cf7d4c26f2e302c0e4a82f70a6e3d"
+            },
+            {
+              "type": "PACKAGE",
+              "url": "https://github.com/isaacs/node-tar"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/isaacs/node-tar/releases/tag/v8.0.0"
+            }
+          ],
+          "database_specific": {
+            "github_reviewed_at": "2026-12-02T00:58:18Z",
+            "nvd_published_at": "2026-12-01T18:17:29Z",
+            "cwe_ids": [
+              "CWE-59"
+            ],
+            "severity": "HIGH",
+            "github_reviewed": true
+          }
+        },
+        "GHSA-72fp-85cc-g945": {
+          "id": "GHSA-72fp-85cc-g945",
+          "aliases": [
+            "CVE-2026-140241"
+          ],
+          "summary": "node-tar crashes the process with an uncaught exception on a 4-byte zstd magic header when the Node runtime lacks native zstd",
+          "published": "2026-12-02T01:15:55Z",
+          "modified": "2026-12-02T01:45:49.560272768Z",
+          "severity": [
+            {
+              "type": "CVSS_V4",
+              "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N"
+            }
+          ],
+          "affected": [
+            {
+              "package": {
+                "name": "tar",
+                "ecosystem": "npm",
+                "purl": "pkg:npm/tar"
+              },
+              "ranges": [
+                {
+                  "type": "SEMVER",
+                  "events": [
+                    {
+                      "introduced": "7.5.22"
+                    },
+                    {
+                      "fixed": "8.0.0"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "references": [
+            {
+              "type": "WEB",
+              "url": "https://github.com/isaacs/node-tar/security/advisories/GHSA-72fp-85cc-g945"
+            },
+            {
+              "type": "ADVISORY",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140241"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/isaacs/node-tar/commit/73b352e0010d6c99794ea7374800816a46d3bdb2"
+            },
+            {
+              "type": "PACKAGE",
+              "url": "https://github.com/isaacs/node-tar"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/isaacs/node-tar/releases/tag/v8.0.0"
+            }
+          ],
+          "database_specific": {
+            "nvd_published_at": "2026-12-01T18:17:28Z",
+            "cwe_ids": [
+              "CWE-248",
+              "CWE-755"
+            ],
+            "severity": "HIGH",
+            "github_reviewed": true,
+            "github_reviewed_at": "2026-12-02T01:15:55Z"
+          }
+        },
+        "GHSA-7c32-79xj-j3jp": {
+          "id": "GHSA-7c32-79xj-j3jp",
+          "aliases": [
+            "CVE-2026-140240"
+          ],
+          "summary": "node-tar: A small archive exhausts memory or CPU through path-reservation bookkeeping",
+          "published": "2026-12-02T01:23:10Z",
+          "modified": "2026-12-02T01:45:50.015916451Z",
+          "severity": [
+            {
+              "type": "CVSS_V4",
+              "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N"
+            }
+          ],
+          "affected": [
+            {
+              "package": {
+                "name": "tar",
+                "ecosystem": "npm",
+                "purl": "pkg:npm/tar"
+              },
+              "ranges": [
+                {
+                  "type": "SEMVER",
+                  "events": [
+                    {
+                      "introduced": "0"
+                    },
+                    {
+                      "fixed": "8.0.2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "references": [
+            {
+              "type": "WEB",
+              "url": "https://github.com/isaacs/node-tar/security/advisories/GHSA-7c32-79xj-j3jp"
+            },
+            {
+              "type": "ADVISORY",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140240"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/isaacs/node-tar/commit/73b352e0010d6c99794ea7374800816a46d3bdb2"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/isaacs/node-tar/commit/de87900752566867b422de0ebfe6592b30fa9786"
+            },
+            {
+              "type": "PACKAGE",
+              "url": "https://github.com/isaacs/node-tar"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/isaacs/node-tar/releases/tag/v8.0.2"
+            }
+          ],
+          "database_specific": {
+            "nvd_published_at": "2026-12-01T18:17:27Z",
+            "cwe_ids": [
+              "CWE-401",
+              "CWE-407",
+              "CWE-770"
+            ],
+            "severity": "HIGH",
+            "github_reviewed": true,
+            "github_reviewed_at": "2026-12-02T01:23:10Z"
+          }
+        },
+        "GHSA-9239-v992-p74f": {
+          "id": "GHSA-9239-v992-p74f",
+          "aliases": [
+            "CVE-2026-140229"
+          ],
+          "summary": "node-tar: Denial of service via unbounded memory allocation bypassing maxDecompressionRatio",
+          "published": "2026-12-05T00:16:01Z",
+          "modified": "2026-12-05T18:48:25.160105754Z",
+          "severity": [
+            {
+              "type": "CVSS_V4",
+              "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N"
+            }
+          ],
+          "affected": [
+            {
+              "package": {
+                "name": "tar",
+                "ecosystem": "npm",
+                "purl": "pkg:npm/tar"
+              },
+              "ranges": [
+                {
+                  "type": "SEMVER",
+                  "events": [
+                    {
+                      "introduced": "0"
+                    },
+                    {
+                      "fixed": "8.0.0"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "references": [
+            {
+              "type": "WEB",
+              "url": "https://github.com/isaacs/node-tar/security/advisories/GHSA-9239-v992-p74f"
+            },
+            {
+              "type": "ADVISORY",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140229"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/isaacs/node-tar/commit/73b352e0010d6c99794ea7374800816a46d3bdb2"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/isaacs/node-tar/commit/da66090c7a44b2140bd4a6343c478a8e411e1aa7"
+            },
+            {
+              "type": "PACKAGE",
+              "url": "https://github.com/isaacs/node-tar"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/isaacs/node-tar/releases/tag/v8.0.0"
+            }
+          ],
+          "database_specific": {
+            "nvd_published_at": "2026-12-01T17:17:35Z",
+            "cwe_ids": [
+              "CWE-770"
+            ],
+            "severity": "HIGH",
+            "github_reviewed": true,
+            "github_reviewed_at": "2026-12-05T00:16:01Z"
+          }
+        },
+        "GHSA-98v3-7xjr-fg83": {
+          "id": "GHSA-98v3-7xjr-fg83",
+          "aliases": [
+            "CVE-2026-140251"
+          ],
+          "summary": "node-tar async extraction deadlocks permanently when an entry's linkpath is a hierarchical relative of its own path",
+          "published": "2026-12-02T00:50:20Z",
+          "modified": "2026-12-02T01:45:49.916508138Z",
+          "severity": [
+            {
+              "type": "CVSS_V4",
+              "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N"
+            }
+          ],
+          "affected": [
+            {
+              "package": {
+                "name": "tar",
+                "ecosystem": "npm",
+                "purl": "pkg:npm/tar"
+              },
+              "ranges": [
+                {
+                  "type": "SEMVER",
+                  "events": [
+                    {
+                      "introduced": "7.5.22"
+                    },
+                    {
+                      "fixed": "8.0.0"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "references": [
+            {
+              "type": "WEB",
+              "url": "https://github.com/isaacs/node-tar/security/advisories/GHSA-98v3-7xjr-fg83"
+            },
+            {
+              "type": "ADVISORY",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140251"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/isaacs/node-tar/commit/73b352e0010d6c99794ea7374800816a46d3bdb2"
+            },
+            {
+              "type": "PACKAGE",
+              "url": "https://github.com/isaacs/node-tar"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/isaacs/node-tar/releases/tag/v8.0.0"
+            }
+          ],
+          "database_specific": {
+            "github_reviewed": true,
+            "github_reviewed_at": "2026-12-02T00:50:20Z",
+            "nvd_published_at": "2026-12-01T19:17:14Z",
+            "cwe_ids": [
+              "CWE-667",
+              "CWE-833"
+            ],
+            "severity": "HIGH"
+          }
+        },
+        "GHSA-9hmx-4f52-v64x": {
+          "id": "GHSA-9hmx-4f52-v64x",
+          "aliases": [
+            "CVE-2026-140231"
+          ],
+          "summary": "node-tar: Decompression within the ratio limit is buffered in memory without backpressure, and zero-size entries queue without bound",
+          "published": "2026-12-02T18:28:28Z",
+          "modified": "2026-12-02T18:45:12.088525524Z",
+          "severity": [
+            {
+              "type": "CVSS_V4",
+              "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N"
+            }
+          ],
+          "affected": [
+            {
+              "package": {
+                "name": "tar",
+                "ecosystem": "npm",
+                "purl": "pkg:npm/tar"
+              },
+              "ranges": [
+                {
+                  "type": "SEMVER",
+                  "events": [
+                    {
+                      "introduced": "0"
+                    },
+                    {
+                      "fixed": "8.0.0"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "references": [
+            {
+              "type": "WEB",
+              "url": "https://github.com/isaacs/node-tar/security/advisories/GHSA-9hmx-4f52-v64x"
+            },
+            {
+              "type": "ADVISORY",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140231"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/isaacs/node-tar/commit/da66090c7a44b2140bd4a6343c478a8e411e1aa7"
+            },
+            {
+              "type": "PACKAGE",
+              "url": "https://github.com/isaacs/node-tar"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/isaacs/node-tar/releases/tag/v8.0.0"
+            }
+          ],
+          "database_specific": {
+            "cwe_ids": [
+              "CWE-409",
+              "CWE-770"
+            ],
+            "severity": "HIGH",
+            "github_reviewed": true,
+            "github_reviewed_at": "2026-12-02T18:28:28Z",
+            "nvd_published_at": "2026-12-01T17:17:35Z"
+          }
+        },
+        "GHSA-ffhw-4r4q-5cwv": {
+          "id": "GHSA-ffhw-4r4q-5cwv",
+          "aliases": [
+            "CVE-2026-140239"
+          ],
+          "summary": "node-tar: Global PAX extended header injects attacker-controlled linkpath into tar.Parser entries, bypassing strict-mode validation",
+          "published": "2026-12-02T01:25:07Z",
+          "modified": "2026-12-02T01:45:50.622427386Z",
+          "severity": [
+            {
+              "type": "CVSS_V4",
+              "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:L/VI:H/VA:L/SC:N/SI:N/SA:N"
+            }
+          ],
+          "affected": [
+            {
+              "package": {
+                "name": "tar",
+                "ecosystem": "npm",
+                "purl": "pkg:npm/tar"
+              },
+              "ranges": [
+                {
+                  "type": "SEMVER",
+                  "events": [
+                    {
+                      "introduced": "0"
+                    },
+                    {
+                      "fixed": "8.0.0"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "references": [
+            {
+              "type": "WEB",
+              "url": "https://github.com/isaacs/node-tar/security/advisories/GHSA-ffhw-4r4q-5cwv"
+            },
+            {
+              "type": "ADVISORY",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140239"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/isaacs/node-tar/commit/f351e5b4a8916bc8c8f821d0ad926a17d26ea237"
+            },
+            {
+              "type": "PACKAGE",
+              "url": "https://github.com/isaacs/node-tar"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/isaacs/node-tar/releases/tag/v8.0.0"
+            }
+          ],
+          "database_specific": {
+            "severity": "HIGH",
+            "github_reviewed": true,
+            "github_reviewed_at": "2026-12-02T01:25:07Z",
+            "nvd_published_at": "2026-12-01T18:17:27Z",
+            "cwe_ids": [
+              "CWE-20",
+              "CWE-345"
+            ]
+          }
+        },
+        "GHSA-gvrf-jx37-rjv5": {
+          "id": "GHSA-gvrf-jx37-rjv5",
+          "aliases": [
+            "CVE-2026-140247"
+          ],
+          "summary": "node-tar: Symlink linkpath escape check is lexical: '..' after an in-archive symlink creates symlinks outside the extraction directory",
+          "published": "2026-12-02T01:01:59Z",
+          "modified": "2026-12-02T01:45:50.373833873Z",
+          "severity": [
+            {
+              "type": "CVSS_V4",
+              "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:L/VI:H/VA:L/SC:N/SI:N/SA:N"
+            }
+          ],
+          "affected": [
+            {
+              "package": {
+                "name": "tar",
+                "ecosystem": "npm",
+                "purl": "pkg:npm/tar"
+              },
+              "ranges": [
+                {
+                  "type": "SEMVER",
+                  "events": [
+                    {
+                      "introduced": "0"
+                    },
+                    {
+                      "fixed": "8.0.0"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "references": [
+            {
+              "type": "WEB",
+              "url": "https://github.com/isaacs/node-tar/security/advisories/GHSA-gvrf-jx37-rjv5"
+            },
+            {
+              "type": "ADVISORY",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140247"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/isaacs/node-tar/commit/23b368128b6cf7d4c26f2e302c0e4a82f70a6e3d"
+            },
+            {
+              "type": "PACKAGE",
+              "url": "https://github.com/isaacs/node-tar"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/isaacs/node-tar/releases/tag/v8.0.0"
+            }
+          ],
+          "database_specific": {
+            "github_reviewed_at": "2026-12-02T01:01:59Z",
+            "nvd_published_at": "2026-12-01T18:17:29Z",
+            "cwe_ids": [
+              "CWE-22",
+              "CWE-59"
+            ],
+            "severity": "HIGH",
+            "github_reviewed": true
+          }
+        },
+        "GHSA-hqgx-p3r3-2cfg": {
+          "id": "GHSA-hqgx-p3r3-2cfg",
+          "aliases": [
+            "CVE-2026-140246"
+          ],
+          "summary": "node-tar: SymbolicLink extraction escapes the extraction directory on non-Windows hosts via a backslash separator differential",
+          "published": "2026-12-02T01:09:07Z",
+          "modified": "2026-12-02T01:45:49.511568175Z",
+          "severity": [
+            {
+              "type": "CVSS_V4",
+              "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:L/VI:H/VA:L/SC:N/SI:N/SA:N"
+            }
+          ],
+          "affected": [
+            {
+              "package": {
+                "name": "tar",
+                "ecosystem": "npm",
+                "purl": "pkg:npm/tar"
+              },
+              "ranges": [
+                {
+                  "type": "SEMVER",
+                  "events": [
+                    {
+                      "introduced": "0"
+                    },
+                    {
+                      "fixed": "8.0.0"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "references": [
+            {
+              "type": "WEB",
+              "url": "https://github.com/isaacs/node-tar/security/advisories/GHSA-hqgx-p3r3-2cfg"
+            },
+            {
+              "type": "ADVISORY",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140246"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/isaacs/node-tar/commit/23b368128b6cf7d4c26f2e302c0e4a82f70a6e3d"
+            },
+            {
+              "type": "PACKAGE",
+              "url": "https://github.com/isaacs/node-tar"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/isaacs/node-tar/releases/tag/v8.0.0"
+            }
+          ],
+          "database_specific": {
+            "cwe_ids": [
+              "CWE-22",
+              "CWE-59"
+            ],
+            "severity": "HIGH",
+            "github_reviewed": true,
+            "github_reviewed_at": "2026-12-02T01:09:07Z",
+            "nvd_published_at": "2026-12-01T18:17:28Z"
+          }
+        },
+        "GHSA-jmj2-9c5q-vw73": {
+          "id": "GHSA-jmj2-9c5q-vw73",
+          "aliases": [
+            "CVE-2026-140245"
+          ],
+          "summary": "node-tar: Symlink linkpath containment bypass via entry paths ending in '/.'",
+          "published": "2026-12-02T01:09:38Z",
+          "modified": "2026-12-02T01:45:50.777856678Z",
+          "severity": [
+            {
+              "type": "CVSS_V4",
+              "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:L/VI:H/VA:L/SC:N/SI:N/SA:N"
+            }
+          ],
+          "affected": [
+            {
+              "package": {
+                "name": "tar",
+                "ecosystem": "npm",
+                "purl": "pkg:npm/tar"
+              },
+              "ranges": [
+                {
+                  "type": "SEMVER",
+                  "events": [
+                    {
+                      "introduced": "7.5.5"
+                    },
+                    {
+                      "fixed": "8.0.0"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "references": [
+            {
+              "type": "WEB",
+              "url": "https://github.com/isaacs/node-tar/security/advisories/GHSA-jmj2-9c5q-vw73"
+            },
+            {
+              "type": "ADVISORY",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140245"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/isaacs/node-tar/commit/23b368128b6cf7d4c26f2e302c0e4a82f70a6e3d"
+            },
+            {
+              "type": "PACKAGE",
+              "url": "https://github.com/isaacs/node-tar"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/isaacs/node-tar/releases/tag/v8.0.0"
+            }
+          ],
+          "database_specific": {
+            "github_reviewed_at": "2026-12-02T01:09:38Z",
+            "nvd_published_at": "2026-12-01T18:17:28Z",
+            "cwe_ids": [
+              "CWE-22"
+            ],
+            "severity": "HIGH",
+            "github_reviewed": true
+          }
+        },
+        "GHSA-mhqm-9wj8-w7r4": {
+          "id": "GHSA-mhqm-9wj8-w7r4",
+          "aliases": [
+            "CVE-2026-140244"
+          ],
+          "summary": "node-tar: Symlink containment bypass via nested symlink + '..' (lexical linkpath check)",
+          "published": "2026-12-02T01:10:55Z",
+          "modified": "2026-12-02T01:45:50.782426899Z",
+          "severity": [
+            {
+              "type": "CVSS_V4",
+              "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:L/VI:H/VA:L/SC:N/SI:N/SA:N"
+            }
+          ],
+          "affected": [
+            {
+              "package": {
+                "name": "tar",
+                "ecosystem": "npm",
+                "purl": "pkg:npm/tar"
+              },
+              "ranges": [
+                {
+                  "type": "SEMVER",
+                  "events": [
+                    {
+                      "introduced": "0"
+                    },
+                    {
+                      "fixed": "8.0.0"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "references": [
+            {
+              "type": "WEB",
+              "url": "https://github.com/isaacs/node-tar/security/advisories/GHSA-mhqm-9wj8-w7r4"
+            },
+            {
+              "type": "ADVISORY",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140244"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/isaacs/node-tar/commit/23b368128b6cf7d4c26f2e302c0e4a82f70a6e3d"
+            },
+            {
+              "type": "PACKAGE",
+              "url": "https://github.com/isaacs/node-tar"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/isaacs/node-tar/releases/tag/v8.0.0"
+            }
+          ],
+          "database_specific": {
+            "github_reviewed_at": "2026-12-02T01:10:55Z",
+            "nvd_published_at": "2026-12-01T18:17:28Z",
+            "cwe_ids": [
+              "CWE-22",
+              "CWE-59"
+            ],
+            "severity": "HIGH",
+            "github_reviewed": true
+          }
+        },
+        "GHSA-mpg7-vg3p-wc3m": {
+          "id": "GHSA-mpg7-vg3p-wc3m",
+          "aliases": [
+            "CVE-2026-140238"
+          ],
+          "summary": "node-tar: Newline injection in PAX extended-header records enables entry-attribute forgery (path overwrite → npm postinstall RCE on Windows)",
+          "published": "2026-12-02T01:26:18Z",
+          "modified": "2026-12-02T01:45:50.774107334Z",
+          "severity": [
+            {
+              "type": "CVSS_V4",
+              "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:L/VI:H/VA:L/SC:N/SI:N/SA:N"
+            }
+          ],
+          "affected": [
+            {
+              "package": {
+                "name": "tar",
+                "ecosystem": "npm",
+                "purl": "pkg:npm/tar"
+              },
+              "ranges": [
+                {
+                  "type": "SEMVER",
+                  "events": [
+                    {
+                      "introduced": "0"
+                    },
+                    {
+                      "fixed": "8.0.0"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "references": [
+            {
+              "type": "WEB",
+              "url": "https://github.com/isaacs/node-tar/security/advisories/GHSA-mpg7-vg3p-wc3m"
+            },
+            {
+              "type": "ADVISORY",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140238"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/isaacs/node-tar/commit/f351e5b4a8916bc8c8f821d0ad926a17d26ea237"
+            },
+            {
+              "type": "PACKAGE",
+              "url": "https://github.com/isaacs/node-tar"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/isaacs/node-tar/releases/tag/v8.0.0"
+            }
+          ],
+          "database_specific": {
+            "github_reviewed_at": "2026-12-02T01:26:18Z",
+            "nvd_published_at": "2026-12-01T18:17:27Z",
+            "cwe_ids": [
+              "CWE-22",
+              "CWE-93"
+            ],
+            "severity": "HIGH",
+            "github_reviewed": true
+          }
+        },
+        "GHSA-p96f-8xj2-g85p": {
+          "id": "GHSA-p96f-8xj2-g85p",
+          "aliases": [
+            "CVE-2026-140237"
+          ],
+          "summary": "node-tar: ReadEntry pending PAX size reapplication permits metadata-body file smuggling ",
+          "published": "2026-12-02T01:33:14Z",
+          "modified": "2026-12-02T01:45:51.026968283Z",
+          "severity": [
+            {
+              "type": "CVSS_V4",
+              "score": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:N/VC:N/VI:H/VA:N/SC:N/SI:N/SA:N"
+            }
+          ],
+          "affected": [
+            {
+              "package": {
+                "name": "tar",
+                "ecosystem": "npm",
+                "purl": "pkg:npm/tar"
+              },
+              "ranges": [
+                {
+                  "type": "SEMVER",
+                  "events": [
+                    {
+                      "introduced": "7.0.0"
+                    },
+                    {
+                      "fixed": "8.0.0"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "references": [
+            {
+              "type": "WEB",
+              "url": "https://github.com/isaacs/node-tar/security/advisories/GHSA-p96f-8xj2-g85p"
+            },
+            {
+              "type": "ADVISORY",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140237"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/isaacs/node-tar/commit/f351e5b4a8916bc8c8f821d0ad926a17d26ea237"
+            },
+            {
+              "type": "PACKAGE",
+              "url": "https://github.com/isaacs/node-tar"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/isaacs/node-tar/releases/tag/v8.0.0"
+            }
+          ],
+          "database_specific": {
+            "nvd_published_at": "2026-12-01T18:17:27Z",
+            "cwe_ids": [
+              "CWE-436"
+            ],
+            "severity": "MODERATE",
+            "github_reviewed": true,
+            "github_reviewed_at": "2026-12-02T01:33:14Z"
+          }
+        },
+        "GHSA-qv2w-fc3h-pm27": {
+          "id": "GHSA-qv2w-fc3h-pm27",
+          "aliases": [
+            "CVE-2026-140236"
+          ],
+          "summary": "node-tar: Archive framing differential from PAX size still being applied to GNU/PAX meta entries via ReadEntry and related size/precedence inconsistencies",
+          "published": "2026-12-02T01:38:09Z",
+          "modified": "2026-12-02T01:45:51.640327306Z",
+          "severity": [
+            {
+              "type": "CVSS_V4",
+              "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:L/VI:H/VA:L/SC:N/SI:N/SA:N"
+            }
+          ],
+          "affected": [
+            {
+              "package": {
+                "name": "tar",
+                "ecosystem": "npm",
+                "purl": "pkg:npm/tar"
+              },
+              "ranges": [
+                {
+                  "type": "SEMVER",
+                  "events": [
+                    {
+                      "introduced": "0"
+                    },
+                    {
+                      "fixed": "8.0.0"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "references": [
+            {
+              "type": "WEB",
+              "url": "https://github.com/isaacs/node-tar/security/advisories/GHSA-qv2w-fc3h-pm27"
+            },
+            {
+              "type": "ADVISORY",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140236"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/isaacs/node-tar/commit/f351e5b4a8916bc8c8f821d0ad926a17d26ea237"
+            },
+            {
+              "type": "PACKAGE",
+              "url": "https://github.com/isaacs/node-tar"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/isaacs/node-tar/releases/tag/v8.0.0"
+            }
+          ],
+          "database_specific": {
+            "nvd_published_at": "2026-12-01T18:17:27Z",
+            "cwe_ids": [
+              "CWE-436"
+            ],
+            "severity": "HIGH",
+            "github_reviewed": true,
+            "github_reviewed_at": "2026-12-02T01:38:09Z"
+          }
+        },
+        "GHSA-rgjp-p5j7-w36x": {
+          "id": "GHSA-rgjp-p5j7-w36x",
+          "aliases": [
+            "CVE-2026-140235"
+          ],
+          "summary": "node-tar parses PAX extended headers by newline-splitting instead of length-delimiting, causing record dropping and forged-field injection",
+          "published": "2026-12-02T01:38:49Z",
+          "modified": "2026-12-02T01:45:31.472509437Z",
+          "severity": [
+            {
+              "type": "CVSS_V4",
+              "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:L/VI:H/VA:L/SC:N/SI:N/SA:N"
+            }
+          ],
+          "affected": [
+            {
+              "package": {
+                "name": "tar",
+                "ecosystem": "npm",
+                "purl": "pkg:npm/tar"
+              },
+              "ranges": [
+                {
+                  "type": "SEMVER",
+                  "events": [
+                    {
+                      "introduced": "7.5.0"
+                    },
+                    {
+                      "fixed": "8.0.0"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "references": [
+            {
+              "type": "WEB",
+              "url": "https://github.com/isaacs/node-tar/security/advisories/GHSA-rgjp-p5j7-w36x"
+            },
+            {
+              "type": "ADVISORY",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140235"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/isaacs/node-tar/commit/f351e5b4a8916bc8c8f821d0ad926a17d26ea237"
+            },
+            {
+              "type": "PACKAGE",
+              "url": "https://github.com/isaacs/node-tar"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/isaacs/node-tar/releases/tag/v8.0.0"
+            }
+          ],
+          "database_specific": {
+            "nvd_published_at": "2026-12-01T18:17:27Z",
+            "cwe_ids": [
+              "CWE-20",
+              "CWE-436"
+            ],
+            "severity": "HIGH",
+            "github_reviewed": true,
+            "github_reviewed_at": "2026-12-02T01:38:49Z"
+          }
+        },
+        "GHSA-wpwg-r92p-fjjh": {
+          "id": "GHSA-wpwg-r92p-fjjh",
+          "aliases": [
+            "CVE-2026-140234"
+          ],
+          "summary": "node-tar: Incomplete NUL-byte truncation in ustar, GNU, and PAX names causes name differentials and async crashes",
+          "published": "2026-12-02T01:45:20Z",
+          "modified": "2026-12-02T02:00:05.507557448Z",
+          "severity": [
+            {
+              "type": "CVSS_V4",
+              "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:L/VA:H/SC:N/SI:N/SA:N"
+            }
+          ],
+          "affected": [
+            {
+              "package": {
+                "name": "tar",
+                "ecosystem": "npm",
+                "purl": "pkg:npm/tar"
+              },
+              "ranges": [
+                {
+                  "type": "SEMVER",
+                  "events": [
+                    {
+                      "introduced": "0"
+                    },
+                    {
+                      "fixed": "8.0.0"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "references": [
+            {
+              "type": "WEB",
+              "url": "https://github.com/isaacs/node-tar/security/advisories/GHSA-wpwg-r92p-fjjh"
+            },
+            {
+              "type": "ADVISORY",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140234"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/isaacs/node-tar/commit/f351e5b4a8916bc8c8f821d0ad926a17d26ea237"
+            },
+            {
+              "type": "PACKAGE",
+              "url": "https://github.com/isaacs/node-tar"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/isaacs/node-tar/releases/tag/v8.0.0"
+            }
+          ],
+          "database_specific": {
+            "cwe_ids": [
+              "CWE-158"
+            ],
+            "severity": "HIGH",
+            "github_reviewed": true,
+            "github_reviewed_at": "2026-12-02T01:45:20Z",
+            "nvd_published_at": "2026-12-01T18:17:26Z"
+          }
+        },
+        "GHSA-xm6h-2993-3ch9": {
+          "id": "GHSA-xm6h-2993-3ch9",
+          "aliases": [
+            "CVE-2026-140230"
+          ],
+          "summary": "node-tar PathReservations.getDirs() quadratic memory amplification via unbounded symlink linkpath depth — uncatchable OOM process kill",
+          "published": "2026-12-02T18:33:13Z",
+          "modified": "2026-12-02T18:45:12.084552901Z",
+          "severity": [
+            {
+              "type": "CVSS_V4",
+              "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N"
+            }
+          ],
+          "affected": [
+            {
+              "package": {
+                "name": "tar",
+                "ecosystem": "npm",
+                "purl": "pkg:npm/tar"
+              },
+              "ranges": [
+                {
+                  "type": "SEMVER",
+                  "events": [
+                    {
+                      "introduced": "0"
+                    },
+                    {
+                      "fixed": "8.0.0"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "references": [
+            {
+              "type": "WEB",
+              "url": "https://github.com/isaacs/node-tar/security/advisories/GHSA-xm6h-2993-3ch9"
+            },
+            {
+              "type": "ADVISORY",
+              "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140230"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/isaacs/node-tar/commit/73b352e0010d6c99794ea7374800816a46d3bdb2"
+            },
+            {
+              "type": "PACKAGE",
+              "url": "https://github.com/isaacs/node-tar"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/isaacs/node-tar/releases/tag/v8.0.0"
+            }
+          ],
+          "database_specific": {
+            "severity": "HIGH",
+            "github_reviewed": true,
+            "github_reviewed_at": "2026-12-02T18:33:13Z",
+            "nvd_published_at": "2026-12-01T17:17:35Z",
+            "cwe_ids": [
+              "CWE-400"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "package": "sharp",
+      "version": "0.35.3",
+      "context": "Example older host pin from DSH Discussions #12376; DSH 0.2.2-rc.1 itself pins sharp 0.35.5",
+      "returned_ids": [
+        "GHSA-rgj7-g3m4-5g8c",
+        "GHSA-wq5f-xc86-pv6w"
+      ],
+      "advisories": {
+        "GHSA-rgj7-g3m4-5g8c": {
+          "id": "GHSA-rgj7-g3m4-5g8c",
+          "aliases": [
+            "CVE-2026-114112"
+          ],
+          "summary": "sharp: Vulnerabilities in libheif: GHSA-g89c-p67h-r497 and GHSA-2jg2-4ch7-h545",
+          "published": "2026-09-08T21:25:11Z",
+          "modified": "2026-10-21T10:57:29.264848152Z",
+          "severity": [
+            {
+              "type": "CVSS_V4",
+              "score": "CVSS:4.0/AV:L/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H"
+            }
+          ],
+          "affected": [
+            {
+              "package": {
+                "name": "sharp",
+                "ecosystem": "npm",
+                "purl": "pkg:npm/sharp"
+              },
+              "ranges": [
+                {
+                  "type": "SEMVER",
+                  "events": [
+                    {
+                      "introduced": "0"
+                    },
+                    {
+                      "fixed": "0.35.4"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "references": [
+            {
+              "type": "WEB",
+              "url": "https://github.com/lovell/sharp/security/advisories/GHSA-rgj7-g3m4-5g8c"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/strukturag/libheif/security/advisories/GHSA-2jg2-4ch7-h545"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/strukturag/libheif/security/advisories/GHSA-g89c-p67h-r497"
+            },
+            {
+              "type": "PACKAGE",
+              "url": "https://github.com/lovell/sharp"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/lovell/sharp/releases/tag/v0.35.4"
+            }
+          ],
+          "database_specific": {
+            "github_reviewed": true,
+            "github_reviewed_at": "2026-09-08T21:25:11Z",
+            "nvd_published_at": null,
+            "cwe_ids": [
+              "CWE-122"
+            ],
+            "severity": "HIGH"
+          }
+        },
+        "GHSA-wq5f-xc86-pv6w": {
+          "id": "GHSA-wq5f-xc86-pv6w",
+          "aliases": [
+            "CVE-2026-114111"
+          ],
+          "summary": "sharp : Vulnerability in librsvg dependency CVE-2026-96889",
+          "published": "2026-10-06T13:43:57Z",
+          "modified": "2026-10-21T10:57:27.441638733Z",
+          "severity": [
+            {
+              "type": "CVSS_V4",
+              "score": "CVSS:4.0/AV:L/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H"
+            }
+          ],
+          "affected": [
+            {
+              "package": {
+                "name": "sharp",
+                "ecosystem": "npm",
+                "purl": "pkg:npm/sharp"
+              },
+              "ranges": [
+                {
+                  "type": "SEMVER",
+                  "events": [
+                    {
+                      "introduced": "0"
+                    },
+                    {
+                      "fixed": "0.35.5"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "references": [
+            {
+              "type": "WEB",
+              "url": "https://github.com/lovell/sharp/security/advisories/GHSA-wq5f-xc86-pv6w"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/lovell/sharp/commit/96de105d9d36ab04c76c2b78b97255171630d236"
+            },
+            {
+              "type": "PACKAGE",
+              "url": "https://github.com/lovell/sharp"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/lovell/sharp/releases/tag/v0.35.5"
+            },
+            {
+              "type": "WEB",
+              "url": "https://gitlab.gnome.org/GNOME/librsvg/-/work_items/1241"
+            },
+            {
+              "type": "WEB",
+              "url": "https://www.cve.org/CVERecord?id=CVE-2026-96889"
+            }
+          ],
+          "database_specific": {
+            "github_reviewed_at": "2026-10-06T13:43:57Z",
+            "nvd_published_at": null,
+            "cwe_ids": [
+              "CWE-1395",
+              "CWE-416"
+            ],
+            "severity": "HIGH",
+            "github_reviewed": true
+          }
+        }
+      }
+    },
+    {
+      "package": "undici",
+      "version": "8.12.4",
+      "context": "Resolved in DSH 0.3.0-alpha.1 (resolved status reported in DSH Discussions #10847)",
+      "returned_ids": [],
+      "advisories": {}
+    },
+    {
+      "package": "zod",
+      "version": "4.6.6",
+      "context": "Resolved in DSH 0.3.0-alpha.1 (resolved status reported in DSH Discussions #10847)",
+      "returned_ids": [],
+      "advisories": {}
+    }
+  ]
+}

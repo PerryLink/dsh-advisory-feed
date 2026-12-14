@@ -1,0 +1,235 @@
+// Source definitions for the DSH advisory feed.
+//
+// This file is intentionally data-only. It records *where* the seed snapshot
+// came from and which public IDs were reviewed for the 2026-12-14 snapshot.
+// No credentials belong here; GitHub auth is loaded at runtime by
+// scripts/fetch.mjs from the environment or the workspace credential loader.
+
+export const FEED_VERSION = '0.1.0'
+export const FEED_ID = 'dsh-advisory-feed'
+export const FEED_TITLE = 'DSH Plugin-Level CVE / Advisory / Recall Feed (v0.1 seed)'
+
+export const UPSTREAM_REPO = 'deepseek-ai/deepseek-harness'
+export const UPSTREAM_REPO_URL = 'https://github.com/deepseek-ai/deepseek-harness'
+
+// ---------------------------------------------------------------------------
+// NVD (NIST National Vulnerability Database) API 2.0
+// ---------------------------------------------------------------------------
+export const NVD_API_BASE = 'https://services.nvd.nist.gov/rest/json/cves/2.0'
+
+export const NVD_KEYWORD_QUERIES = [
+  { name: 'deepseek-harness', params: { keywordSearch: 'deepseek-harness', resultsPerPage: 100 } },
+  { name: 'deepseek harness', params: { keywordSearch: 'deepseek harness', resultsPerPage: 100 } },
+  // Broad query used to verify coverage beyond exact keywords. Build filters
+  // this set to DSH-related records; the raw snapshot records totalResults.
+  { name: 'deepseek', params: { keywordSearch: 'deepseek', resultsPerPage: 2000 } },
+]
+
+export const NVD_DIRECT_CVES = [
+  {
+    id: 'CVE-2026-111497',
+    reason:
+      'Embedded Node.js / Brotli runtime CVE linked to DSH Desktop 0.2.1-rc.2 (Node 24.21.0) by DSH Discussions #10625',
+  },
+]
+
+// ---------------------------------------------------------------------------
+// OSV (https://osv.dev) — used to verify dependency advisories against the
+// versions DSH actually pins, and to sample community/official packages for
+// plugin-level advisories.
+// ---------------------------------------------------------------------------
+export const OSV_API_URL = 'https://api.osv.dev/v1/query'
+
+export const OSV_PINNED_QUERIES = [
+  {
+    package: 'undici',
+    version: '8.11.2',
+    context: 'Pinned by DSH 0.2.1-rc.2 / 0.2.1-rc.3 (DSH Discussions #10847)',
+  },
+  {
+    package: 'zod',
+    version: '4.4.3',
+    context: 'Pinned by ~50 @deepseek-ai/dsh-* packages in DSH 0.2.1-rc.2 / 0.2.1-rc.3 (DSH Discussions #10847)',
+  },
+  {
+    package: '@modelcontextprotocol/client',
+    version: '2.2.0',
+    context: 'Pinned by dsh-mcp-client; reported still pinned in DSH 0.3.0-alpha.1 (DSH Discussions #10847)',
+  },
+  {
+    package: 'fflate',
+    version: '0.8.2',
+    context: 'Nested pin in @deepseek-ai/libreoffice-kit; reported still pinned in DSH 0.3.0-alpha.1 (DSH Discussions #10847)',
+  },
+  {
+    package: '@modelcontextprotocol/server',
+    version: '2.2.0',
+    context: 'Pinned by dsh-cua-mcp / mcp-client; reported in DSH 0.3.0-alpha.1 and 0.3.0-rc.1 (DSH Discussions #10847, #15548)',
+  },
+  {
+    package: 'tar',
+    version: '7.5.24',
+    context: 'Resolved in DSH 0.3.0-alpha.1; DSH declares tar ranges such as ^7.5.22 (DSH Discussions #10847, #15548)',
+  },
+  {
+    package: 'sharp',
+    version: '0.35.3',
+    context: 'Example older host pin from DSH Discussions #12376; DSH 0.2.2-rc.1 itself pins sharp 0.35.5',
+  },
+  {
+    package: 'undici',
+    version: '8.12.4',
+    context: 'Resolved in DSH 0.3.0-alpha.1 (resolved status reported in DSH Discussions #10847)',
+  },
+  {
+    package: 'zod',
+    version: '4.6.6',
+    context: 'Resolved in DSH 0.3.0-alpha.1 (resolved status reported in DSH Discussions #10847)',
+  },
+]
+
+// Plugins / ecosystem packages sampled for *plugin-level* advisories in OSV.
+/**
+ * Community-maintained DSH plugins / clients / catalogs sampled for plugin-level
+ * advisories on 2026-12-14. Names come from the 2026-12-14 market audit
+ * (01-research/dsh-linux-seeds-2026-12-14/OVERLAP/04-market-trust.md).
+ */
+export const OSV_COMMUNITY_PACKAGES = [
+  'dshmarket',
+  'dsh-plugin-catalog',
+  'dsh-trust-check',
+  'dsh-market-pro',
+  '@noob-stupid/dsh-plugin-console',
+  'dsh-plugin-health',
+  'dsh-undo-savepoint',
+  'dsh-open-market',
+  '@jieai/dsh-plugin-vet',
+  'dsh-score',
+  'dsh-secure-audit',
+  'dsh-policy-ledger',
+  'dsh-plugin-compat-check',
+  'dsh-hcb',
+  'testatum',
+  'dsh-attachment-local',
+  'dsh-tool-codereview',
+  'dsh-security',
+  'dsh-redteam-model',
+  'dsh-memento',
+  'dsh-plugin-shop',
+  'dsh-ee',
+  'dsh-client-connection',
+]
+
+/**
+ * Official @deepseek-ai/dsh-* packages sampled in OSV. These are not
+ * third-party plugins; they are checked separately so the coverage numbers are
+ * not inflated.
+ */
+export const OSV_OFFICIAL_PACKAGES = [
+  '@deepseek-ai/dsh-attachment-local',
+  '@deepseek-ai/dsh-storage-json',
+  '@deepseek-ai/dsh-commands',
+  '@deepseek-ai/dsh-llm',
+  '@deepseek-ai/dsh-sandbox-policy',
+  '@deepseek-ai/dsh-session-projection',
+  '@deepseek-ai/dsh-session-title',
+  '@deepseek-ai/dsh-tool-todo',
+  '@deepseek-ai/dsh-client-connection',
+]
+
+// ---------------------------------------------------------------------------
+// GitHub Security Advisories (GHSA)
+// ---------------------------------------------------------------------------
+// 15 advisories tied to DSH CVEs / the embedded Node runtime, plus 13
+// dependency advisories seeded from #10847, #15548 and #12376.
+export const GHSA_IDS = [
+  // DSH host / runtime CVEs (14 DSH + CVE-2026-111497)
+  'GHSA-8m2g-8cgm-3vcp', // CVE-2026-82533 (GitHub-reviewed)
+  'GHSA-23q9-h232-4q79', // CVE-2026-101078
+  'GHSA-m9ww-cpfc-8cf2', // CVE-2026-101102
+  'GHSA-vcc3-4jvw-qx89', // CVE-2026-101131
+  'GHSA-rh7q-h525-wx9f', // CVE-2026-101132
+  'GHSA-5mvr-2xwh-9v9q', // CVE-2026-108788
+  'GHSA-wc99-rg5g-w3c8', // CVE-2026-108789
+  'GHSA-g5wx-c65h-w9px', // CVE-2026-95182
+  'GHSA-8rmg-g7v9-j8x6', // CVE-2026-95183
+  'GHSA-87qr-qp63-3pcq', // CVE-2026-116367
+  'GHSA-4m7q-ghvx-6vx5', // CVE-2026-116368
+  'GHSA-h3m7-c9pq-7995', // CVE-2026-82033
+  'GHSA-57f4-hq9x-xg3f', // CVE-2026-142226
+  'GHSA-pcwh-62r9-5qxh', // CVE-2026-150619
+  'GHSA-9v8h-qqgm-4m35', // CVE-2026-111497 (Node/Brotli)
+  // Dependency advisories relevant to DSH-pinned versions
+  'GHSA-xjj6-f33q-929c', // undici 8.x (CVE-2026-109869)
+  'GHSA-4qv8-2p9j-2685', // undici 8.x (CVE-2026-109924)
+  'GHSA-f72v-6w45-q472', // undici 8.x (CVE-2026-109841)
+  'GHSA-mrhx-c7xc-m3w5', // zod < 4.6.6 (CVE-2023-54404)
+  'GHSA-6prh-2h8m-c8cw', // @modelcontextprotocol/client < 2.3.0 (CVE-2026-111769)
+  'GHSA-px8p-9vwx-vf98', // fflate < 0.8.3 (CVE-2026-45820)
+  'GHSA-46jr-4wx8-v453', // @modelcontextprotocol/server < 2.3.0 (CVE-2026-111768)
+  'GHSA-jm63-cq47-j5jp', // @modelcontextprotocol/server < 2.3.0 (CVE-2026-111770)
+  'GHSA-rvq5-wwqv-78pq', // @modelcontextprotocol/server < 2.3.0 (CVE-2026-111771)
+  'GHSA-7c32-79xj-j3jp', // tar < 8.0.2 (CVE-2026-140240)
+  'GHSA-mhqm-9wj8-w7r4', // tar < 8.0.0 (CVE-2026-140244)
+  'GHSA-wq5f-xc86-pv6w', // sharp < 0.35.5 (librsvg CVE-2026-96889)
+  'GHSA-rgj7-g3m4-5g8c', // sharp < 0.35.4 (libheif)
+]
+
+// Review status observed in github/advisory-database on 2026-12-14. Used only
+// when the live code-search discovery cannot confirm a path.
+export const GHSA_REVIEWED_HINTS = {
+  'GHSA-8m2g-8cgm-3vcp': true,
+}
+
+// Code-search queries against github/advisory-database used for discovery.
+export const GHSA_DISCOVERY_QUERIES = [
+  '"@deepseek-ai" repo:github/advisory-database',
+  '"deepseek-harness" repo:github/advisory-database',
+  '"dsh-" repo:github/advisory-database',
+]
+
+// ---------------------------------------------------------------------------
+// GitHub Discussions on deepseek-ai/deepseek-harness
+// ---------------------------------------------------------------------------
+// Curated metadata fetch list. Numbers are the security-related discussions
+// reviewed for the snapshot:
+//   - 587, 9977, 6004, 12376, 14801: feed entries
+//   - 13799, 3354, 243, 10625, 10847, 15548: enrichment / provenance
+//   - 14203: recall / submit-review-publish process proposal
+//   - 1932, 4661, 5001, 6471, 8645, 12690: disclosure-channel evidence
+export const DISCUSSION_NUMBERS = [
+  587, 9977, 6004, 12376, 14801,
+  13799, 3354, 243, 10625, 10847, 15548,
+  14203,
+  1932, 4661, 5001, 6471, 8645, 12690,
+]
+
+export const DISCUSSION_SEARCH_QUERY =
+  'repo:deepseek-ai/deepseek-harness security OR vulnerability OR CVE OR 漏洞 OR 安全'
+
+// API checks recorded to document the *observed* reporting channel state.
+export const REPO_CHECKS = [
+  {
+    name: 'SECURITY.md (repository root)',
+    method: 'GET',
+    path: '/repos/deepseek-ai/deepseek-harness/contents/SECURITY.md',
+    kind: 'security_md',
+  },
+  {
+    name: 'SECURITY.md (deepseek-ai/.github)',
+    method: 'GET',
+    path: '/repos/deepseek-ai/.github/contents/SECURITY.md',
+    kind: 'security_md',
+  },
+  {
+    name: 'GitHub private vulnerability reporting',
+    method: 'GET',
+    path: '/repos/deepseek-ai/deepseek-harness/private-vulnerability-reporting',
+    kind: 'private_reporting',
+  },
+]
+
+// Disclosure-channel evidence discussions (chronological).
+export const PROCESS_EVIDENCE_DISCUSSIONS = [1932, 4661, 5001, 6471, 8645, 12690]
+// Recall / review-flow process proposal.
+export const RECALL_PROCESS_DISCUSSIONS = [14203]

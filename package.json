@@ -1,0 +1,51 @@
+{
+  "name": "dsh-advisory-feed",
+  "version": "0.1.0",
+  "private": false,
+  "type": "module",
+  "description": "DSH plugin-level CVE/advisory/recall feed seed — public-source, verifiable entries with query CLI",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "fetch": "node scripts/fetch.mjs",
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/build.mjs --check",
+    "report": "node query.mjs report --out reports/advisories-2026-12-14.md",
+    "test": "node --test tests/*.test.mjs",
+    "validate": "node scripts/build.mjs --check && node --test tests/*.test.mjs"
+  },
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/PerryLink/dsh-advisory-feed.git"
+  },
+  "homepage": "https://github.com/PerryLink/dsh-advisory-feed#readme",
+  "bugs": {
+    "url": "https://github.com/PerryLink/dsh-advisory-feed/issues"
+  },
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "security",
+    "advisory",
+    "cve",
+    "recall"
+  ],
+  "files": [
+    "advisories.json",
+    "query.mjs",
+    "lib",
+    "schema",
+    "reports",
+    "data",
+    "scripts",
+    "raw",
+    "tests",
+    "README.md",
+    "LICENSE"
+  ],
+  "bin": {
+    "dsh-advisory-query": "query.mjs"
+  }
+}

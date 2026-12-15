@@ -13,6 +13,53 @@ export const UPSTREAM_REPO = 'deepseek-ai/deepseek-harness'
 export const UPSTREAM_REPO_URL = 'https://github.com/deepseek-ai/deepseek-harness'
 
 // ---------------------------------------------------------------------------
+// DSH releases, repository security advisories and runtime (Electron/Node)
+// verification. All endpoints are public GitHub REST / Electron public data;
+// a read-only GITHUB_TOKEN improves rate limits and is never persisted.
+// ---------------------------------------------------------------------------
+export const DSH_REPO = 'deepseek-ai/deepseek-harness'
+export const DSH_RELEASES_API = `https://api.github.com/repos/${DSH_REPO}/releases`
+export const DSH_ADVISORIES_API = `https://api.github.com/repos/${DSH_REPO}/security-advisories`
+export const DSH_TAGS_API = `https://api.github.com/repos/${DSH_REPO}/tags`
+
+// Release tags whose release notes, tag commit, package.json and lockfile are
+// reviewed by build.mjs (curation is required in data/curation.mjs).
+export const DSH_RELEASE_REVIEWS = [
+  {
+    tag: 'dsh-v0.3.0-rc.2',
+    reason: 'Latest published DSH release at the 2026-12-15 refresh; checked for security advisories, release notes and dependency/runtime pins.',
+  },
+]
+
+// Packages tracked in a reviewed release lockfile. Resolved versions are
+// compared with seeded advisory ranges and checked through OSV.
+export const DSH_LOCKFILE_TRACKED_PACKAGES = [
+  'undici',
+  'zod',
+  'tar',
+  'sharp',
+  'fflate',
+  '@modelcontextprotocol/client',
+  '@modelcontextprotocol/server',
+  '@modelcontextprotocol/sdk',
+]
+
+// Release tags whose pnpm-lock.yaml is fetched to confirm exact resolved
+// versions (the affected/fixed transition tags plus the reviewed release).
+export const DSH_RUNTIME_LOCKFILE_TAGS = [
+  'dsh-v0.2.2-rc.5',
+  'dsh-v0.2.3-alpha.1',
+  'dsh-v0.2.3-alpha.2',
+  'dsh-v0.3.0-rc.2',
+]
+
+// Only tags at or above this DSH version have an Electron desktop runtime.
+export const DSH_RUNTIME_TAG_MIN = '0.1.5-alpha.1'
+
+// Public Electron release metadata (includes the bundled Node.js version).
+export const ELECTRON_RELEASES_URL = 'https://releases.electronjs.org/releases.json'
+
+// ---------------------------------------------------------------------------
 // NVD (NIST National Vulnerability Database) API 2.0
 // ---------------------------------------------------------------------------
 export const NVD_API_BASE = 'https://services.nvd.nist.gov/rest/json/cves/2.0'
@@ -30,6 +77,11 @@ export const NVD_DIRECT_CVES = [
     id: 'CVE-2026-111497',
     reason:
       'Embedded Node.js / Brotli runtime CVE linked to DSH Desktop 0.2.1-rc.2 (Node 24.21.0) by DSH Discussions #10625',
+  },
+  {
+    id: 'CVE-2026-115570',
+    reason:
+      'Embedded Electron runtime CVE (eMudhra intermediate certificates) in DSH Desktop; DSH release tags 0.1.5-alpha.1 through 0.2.3-alpha.1 lock Electron 44.0.0/44.7.0; fixed from 0.2.3-alpha.2 (Electron 44.11.5)',
   },
 ]
 
@@ -86,6 +138,24 @@ export const OSV_PINNED_QUERIES = [
     version: '4.6.6',
     context: 'Resolved in DSH 0.3.0-alpha.1 (resolved status reported in DSH Discussions #10847)',
   },
+  {
+    package: 'electron',
+    version: '44.7.0',
+    context:
+      'Resolved in DSH Desktop release tag lockfiles 0.1.5-alpha.1 through 0.2.3-alpha.1 (CVE-2026-115570; bundles Node 24.21.0)',
+  },
+  {
+    package: 'electron',
+    version: '44.11.5',
+    context:
+      'Resolved in DSH Desktop release tag lockfiles from 0.2.3-alpha.2 onward, including 0.3.0-rc.2 (fixed for CVE-2026-115570; bundles Node 24.22.3)',
+  },
+  {
+    package: '@modelcontextprotocol/sdk',
+    version: '1.31.0',
+    context:
+      'Resolved in DSH 0.3.0-rc.2 (direct dependency of packages/subagent/subagent-claude-code); exposes GHSA-22jm-h49p-29qw plus the seeded MCP advisories',
+  },
 ]
 
 // Plugins / ecosystem packages sampled for *plugin-level* advisories in OSV.
@@ -140,10 +210,10 @@ export const OSV_OFFICIAL_PACKAGES = [
 // ---------------------------------------------------------------------------
 // GitHub Security Advisories (GHSA)
 // ---------------------------------------------------------------------------
-// 15 advisories tied to DSH CVEs / the embedded Node runtime, plus 13
+// 16 advisories tied to DSH CVEs / the embedded Node and Electron runtimes, plus 14
 // dependency advisories seeded from #10847, #15548 and #12376.
 export const GHSA_IDS = [
-  // DSH host / runtime CVEs (14 DSH + CVE-2026-111497)
+  // DSH host / runtime CVEs (14 DSH + Node CVE-2026-111497 + Electron CVE-2026-115570)
   'GHSA-8m2g-8cgm-3vcp', // CVE-2026-82533 (GitHub-reviewed)
   'GHSA-23q9-h232-4q79', // CVE-2026-101078
   'GHSA-m9ww-cpfc-8cf2', // CVE-2026-101102
@@ -159,6 +229,7 @@ export const GHSA_IDS = [
   'GHSA-57f4-hq9x-xg3f', // CVE-2026-142226
   'GHSA-pcwh-62r9-5qxh', // CVE-2026-150619
   'GHSA-9v8h-qqgm-4m35', // CVE-2026-111497 (Node/Brotli)
+  'GHSA-jr5w-w6x2-84p9', // CVE-2026-115570 (Electron eMudhra intermediate certificates)
   // Dependency advisories relevant to DSH-pinned versions
   'GHSA-xjj6-f33q-929c', // undici 8.x (CVE-2026-109869)
   'GHSA-4qv8-2p9j-2685', // undici 8.x (CVE-2026-109924)
@@ -173,6 +244,7 @@ export const GHSA_IDS = [
   'GHSA-mhqm-9wj8-w7r4', // tar < 8.0.0 (CVE-2026-140244)
   'GHSA-wq5f-xc86-pv6w', // sharp < 0.35.5 (librsvg CVE-2026-96889)
   'GHSA-rgj7-g3m4-5g8c', // sharp < 0.35.4 (libheif)
+  'GHSA-22jm-h49p-29qw', // @modelcontextprotocol/sdk < 1.32.0 (CVE-2026-111767; exposed in 0.3.0-rc.2 lockfile)
 ]
 
 // Review status observed in github/advisory-database on 2026-12-14. Used only
@@ -193,12 +265,12 @@ export const GHSA_DISCOVERY_QUERIES = [
 // ---------------------------------------------------------------------------
 // Curated metadata fetch list. Numbers are the security-related discussions
 // reviewed for the snapshot:
-//   - 587, 9977, 6004, 12376, 14801: feed entries
+//   - 587, 9977, 6004, 12376, 14801, 15079: feed entries
 //   - 13799, 3354, 243, 10625, 10847, 15548: enrichment / provenance
 //   - 14203: recall / submit-review-publish process proposal
 //   - 1932, 4661, 5001, 6471, 8645, 12690: disclosure-channel evidence
 export const DISCUSSION_NUMBERS = [
-  587, 9977, 6004, 12376, 14801,
+  587, 9977, 6004, 12376, 14801, 15079,
   13799, 3354, 243, 10625, 10847, 15548,
   14203,
   1932, 4661, 5001, 6471, 8645, 12690,

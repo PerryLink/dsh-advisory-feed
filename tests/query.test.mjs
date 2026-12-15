@@ -5,6 +5,7 @@ import { join } from 'node:path'
 import { ROOT, loadJson, runNode, withTempDir } from './helpers.mjs'
 
 const feed = loadJson('advisories.json')
+const rawMeta = loadJson('raw/metadata.json')
 
 const ids = (items) => items.map((x) => (x.advisory ? x.advisory.id : x.id)).sort()
 const check = (spec, extra = []) => {
@@ -18,10 +19,10 @@ test('list supports filters and JSON output', () => {
   assert.equal(all.status, 0)
   const parsed = JSON.parse(all.stdout)
   assert.equal(parsed.count, feed.advisories.length)
-  assert.equal(parsed.advisories.length, 33)
+  assert.equal(parsed.advisories.length, 36)
 
   const host = JSON.parse(runNode('query.mjs', ['list', '--scope', 'host', '--json']).stdout)
-  assert.equal(host.advisories.length, 14)
+  assert.equal(host.advisories.length, 15)
   assert.equal(host.advisories.every((a) => a.scope === 'host'), true)
 
   const plugin = JSON.parse(runNode('query.mjs', ['list', '--plugin-level', '--json']).stdout)
@@ -35,7 +36,7 @@ test('list supports filters and JSON output', () => {
   const text = runNode('query.mjs', ['list'])
   assert.equal(text.status, 0)
   assert.match(text.stdout, /Advisory-only: absence of an entry is not evidence of safety/)
-  assert.match(text.stdout, /Snapshot 2026-12-14/)
+  assert.match(text.stdout, new RegExp(`Snapshot ${rawMeta.fetched_date}`))
 })
 
 function IDS(list) {
@@ -104,7 +105,7 @@ test('DSH version checks combine host ranges, commit/design undecidables and rep
     'CVE-2026-82533',
   ])
   assert.deepEqual(ids(a.groups.notMatched), ['CVE-2026-101102', 'CVE-2026-116367', 'DSH-DISC-14801'])
-  assert.deepEqual(ids(a.groups.undecidable), ['CVE-2026-95182', 'CVE-2026-95183', 'DSH-DISC-587', 'DSH-DISC-9977'])
+  assert.deepEqual(ids(a.groups.undecidable), ['CVE-2026-95182', 'CVE-2026-95183', 'DSH-DISC-15079', 'DSH-DISC-587', 'DSH-DISC-9977'])
   assert.equal(a.dependencyExposures.length, 0)
 
   const b = check('@deepseek-ai/dsh@0.1.2-alpha.1')
@@ -115,7 +116,7 @@ test('DSH version checks combine host ranges, commit/design undecidables and rep
   const c = check('@deepseek-ai/dsh@0.3.0-rc.1')
   assert.equal(c.groups.affected.length, 0)
   assert.equal(c.groups.notMatched.length, 13)
-  assert.deepEqual(ids(c.groups.undecidable), ['CVE-2026-95182', 'CVE-2026-95183', 'DSH-DISC-587', 'DSH-DISC-9977'])
+  assert.deepEqual(ids(c.groups.undecidable), ['CVE-2026-95182', 'CVE-2026-95183', 'DSH-DISC-15079', 'DSH-DISC-587', 'DSH-DISC-9977'])
   assert.deepEqual(
     c.dependencyExposures.map((x) => x.id).sort(),
     ['GHSA-46jr-4wx8-v453', 'GHSA-7c32-79xj-j3jp', 'GHSA-jm63-cq47-j5jp', 'GHSA-mhqm-9wj8-w7r4', 'GHSA-rvq5-wwqv-78pq'],
@@ -127,6 +128,7 @@ test('DSH version checks combine host ranges, commit/design undecidables and rep
     d.dependencyExposures.map((x) => x.id).sort(),
     [
       'CVE-2026-111497',
+      'CVE-2026-115570',
       'GHSA-4qv8-2p9j-2685',
       'GHSA-6prh-2h8m-c8cw',
       'GHSA-f72v-6w45-q472',
@@ -138,8 +140,22 @@ test('DSH version checks combine host ranges, commit/design undecidables and rep
 
   const e = check('@deepseek-ai/dsh@0.3.0-rc.2')
   assert.equal(e.groups.affected.length, 0)
-  assert.equal(e.dependencyExposures.length, 0)
-  assert.equal(e.groups.undecidable.length, 4)
+  assert.equal(e.groups.notMatched.length, 13)
+  assert.equal(e.dependencyExposures.length, 8)
+  assert.deepEqual(
+    e.dependencyExposures.map((x) => x.id).sort(),
+    [
+      'GHSA-22jm-h49p-29qw',
+      'GHSA-46jr-4wx8-v453',
+      'GHSA-6prh-2h8m-c8cw',
+      'GHSA-7c32-79xj-j3jp',
+      'GHSA-jm63-cq47-j5jp',
+      'GHSA-mhqm-9wj8-w7r4',
+      'GHSA-px8p-9vwx-vf98',
+      'GHSA-rvq5-wwqv-78pq',
+    ],
+  )
+  assert.equal(e.groups.undecidable.length, 5)
 })
 
 test('prerelease boundary versions are classified correctly', () => {
@@ -186,7 +202,7 @@ test('text output includes disclaimer and undecidable explanations', () => {
   assert.match(r.stdout, /Cannot be decided from version alone/)
   assert.match(r.stdout, /commit-only range in public source/)
   assert.match(r.stdout, /not evidence that a package or version is safe/)
-  assert.match(r.stdout, /Dependency\/runtime advisories reported for exactly DSH 0\.3\.0-rc\.1: 5/)
+  assert.match(r.stdout, /Dependency\/runtime advisories reported or release-verified for exactly DSH 0\.3\.0-rc\.1: 5/)
   assert.doesNotMatch(r.stdout, /\[AFFECTED\]/)
 })
 
@@ -204,7 +220,9 @@ test('unknown packages and --fail-on-affected exit codes behave as documented', 
   assert.equal(notAffected.status, 0)
   const exposed = runNode('query.mjs', ['check', '@deepseek-ai/dsh@0.3.0-rc.1', '--fail-on-affected'])
   assert.equal(exposed.status, 1)
-  const clean = runNode('query.mjs', ['check', '@deepseek-ai/dsh@0.3.0-rc.2', '--fail-on-affected'])
+  const exposedRc2 = runNode('query.mjs', ['check', '@deepseek-ai/dsh@0.3.0-rc.2', '--fail-on-affected'])
+  assert.equal(exposedRc2.status, 1)
+  const clean = runNode('query.mjs', ['check', '@deepseek-ai/dsh@9.9.9', '--fail-on-affected'])
   assert.equal(clean.status, 0)
 })
 
@@ -224,9 +242,9 @@ test('stats, report and --feed alternate path work', () => {
   const stats = runNode('query.mjs', ['stats'])
   assert.equal(stats.status, 0)
   const s = JSON.parse(stats.stdout)
-  assert.equal(s.coverage.total_advisories, 33)
+  assert.equal(s.coverage.total_advisories, 36)
   assert.equal(s.coverage.plugin_specific_entries, 0)
-  assert.ok(s.key_findings.length >= 7)
+  assert.ok(s.key_findings.length >= 9)
 
   const report = runNode('query.mjs', ['report'])
   assert.equal(report.status, 0)
@@ -241,8 +259,8 @@ test('stats, report and --feed alternate path work', () => {
   assert.doesNotMatch(report.stdout, /\/bin\/sh|child_process/)
 
   const generated = runNode('query.mjs', ['report'])
-  const committed = readFileSync(join(ROOT, 'reports', 'advisories-2026-12-14.md'), 'utf8')
-  assert.equal(committed, generated.stdout, 'committed report is stale; run: node query.mjs report --out reports/advisories-2026-12-14.md')
+  const committed = readFileSync(join(ROOT, 'reports', `advisories-${feed.snapshot_date}.md`), 'utf8')
+  assert.equal(committed, generated.stdout, 'committed report is stale; run: node scripts/report.mjs')
 
   withTempDir((dir) => {
     const out = join(dir, 'nested', 'report.md')

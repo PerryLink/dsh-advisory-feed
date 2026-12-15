@@ -42,7 +42,7 @@ Commands:
   query    Search advisories by package/plugin name, CVE/GHSA ID, title, keyword
   check    Check a package (and optional version) against published affected ranges.
            For @deepseek-ai/dsh, also lists dependency/runtime advisories whose
-           public reports name that exact DSH version.
+           public reports or release-tag verification name that exact DSH version.
   report   Render the full Markdown report (stdout, or --out <file>)
   stats    Print snapshot coverage JSON
 
@@ -60,10 +60,11 @@ Examples:
   node query.mjs list --scope plugin_runtime
   node query.mjs query sharp
   node query.mjs check @deepseek-ai/dsh@0.3.0-rc.1
+  node query.mjs check @deepseek-ai/dsh@0.3.0-rc.2
   node query.mjs check @deepseek-ai/dsh@0.1.1-rc.2
   node query.mjs check zod@4.4.3
   node query.mjs check zod@4.6.6
-  node query.mjs report --out reports/advisories-2026-12-14.md
+  node query.mjs report --out reports/advisories-2026-12-15.md
 
 Note: the feed is advisory-only. "not-matched" does not mean a version is safe,
 and absence of an entry is not a security conclusion.
@@ -165,7 +166,7 @@ function main() {
 
   if (command === 'check') {
     const spec = positionals[1]
-    if (!spec) fail('check requires <package>[@<version>], e.g. "node query.mjs check @deepseek-ai/dsh@0.3.0-rc.1"')
+    if (!spec) fail('check requires <package>[@<version>], e.g. "node query.mjs check @deepseek-ai/dsh@0.3.0-rc.2"')
     let result
     try {
       result = checkPackage(feed, spec)

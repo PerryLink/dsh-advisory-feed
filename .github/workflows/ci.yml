@@ -21,4 +21,4 @@ jobs:
       - run: |
           set -euo pipefail
           npm test
-                    node scripts/build.mjs --check
+          node scripts/build.mjs --check

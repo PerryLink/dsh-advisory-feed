@@ -34,6 +34,16 @@
     "scope_note": { "type": "string" },
     "coverage": { "type": "object" },
     "key_findings": { "type": "array", "items": { "type": "string" } },
+    "release_review": {
+      "type": "object",
+      "description": "Curated review of DSH release notes, repository security advisories, release-tag lockfiles and runtime pins.",
+      "properties": {
+        "reviewed_at": { "type": "string", "format": "date-time" },
+        "policy": { "type": "string" },
+        "reviewed_releases": { "type": "array", "items": { "type": "object" } },
+        "runtime_matrix": { "type": "object" }
+      }
+    },
     "disclosure_process": { "type": "object" },
     "methodology": { "type": "object" },
     "limitations": { "type": "array", "items": { "type": "string" } },
@@ -178,6 +188,16 @@
             "pinned_version": { "type": ["string", "null"] },
             "pinned_in": { "type": "array", "items": { "type": "string" } },
             "reported_versions": { "type": "array", "items": { "type": "string" } },
+            "verified_versions": {
+              "type": "array",
+              "items": { "type": "string" },
+              "description": "DSH versions verified affected by release-tag lockfile or runtime matrix (not discussion-reported)."
+            },
+            "verified_fixed_versions": {
+              "type": "array",
+              "items": { "type": "string" },
+              "description": "DSH versions verified fixed/not matched by release-tag lockfile or runtime matrix."
+            },
             "status": { "type": "string" },
             "sources": { "type": "array", "items": { "type": "string" } }
           }

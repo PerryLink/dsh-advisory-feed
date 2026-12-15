@@ -1,0 +1,122 @@
+name: Refresh advisory feed
+
+# Scheduled/manual public-source refresh. This workflow is intentionally
+# read-only: it fetches public data, rebuilds the feed, generates a change
+# report, runs tests and uploads the refreshed snapshot as an artifact. It does
+# NOT commit, push, open a PR or publish npm. A maintainer reviews the artifact
+# and promotes it in a normal PR after triage.
+#
+# Optional token: the job uses GitHub's read-only GITHUB_TOKEN (${{ github.token }})
+# only to raise REST/GraphQL rate limits and read public Discussions. No personal
+# PAT, npm token or NVD key is required.
+
+on:
+  schedule:
+    # Weekly on Monday 05:17 UTC. Monthly/periodic diffs can be cut with:
+    #   node scripts/diff.mjs --base-ref <last-release-or-commit> --out reports/changes-<date>.md
+    - cron: '17 5 * * 1'
+  workflow_dispatch:
+    inputs:
+      since:
+        description: 'Optional YYYY-MM-DD: only highlight new entries discovered on/after this date'
+        required: false
+        default: ''
+        type: string
+
+permissions:
+  contents: read
+  discussions: read
+
+concurrency:
+  group: refresh-advisory-feed
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Save previous feed baseline
+        run: |
+          set -euo pipefail
+          mkdir -p .refresh
+          if git cat-file -e HEAD:advisories.json 2>/dev/null; then
+            git show HEAD:advisories.json > .refresh/base-advisories.json
+          else
+            cp advisories.json .refresh/base-advisories.json
+          fi
+
+      - name: Fetch public sources (read-only)
+        env:
+          # Read-only token: only used for public GitHub APIs (rate limit + Discussions metadata).
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/fetch.mjs
+
+      - name: Rebuild feed deterministically
+        run: node scripts/build.mjs
+
+      - name: Write dated Markdown report
+        run: node scripts/report.mjs
+
+      - name: Diff against committed snapshot
+        env:
+          SINCE: ${{ github.event.inputs.since }}
+        run: |
+          set -euo pipefail
+          args=(--base .refresh/base-advisories.json --head advisories.json --out .refresh/changes.md)
+          if [ -n "${SINCE}" ]; then
+            args+=(--since "${SINCE}")
+          fi
+          node scripts/diff.mjs "${args[@]}"
+
+      - name: Validate deterministic build and run tests
+        run: |
+          set -euo pipefail
+          node scripts/build.mjs --check
+          npm test
+
+      - name: Gate on new entries
+        # New entries require curation/README/test triage before promotion, so
+        # fail the job while still uploading the snapshot and change report.
+        run: |
+          set -euo pipefail
+          node scripts/diff.mjs --base .refresh/base-advisories.json --head advisories.json --fail-on-new
+
+      - name: Upload refreshed snapshot and change report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: advisory-feed-refresh-${{ github.run_id }}
+          path: |
+            advisories.json
+            raw/
+            reports/
+            .refresh/changes.md
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Write job summary
+        if: always()
+        run: |
+          {
+            echo '## DSH advisory feed refresh'
+            echo
+            echo '- Read-only workflow (`contents: read`): no commit, push, PR or publish.'
+            echo '- Refreshed files are uploaded as a workflow artifact for maintainer triage.'
+            echo
+            if [ -f .refresh/changes.md ]; then
+              cat .refresh/changes.md
+            else
+              echo 'No change report was produced (fetch/build likely failed before diff).'
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"

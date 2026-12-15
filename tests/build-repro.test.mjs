@@ -4,7 +4,7 @@ import { existsSync, readFileSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import { ROOT, runNode, withTempDir } from './helpers.mjs'
 
-const RAW_FILES = ['nvd.json', 'osv.json', 'osv-coverage.json', 'ghsa.json', 'discussions.json', 'metadata.json']
+const RAW_FILES = ['nvd.json', 'osv.json', 'osv-coverage.json', 'ghsa.json', 'discussions.json', 'releases.json', 'metadata.json']
 
 test('raw snapshot files exist and are valid JSON', () => {
   for (const f of RAW_FILES) {
@@ -47,6 +47,7 @@ test('build fails loudly when an untriaged DSH CVE appears in raw NVD data', () 
   const fedNvd = feed.advisories.filter((a) => a.provenance?.nvd).map((a) => a.provenance.nvd).sort()
   for (const id of dshIds) assert.ok(fedNvd.includes(id), `DSH CVE ${id} missing from feed`)
   assert.ok(fedNvd.includes('CVE-2026-111497'))
+  assert.ok(fedNvd.includes('CVE-2026-115570'))
 })
 
 test('advisories.json is sorted deterministically by scope, date and id', () => {

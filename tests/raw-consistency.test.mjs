@@ -12,10 +12,11 @@ const raw = {
   osv: loadJson('raw/osv.json'),
   osvCoverage: loadJson('raw/osv-coverage.json'),
   discussions: loadJson('raw/discussions.json'),
+  releases: loadJson('raw/releases.json'),
   metadata: loadJson('raw/metadata.json'),
 }
 
-const rawText = ['nvd.json', 'ghsa.json', 'osv.json', 'osv-coverage.json', 'discussions.json', 'metadata.json']
+const rawText = ['nvd.json', 'ghsa.json', 'osv.json', 'osv-coverage.json', 'discussions.json', 'releases.json', 'metadata.json']
   .map((f) => readFileSync(join(ROOT, 'raw', f), 'utf8'))
   .join('\n')
 
@@ -35,7 +36,9 @@ test('raw NVD snapshot covers all DSH CVEs and the feed reproduces raw facts', (
   const dshIds = [...new Set(raw.nvd.queries.flatMap((q) => q.matched_dsh_ids))].sort()
   assert.equal(dshIds.length, 14)
   assert.equal(raw.nvd.cves['CVE-2026-111497'].id, 'CVE-2026-111497')
-  assert.equal(Object.keys(raw.nvd.cves).length, 15)
+  assert.equal(raw.nvd.cves['CVE-2026-115570'].id, 'CVE-2026-115570')
+  assert.deepEqual(raw.nvd.direct.map((d) => d.id).sort(), ['CVE-2026-111497', 'CVE-2026-115570'])
+  assert.equal(Object.keys(raw.nvd.cves).length, 16)
 
   const nvdEntries = feed.advisories.filter((a) => a.provenance?.nvd)
   assert.deepEqual(nvdEntries.map((a) => a.id).sort(), Object.keys(raw.nvd.cves).sort())
@@ -65,6 +68,9 @@ test('raw NVD snapshot covers all DSH CVEs and the feed reproduces raw facts', (
   const feedDsh = nvdEntries.filter((a) => dshIds.includes(a.id))
   assert.equal(feedDsh.length, 14)
   assert.equal(feedDsh.every((a) => a.plugin_level === false), true)
+  const feedRuntime = nvdEntries.filter((a) => raw.nvd.direct.some((d) => d.id === a.id))
+  assert.equal(feedRuntime.length, 2)
+  assert.equal(feedRuntime.every((a) => a.scope === 'runtime_dependency' && a.plugin_level === false), true)
 })
 
 test('GitHub-reviewed package advisory is reproduced from raw GHSA data', () => {
@@ -88,7 +94,7 @@ test('GitHub-reviewed package advisory is reproduced from raw GHSA data', () => 
 
 test('dependency GHSA entries reproduce raw GHSA ranges, fixes, severity and dates', () => {
   const depEntries = feed.advisories.filter((a) => a.kind === 'dependency-advisory')
-  assert.equal(depEntries.length, 13)
+  assert.equal(depEntries.length, 14)
   for (const a of depEntries) {
     const g = raw.ghsa.advisories[a.id]
     assert.ok(g, `raw GHSA missing ${a.id}`)
@@ -125,8 +131,12 @@ test('dependency GHSA entries reproduce raw GHSA ranges, fixes, severity and dat
   assert.equal(counts['sharp@0.35.3'], 2)
   assert.equal(counts['undici@8.12.4'], 0)
   assert.equal(counts['zod@4.6.6'], 0)
+  assert.equal(counts['electron@44.7.0'], 1)
+  assert.equal(counts['electron@44.11.5'], 0)
+  assert.equal(counts['@modelcontextprotocol/sdk@1.31.0'], 4)
   assert.equal(depEntries.filter((a) => a.package.name === 'tar').length, 2) // 2 of 22 seeded
   assert.equal(depEntries.filter((a) => a.package.name === 'undici').length, 3) // 3 of 8 seeded
+  assert.equal(depEntries.filter((a) => a.package.name === '@modelcontextprotocol/sdk').length, 1)
 })
 
 test('OSV discovery snapshot matches coverage in the feed', () => {
@@ -140,20 +150,20 @@ test('OSV discovery snapshot matches coverage in the feed', () => {
   assert.equal(feed.coverage.osv_plugin_coverage.community_packages_with_advisories, 0)
   assert.equal(feed.coverage.osv_plugin_coverage.official_packages_checked, 9)
   assert.equal(feed.coverage.osv_plugin_coverage.official_packages_with_advisories, 1)
-  assert.equal(feed.coverage.raw_snapshot.osv_pinned_queries, 9)
-  assert.equal(feed.coverage.raw_snapshot.ghsa_records, 28)
+  assert.equal(feed.coverage.raw_snapshot.osv_pinned_queries, 12)
+  assert.equal(feed.coverage.raw_snapshot.ghsa_records, 30)
   assert.equal(raw.ghsa.discovery.reviewed['GHSA-8m2g-8cgm-3vcp'], true)
   assert.equal(raw.metadata.sources.find((s) => s.id === 'ghsa').discovery_queries.every((q) => q.error === null), true)
 })
 
 test('discussion-derived entries match raw metadata and raw stores no Discussion bodies', () => {
   const disc = raw.discussions.discussions
-  assert.equal(Object.keys(disc).length, 18)
+  assert.equal(Object.keys(disc).length, 19)
   assert.equal(raw.metadata.sources.find((s) => s.id === 'discussions').bodies_persisted, false)
   for (const d of Object.values(disc)) {
     for (const key of ['body', 'bodyText', 'bodyHTML', 'bodyHtml']) assert.ok(!(key in d), `raw discussion #${d.number} leaks ${key}`)
   }
-  const entryIds = ['DSH-DISC-587', 'DSH-DISC-9977', 'DSH-DISC-6004', 'DSH-DISC-12376', 'DSH-DISC-14801']
+  const entryIds = ['DSH-DISC-587', 'DSH-DISC-9977', 'DSH-DISC-6004', 'DSH-DISC-12376', 'DSH-DISC-14801', 'DSH-DISC-15079']
   for (const id of entryIds) {
     const a = feed.advisories.find((x) => x.id === id)
     assert.ok(a, `missing ${id}`)
@@ -164,7 +174,7 @@ test('discussion-derived entries match raw metadata and raw stores no Discussion
     assert.ok(a.sources.some((s) => s.url === d.url), `${id}: discussion source`)
     assert.equal(a.plugin_level, ['plugin_runtime', 'plugin_ecosystem'].includes(a.scope), `${id}: plugin_level`)
   }
-  assert.equal(feed.coverage.discussion_reports, 5)
+  assert.equal(feed.coverage.discussion_reports, 6)
 
   const obs = feed.disclosure_process.observed_repo_state
   const checks = raw.discussions.repo_state.checks
@@ -225,8 +235,10 @@ test('feed snapshot metadata matches raw metadata', () => {
   assert.equal(feed.generated_at, raw.metadata.fetched_at)
   assert.equal(feed.coverage.raw_snapshot.fetched_at, raw.metadata.fetched_at)
   assert.equal(feed.coverage.raw_snapshot.snapshot_date, raw.metadata.fetched_date)
-  assert.equal(feed.coverage.raw_snapshot.discussion_threads, 18)
+  assert.equal(feed.coverage.raw_snapshot.discussion_threads, 19)
   assert.equal(feed.coverage.raw_snapshot.nvd_queries.length, 3)
+  assert.equal(feed.coverage.raw_snapshot.release_reviews, 1)
+  assert.equal(feed.coverage.raw_snapshot.runtime_desktop_tags, 37)
   assert.equal(feed.coverage.discussion_search.discussion_count, raw.discussions.discovery.discussion_count)
   const ghsaDiscovery = raw.ghsa.discovery.queries
   assert.equal(feed.coverage.ghsa_advisory_database_discovery.unique_paths, Object.keys(raw.ghsa.discovery.paths).length)

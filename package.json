@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": false,
   "type": "module",
-  "description": "DSH plugin-level CVE/advisory/recall feed seed — public-source, verifiable entries with query CLI",
+  "description": "DSH plugin-level CVE/advisory/recall feed — public-source, verifiable entries, release review, refresh diff and query CLI",
   "engines": {
     "node": ">=20"
   },
@@ -11,7 +11,9 @@
     "fetch": "node scripts/fetch.mjs",
     "build": "node scripts/build.mjs",
     "check": "node scripts/build.mjs --check",
-    "report": "node query.mjs report --out reports/advisories-2026-12-14.md",
+    "report": "node scripts/report.mjs",
+    "diff": "node scripts/diff.mjs",
+    "refresh": "node scripts/fetch.mjs && node scripts/build.mjs && node scripts/report.mjs",
     "test": "node --test tests/*.test.mjs",
     "validate": "node scripts/build.mjs --check && node --test tests/*.test.mjs"
   },
@@ -43,6 +45,8 @@
     "raw",
     "tests",
     "README.md",
+    "SECURITY.md",
+    "DISCLOSURE.md",
     "LICENSE"
   ],
   "bin": {

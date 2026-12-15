@@ -13,7 +13,7 @@ export function loadJson(relPath) {
 
 export function runNode(scriptRel, args = [], options = {}) {
   return spawnSync(process.execPath, [join(ROOT, scriptRel), ...args], {
-    cwd: ROOT,
+    cwd: options.cwd || ROOT,
     encoding: 'utf8',
     timeout: 60_000,
     env: { ...process.env, ...(options.env || {}) },

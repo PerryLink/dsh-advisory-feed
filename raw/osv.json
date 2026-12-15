@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-14T15:15:50.829Z",
+  "fetched_at": "2026-12-15T10:34:23.220Z",
   "source": "OSV API v1",
   "api_url": "https://api.osv.dev/v1/query",
   "pinned_queries": [
@@ -265,13 +265,13 @@
             }
           ],
           "database_specific": {
+            "severity": "MODERATE",
             "github_reviewed": true,
             "github_reviewed_at": "2026-10-23T22:13:29Z",
             "nvd_published_at": "2026-10-15T19:17:22Z",
             "cwe_ids": [
               "CWE-770"
-            ],
-            "severity": "MODERATE"
+            ]
           }
         },
         "GHSA-4w7w-5xrc-9h26": {
@@ -365,14 +365,14 @@
             }
           ],
           "database_specific": {
-            "github_reviewed": true,
-            "github_reviewed_at": "2026-10-27T19:02:31Z",
-            "nvd_published_at": "2026-10-15T19:17:21Z",
             "cwe_ids": [
               "CWE-346",
               "CWE-524"
             ],
-            "severity": "HIGH"
+            "severity": "HIGH",
+            "github_reviewed": true,
+            "github_reviewed_at": "2026-10-27T19:02:31Z",
+            "nvd_published_at": "2026-10-15T19:17:21Z"
           }
         },
         "GHSA-55wc-3pg8-jfw6": {
@@ -594,7 +594,6 @@
             }
           ],
           "database_specific": {
-            "severity": "MODERATE",
             "github_reviewed": true,
             "github_reviewed_at": "2026-10-27T19:02:15Z",
             "nvd_published_at": "2026-10-15T19:17:22Z",
@@ -602,7 +601,8 @@
               "CWE-400",
               "CWE-405",
               "CWE-770"
-            ]
+            ],
+            "severity": "MODERATE"
           }
         },
         "GHSA-f72v-6w45-q472": {
@@ -696,13 +696,13 @@
             }
           ],
           "database_specific": {
-            "github_reviewed_at": "2026-10-23T22:12:57Z",
-            "nvd_published_at": "2026-10-15T19:17:21Z",
             "cwe_ids": [
               "CWE-178"
             ],
             "severity": "MODERATE",
-            "github_reviewed": true
+            "github_reviewed": true,
+            "github_reviewed_at": "2026-10-23T22:12:57Z",
+            "nvd_published_at": "2026-10-15T19:17:21Z"
           }
         },
         "GHSA-qrxm-fqhp-jwvm": {
@@ -824,14 +824,14 @@
             }
           ],
           "database_specific": {
-            "severity": "HIGH",
-            "github_reviewed": true,
-            "github_reviewed_at": "2026-10-27T19:02:21Z",
             "nvd_published_at": "2026-10-15T19:17:46Z",
             "cwe_ids": [
               "CWE-248",
               "CWE-617"
-            ]
+            ],
+            "severity": "HIGH",
+            "github_reviewed": true,
+            "github_reviewed_at": "2026-10-27T19:02:21Z"
           }
         },
         "GHSA-xjj6-f33q-929c": {
@@ -953,14 +953,14 @@
             }
           ],
           "database_specific": {
+            "nvd_published_at": "2026-10-15T19:17:21Z",
             "cwe_ids": [
               "CWE-248",
               "CWE-459"
             ],
             "severity": "HIGH",
             "github_reviewed": true,
-            "github_reviewed_at": "2026-10-23T22:14:31Z",
-            "nvd_published_at": "2026-10-15T19:17:21Z"
+            "github_reviewed_at": "2026-10-23T22:14:31Z"
           }
         }
       }
@@ -1044,13 +1044,13 @@
             }
           ],
           "database_specific": {
-            "github_reviewed": true,
             "github_reviewed_at": "2026-10-23T18:26:50Z",
             "nvd_published_at": "2026-10-01T18:17:11Z",
             "cwe_ids": [
               "CWE-770"
             ],
-            "severity": "HIGH"
+            "severity": "HIGH",
+            "github_reviewed": true
           }
         }
       }
@@ -1308,13 +1308,13 @@
             }
           ],
           "database_specific": {
+            "severity": "MODERATE",
             "github_reviewed": true,
             "github_reviewed_at": "2026-09-03T14:58:12Z",
             "nvd_published_at": "2026-07-22T08:16:23Z",
             "cwe_ids": [
               "CWE-400"
-            ],
-            "severity": "MODERATE"
+            ]
           }
         }
       }
@@ -1412,13 +1412,13 @@
             }
           ],
           "database_specific": {
-            "cwe_ids": [
-              "CWE-770"
-            ],
             "severity": "HIGH",
             "github_reviewed": true,
             "github_reviewed_at": "2026-10-20T20:06:35Z",
-            "nvd_published_at": null
+            "nvd_published_at": null,
+            "cwe_ids": [
+              "CWE-770"
+            ]
           }
         },
         "GHSA-jm63-cq47-j5jp": {
@@ -1476,13 +1476,13 @@
             }
           ],
           "database_specific": {
-            "cwe_ids": [
-              "CWE-362"
-            ],
             "severity": "HIGH",
             "github_reviewed": true,
             "github_reviewed_at": "2026-10-20T20:07:29Z",
-            "nvd_published_at": null
+            "nvd_published_at": null,
+            "cwe_ids": [
+              "CWE-362"
+            ]
           }
         },
         "GHSA-rvq5-wwqv-78pq": {
@@ -1604,13 +1604,13 @@
             }
           ],
           "database_specific": {
+            "severity": "MODERATE",
             "github_reviewed": true,
             "github_reviewed_at": "2026-10-20T19:43:36Z",
             "nvd_published_at": null,
             "cwe_ids": [
               "CWE-863"
-            ],
-            "severity": "MODERATE"
+            ]
           }
         }
       }
@@ -1769,14 +1769,14 @@
             }
           ],
           "database_specific": {
-            "github_reviewed_at": "2026-12-07T15:34:18Z",
-            "nvd_published_at": "2026-12-01T17:17:35Z",
             "cwe_ids": [
               "CWE-400",
               "CWE-407"
             ],
             "severity": "HIGH",
-            "github_reviewed": true
+            "github_reviewed": true,
+            "github_reviewed_at": "2026-12-07T15:34:18Z",
+            "nvd_published_at": "2026-12-01T17:17:35Z"
           }
         },
         "GHSA-3wwj-8j6r-q339": {
@@ -1907,14 +1907,14 @@
             }
           ],
           "database_specific": {
-            "github_reviewed": true,
             "github_reviewed_at": "2026-12-02T00:57:44Z",
             "nvd_published_at": "2026-12-01T18:17:29Z",
             "cwe_ids": [
               "CWE-22",
               "CWE-59"
             ],
-            "severity": "HIGH"
+            "severity": "HIGH",
+            "github_reviewed": true
           }
         },
         "GHSA-5qxq-cgm8-6j7r": {
@@ -1976,14 +1976,14 @@
             }
           ],
           "database_specific": {
-            "cwe_ids": [
-              "CWE-400",
-              "CWE-407"
-            ],
             "severity": "HIGH",
             "github_reviewed": true,
             "github_reviewed_at": "2026-12-07T15:34:40Z",
-            "nvd_published_at": "2026-12-01T17:17:35Z"
+            "nvd_published_at": "2026-12-01T17:17:35Z",
+            "cwe_ids": [
+              "CWE-400",
+              "CWE-407"
+            ]
           }
         },
         "GHSA-6wwr-g865-f46r": {
@@ -2045,13 +2045,13 @@
             }
           ],
           "database_specific": {
+            "severity": "HIGH",
+            "github_reviewed": true,
             "github_reviewed_at": "2026-12-02T00:58:18Z",
             "nvd_published_at": "2026-12-01T18:17:29Z",
             "cwe_ids": [
               "CWE-59"
-            ],
-            "severity": "HIGH",
-            "github_reviewed": true
+            ]
           }
         },
         "GHSA-72fp-85cc-g945": {
@@ -2260,13 +2260,13 @@
             }
           ],
           "database_specific": {
+            "github_reviewed_at": "2026-12-05T00:16:01Z",
             "nvd_published_at": "2026-12-01T17:17:35Z",
             "cwe_ids": [
               "CWE-770"
             ],
             "severity": "HIGH",
-            "github_reviewed": true,
-            "github_reviewed_at": "2026-12-05T00:16:01Z"
+            "github_reviewed": true
           }
         },
         "GHSA-98v3-7xjr-fg83": {
@@ -2328,14 +2328,14 @@
             }
           ],
           "database_specific": {
-            "github_reviewed": true,
             "github_reviewed_at": "2026-12-02T00:50:20Z",
             "nvd_published_at": "2026-12-01T19:17:14Z",
             "cwe_ids": [
               "CWE-667",
               "CWE-833"
             ],
-            "severity": "HIGH"
+            "severity": "HIGH",
+            "github_reviewed": true
           }
         },
         "GHSA-9hmx-4f52-v64x": {
@@ -2397,14 +2397,14 @@
             }
           ],
           "database_specific": {
-            "cwe_ids": [
-              "CWE-409",
-              "CWE-770"
-            ],
             "severity": "HIGH",
             "github_reviewed": true,
             "github_reviewed_at": "2026-12-02T18:28:28Z",
-            "nvd_published_at": "2026-12-01T17:17:35Z"
+            "nvd_published_at": "2026-12-01T17:17:35Z",
+            "cwe_ids": [
+              "CWE-409",
+              "CWE-770"
+            ]
           }
         },
         "GHSA-ffhw-4r4q-5cwv": {
@@ -2466,14 +2466,14 @@
             }
           ],
           "database_specific": {
-            "severity": "HIGH",
-            "github_reviewed": true,
             "github_reviewed_at": "2026-12-02T01:25:07Z",
             "nvd_published_at": "2026-12-01T18:17:27Z",
             "cwe_ids": [
               "CWE-20",
               "CWE-345"
-            ]
+            ],
+            "severity": "HIGH",
+            "github_reviewed": true
           }
         },
         "GHSA-gvrf-jx37-rjv5": {
@@ -2604,14 +2604,14 @@
             }
           ],
           "database_specific": {
+            "github_reviewed": true,
+            "github_reviewed_at": "2026-12-02T01:09:07Z",
+            "nvd_published_at": "2026-12-01T18:17:28Z",
             "cwe_ids": [
               "CWE-22",
               "CWE-59"
             ],
-            "severity": "HIGH",
-            "github_reviewed": true,
-            "github_reviewed_at": "2026-12-02T01:09:07Z",
-            "nvd_published_at": "2026-12-01T18:17:28Z"
+            "severity": "HIGH"
           }
         },
         "GHSA-jmj2-9c5q-vw73": {
@@ -2741,14 +2741,14 @@
             }
           ],
           "database_specific": {
+            "severity": "HIGH",
+            "github_reviewed": true,
             "github_reviewed_at": "2026-12-02T01:10:55Z",
             "nvd_published_at": "2026-12-01T18:17:28Z",
             "cwe_ids": [
               "CWE-22",
               "CWE-59"
-            ],
-            "severity": "HIGH",
-            "github_reviewed": true
+            ]
           }
         },
         "GHSA-mpg7-vg3p-wc3m": {
@@ -2810,14 +2810,14 @@
             }
           ],
           "database_specific": {
-            "github_reviewed_at": "2026-12-02T01:26:18Z",
-            "nvd_published_at": "2026-12-01T18:17:27Z",
             "cwe_ids": [
               "CWE-22",
               "CWE-93"
             ],
             "severity": "HIGH",
-            "github_reviewed": true
+            "github_reviewed": true,
+            "github_reviewed_at": "2026-12-02T01:26:18Z",
+            "nvd_published_at": "2026-12-01T18:17:27Z"
           }
         },
         "GHSA-p96f-8xj2-g85p": {
@@ -3084,13 +3084,13 @@
             }
           ],
           "database_specific": {
-            "cwe_ids": [
-              "CWE-158"
-            ],
             "severity": "HIGH",
             "github_reviewed": true,
             "github_reviewed_at": "2026-12-02T01:45:20Z",
-            "nvd_published_at": "2026-12-01T18:17:26Z"
+            "nvd_published_at": "2026-12-01T18:17:26Z",
+            "cwe_ids": [
+              "CWE-158"
+            ]
           }
         },
         "GHSA-xm6h-2993-3ch9": {
@@ -3152,13 +3152,13 @@
             }
           ],
           "database_specific": {
-            "severity": "HIGH",
             "github_reviewed": true,
             "github_reviewed_at": "2026-12-02T18:33:13Z",
             "nvd_published_at": "2026-12-01T17:17:35Z",
             "cwe_ids": [
               "CWE-400"
-            ]
+            ],
+            "severity": "HIGH"
           }
         }
       }
@@ -3231,13 +3231,13 @@
             }
           ],
           "database_specific": {
-            "github_reviewed": true,
-            "github_reviewed_at": "2026-09-08T21:25:11Z",
             "nvd_published_at": null,
             "cwe_ids": [
               "CWE-122"
             ],
-            "severity": "HIGH"
+            "severity": "HIGH",
+            "github_reviewed": true,
+            "github_reviewed_at": "2026-09-08T21:25:11Z"
           }
         },
         "GHSA-wq5f-xc86-pv6w": {
@@ -3303,14 +3303,14 @@
             }
           ],
           "database_specific": {
-            "github_reviewed_at": "2026-10-06T13:43:57Z",
-            "nvd_published_at": null,
             "cwe_ids": [
               "CWE-1395",
               "CWE-416"
             ],
             "severity": "HIGH",
-            "github_reviewed": true
+            "github_reviewed": true,
+            "github_reviewed_at": "2026-10-06T13:43:57Z",
+            "nvd_published_at": null
           }
         }
       }
@@ -3328,6 +3328,577 @@
       "context": "Resolved in DSH 0.3.0-alpha.1 (resolved status reported in DSH Discussions #10847)",
       "returned_ids": [],
       "advisories": {}
+    },
+    {
+      "package": "electron",
+      "version": "44.7.0",
+      "context": "Resolved in DSH Desktop release tag lockfiles 0.1.5-alpha.1 through 0.2.3-alpha.1 (CVE-2026-115570; bundles Node 24.21.0)",
+      "returned_ids": [
+        "GHSA-jr5w-w6x2-84p9"
+      ],
+      "advisories": {
+        "GHSA-jr5w-w6x2-84p9": {
+          "id": "GHSA-jr5w-w6x2-84p9",
+          "aliases": [
+            "CVE-2026-115570"
+          ],
+          "summary": "Electron: Mitigation for compromised eMudhra intermediate certificates",
+          "published": "2026-10-23T20:53:41Z",
+          "modified": "2026-10-23T21:00:04.300556031Z",
+          "severity": [
+            {
+              "type": "CVSS_V3",
+              "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N"
+            }
+          ],
+          "affected": [
+            {
+              "package": {
+                "name": "electron",
+                "ecosystem": "npm",
+                "purl": "pkg:npm/electron"
+              },
+              "ranges": [
+                {
+                  "type": "SEMVER",
+                  "events": [
+                    {
+                      "introduced": "45.0.0-alpha.1"
+                    },
+                    {
+                      "fixed": "45.0.0-beta.6"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "package": {
+                "name": "electron",
+                "ecosystem": "npm",
+                "purl": "pkg:npm/electron"
+              },
+              "ranges": [
+                {
+                  "type": "SEMVER",
+                  "events": [
+                    {
+                      "introduced": "44.0.0-alpha.1"
+                    },
+                    {
+                      "fixed": "44.9.1"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "package": {
+                "name": "electron",
+                "ecosystem": "npm",
+                "purl": "pkg:npm/electron"
+              },
+              "ranges": [
+                {
+                  "type": "SEMVER",
+                  "events": [
+                    {
+                      "introduced": "43.0.0-alpha.1"
+                    },
+                    {
+                      "fixed": "43.8.1"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "package": {
+                "name": "electron",
+                "ecosystem": "npm",
+                "purl": "pkg:npm/electron"
+              },
+              "ranges": [
+                {
+                  "type": "SEMVER",
+                  "events": [
+                    {
+                      "introduced": "0"
+                    },
+                    {
+                      "fixed": "42.11.16"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "references": [
+            {
+              "type": "WEB",
+              "url": "https://github.com/electron/electron/security/advisories/GHSA-jr5w-w6x2-84p9"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/electron/electron/pull/55127"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/electron/electron/pull/55128"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/electron/electron/pull/55129"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/electron/electron/pull/55130"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/electron/electron/commit/093583c71be71c85453e6e225137bf2af755fbcc"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/electron/electron/commit/1d2f13b1985444a38abf389db38228ac42f5bcad"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/electron/electron/commit/817c43f925677eb88034bfba4f0b8dfd28e7ad20"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/electron/electron/commit/e02265be96c5e13ae43644ef482b718e1e800499"
+            },
+            {
+              "type": "PACKAGE",
+              "url": "https://github.com/electron/electron"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/electron/electron/releases/tag/v42.11.16"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/electron/electron/releases/tag/v43.8.1"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/electron/electron/releases/tag/v44.9.1"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/electron/electron/releases/tag/v45.0.0-beta.6"
+            }
+          ],
+          "database_specific": {
+            "nvd_published_at": null,
+            "cwe_ids": [
+              "CWE-299"
+            ],
+            "severity": "HIGH",
+            "github_reviewed": true,
+            "github_reviewed_at": "2026-10-23T20:53:41Z"
+          }
+        }
+      }
+    },
+    {
+      "package": "electron",
+      "version": "44.11.5",
+      "context": "Resolved in DSH Desktop release tag lockfiles from 0.2.3-alpha.2 onward, including 0.3.0-rc.2 (fixed for CVE-2026-115570; bundles Node 24.22.3)",
+      "returned_ids": [],
+      "advisories": {}
+    },
+    {
+      "package": "@modelcontextprotocol/sdk",
+      "version": "1.31.0",
+      "context": "Resolved in DSH 0.3.0-rc.2 (direct dependency of packages/subagent/subagent-claude-code); exposes GHSA-22jm-h49p-29qw plus the seeded MCP advisories",
+      "returned_ids": [
+        "GHSA-22jm-h49p-29qw",
+        "GHSA-46jr-4wx8-v453",
+        "GHSA-6prh-2h8m-c8cw",
+        "GHSA-rvq5-wwqv-78pq"
+      ],
+      "advisories": {
+        "GHSA-22jm-h49p-29qw": {
+          "id": "GHSA-22jm-h49p-29qw",
+          "aliases": [
+            "CVE-2026-111767"
+          ],
+          "summary": "MCP TypeScript SDK: Experimental tasks were not tied to the session that created them",
+          "published": "2026-10-20T18:26:54Z",
+          "modified": "2026-10-20T18:45:09.486849334Z",
+          "severity": [
+            {
+              "type": "CVSS_V3",
+              "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:L/A:L"
+            }
+          ],
+          "affected": [
+            {
+              "package": {
+                "name": "@modelcontextprotocol/sdk",
+                "ecosystem": "npm",
+                "purl": "pkg:npm/%40modelcontextprotocol/sdk"
+              },
+              "ranges": [
+                {
+                  "type": "SEMVER",
+                  "events": [
+                    {
+                      "introduced": "1.24.0"
+                    },
+                    {
+                      "fixed": "1.32.0"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "references": [
+            {
+              "type": "WEB",
+              "url": "https://github.com/modelcontextprotocol/typescript-sdk/security/advisories/GHSA-22jm-h49p-29qw"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/modelcontextprotocol/typescript-sdk/pull/2925"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/modelcontextprotocol/typescript-sdk/commit/727075b5bbeb77fbea22041b36b72a73042160fa"
+            },
+            {
+              "type": "PACKAGE",
+              "url": "https://github.com/modelcontextprotocol/typescript-sdk"
+            }
+          ],
+          "database_specific": {
+            "nvd_published_at": null,
+            "cwe_ids": [
+              "CWE-639",
+              "CWE-862"
+            ],
+            "severity": "HIGH",
+            "github_reviewed": true,
+            "github_reviewed_at": "2026-10-20T18:26:54Z"
+          }
+        },
+        "GHSA-46jr-4wx8-v453": {
+          "id": "GHSA-46jr-4wx8-v453",
+          "aliases": [
+            "CVE-2026-111768"
+          ],
+          "summary": "MCP TypeScript SDK: One HTTP request within the default size limit could exhaust server memory during validation",
+          "published": "2026-10-20T20:06:35Z",
+          "modified": "2026-10-20T20:15:05.222078887Z",
+          "severity": [
+            {
+              "type": "CVSS_V3",
+              "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+            }
+          ],
+          "affected": [
+            {
+              "package": {
+                "name": "@modelcontextprotocol/sdk",
+                "ecosystem": "npm",
+                "purl": "pkg:npm/%40modelcontextprotocol/sdk"
+              },
+              "ranges": [
+                {
+                  "type": "SEMVER",
+                  "events": [
+                    {
+                      "introduced": "1.3.0"
+                    },
+                    {
+                      "fixed": "1.32.0"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "package": {
+                "name": "@modelcontextprotocol/server",
+                "ecosystem": "npm",
+                "purl": "pkg:npm/%40modelcontextprotocol/server"
+              },
+              "ranges": [
+                {
+                  "type": "SEMVER",
+                  "events": [
+                    {
+                      "introduced": "2.0.0"
+                    },
+                    {
+                      "fixed": "2.3.0"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "references": [
+            {
+              "type": "WEB",
+              "url": "https://github.com/modelcontextprotocol/typescript-sdk/security/advisories/GHSA-46jr-4wx8-v453"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/modelcontextprotocol/typescript-sdk/pull/2926"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/modelcontextprotocol/typescript-sdk/pull/2927"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/modelcontextprotocol/typescript-sdk/commit/6d8dbc6cb590edf766fcb66b636ca6b654e99c37"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/modelcontextprotocol/typescript-sdk/commit/fd26801b3b387742fe24a90ed4b275dd6072209f"
+            },
+            {
+              "type": "PACKAGE",
+              "url": "https://github.com/modelcontextprotocol/typescript-sdk"
+            }
+          ],
+          "database_specific": {
+            "severity": "HIGH",
+            "github_reviewed": true,
+            "github_reviewed_at": "2026-10-20T20:06:35Z",
+            "nvd_published_at": null,
+            "cwe_ids": [
+              "CWE-770"
+            ]
+          }
+        },
+        "GHSA-6prh-2h8m-c8cw": {
+          "id": "GHSA-6prh-2h8m-c8cw",
+          "aliases": [
+            "CVE-2026-111769"
+          ],
+          "summary": "MCP TypeScript client SDK: HTTP client transports and OAuth requests followed cross-origin redirects and re-sent custom headers and request bodies",
+          "published": "2026-10-20T18:26:30Z",
+          "modified": "2026-10-20T18:45:09.465104395Z",
+          "severity": [
+            {
+              "type": "CVSS_V3",
+              "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:L/A:N"
+            }
+          ],
+          "affected": [
+            {
+              "package": {
+                "name": "@modelcontextprotocol/sdk",
+                "ecosystem": "npm",
+                "purl": "pkg:npm/%40modelcontextprotocol/sdk"
+              },
+              "ranges": [
+                {
+                  "type": "SEMVER",
+                  "events": [
+                    {
+                      "introduced": "0"
+                    },
+                    {
+                      "fixed": "1.32.0"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "package": {
+                "name": "@modelcontextprotocol/client",
+                "ecosystem": "npm",
+                "purl": "pkg:npm/%40modelcontextprotocol/client"
+              },
+              "ranges": [
+                {
+                  "type": "SEMVER",
+                  "events": [
+                    {
+                      "introduced": "2.0.0"
+                    },
+                    {
+                      "fixed": "2.3.0"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "references": [
+            {
+              "type": "WEB",
+              "url": "https://github.com/modelcontextprotocol/typescript-sdk/security/advisories/GHSA-6prh-2h8m-c8cw"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/modelcontextprotocol/typescript-sdk/pull/2901"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/modelcontextprotocol/typescript-sdk/pull/2902"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/modelcontextprotocol/typescript-sdk/commit/30bfe5139f4b0825c90cd725f9a7e3f9af5e120d"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/modelcontextprotocol/typescript-sdk/commit/433eb413dc305ebeb93b8ebcde0095a8fc0d5fa0"
+            },
+            {
+              "type": "PACKAGE",
+              "url": "https://github.com/modelcontextprotocol/typescript-sdk"
+            }
+          ],
+          "database_specific": {
+            "cwe_ids": [
+              "CWE-200"
+            ],
+            "severity": "MODERATE",
+            "github_reviewed": true,
+            "github_reviewed_at": "2026-10-20T18:26:30Z",
+            "nvd_published_at": null
+          }
+        },
+        "GHSA-rvq5-wwqv-78pq": {
+          "id": "GHSA-rvq5-wwqv-78pq",
+          "aliases": [
+            "CVE-2026-111771"
+          ],
+          "summary": "MCP TypeScript SDK: Server bearer authentication accepted tokens issued for another service",
+          "published": "2026-10-20T19:43:36Z",
+          "modified": "2026-10-20T20:00:04.595309934Z",
+          "severity": [
+            {
+              "type": "CVSS_V3",
+              "score": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:N"
+            }
+          ],
+          "affected": [
+            {
+              "package": {
+                "name": "@modelcontextprotocol/sdk",
+                "ecosystem": "npm",
+                "purl": "pkg:npm/%40modelcontextprotocol/sdk"
+              },
+              "ranges": [
+                {
+                  "type": "SEMVER",
+                  "events": [
+                    {
+                      "introduced": "1.6.0"
+                    },
+                    {
+                      "fixed": "1.32.0"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "package": {
+                "name": "@modelcontextprotocol/server",
+                "ecosystem": "npm",
+                "purl": "pkg:npm/%40modelcontextprotocol/server"
+              },
+              "ranges": [
+                {
+                  "type": "SEMVER",
+                  "events": [
+                    {
+                      "introduced": "2.0.0"
+                    },
+                    {
+                      "fixed": "2.3.0"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "package": {
+                "name": "@modelcontextprotocol/express",
+                "ecosystem": "npm",
+                "purl": "pkg:npm/%40modelcontextprotocol/express"
+              },
+              "ranges": [
+                {
+                  "type": "SEMVER",
+                  "events": [
+                    {
+                      "introduced": "2.0.0"
+                    },
+                    {
+                      "fixed": "2.0.2"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "package": {
+                "name": "@modelcontextprotocol/server-legacy",
+                "ecosystem": "npm",
+                "purl": "pkg:npm/%40modelcontextprotocol/server-legacy"
+              },
+              "ranges": [
+                {
+                  "type": "SEMVER",
+                  "events": [
+                    {
+                      "introduced": "2.0.0"
+                    },
+                    {
+                      "fixed": "2.3.1"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "references": [
+            {
+              "type": "WEB",
+              "url": "https://github.com/modelcontextprotocol/typescript-sdk/security/advisories/GHSA-rvq5-wwqv-78pq"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/modelcontextprotocol/typescript-sdk/commit/40f8f4e229d963cd7fd2890bda2aeebe7005299a"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/modelcontextprotocol/typescript-sdk/commit/5a0724d14cf34a27a3b070224d2996cdd611df9f"
+            },
+            {
+              "type": "WEB",
+              "url": "https://github.com/modelcontextprotocol/typescript-sdk/commit/5a1867390b91b8836f49af76c45427279f513325"
+            },
+            {
+              "type": "PACKAGE",
+              "url": "https://github.com/modelcontextprotocol/typescript-sdk"
+            }
+          ],
+          "database_specific": {
+            "severity": "MODERATE",
+            "github_reviewed": true,
+            "github_reviewed_at": "2026-10-20T19:43:36Z",
+            "nvd_published_at": null,
+            "cwe_ids": [
+              "CWE-863"
+            ]
+          }
+        }
+      }
     }
   ]
 }

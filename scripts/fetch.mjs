@@ -18,9 +18,11 @@
 // (number, title, URL, timestamps, category, author, comment count) is kept.
 
 import { existsSync, mkdirSync, renameSync, writeFileSync } from 'node:fs'
+import { createHash } from 'node:crypto'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import * as S from '../data/sources.mjs'
+import { compareVersions } from '../lib/semver.mjs'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const RAW_DIR = join(ROOT, 'raw')
@@ -59,6 +61,8 @@ Sources:
   - GitHub Security Advisories REST API + github/advisory-database
   - GitHub Discussions GraphQL (${S.UPSTREAM_REPO})
   - GitHub repository security-channel checks
+  - DSH Releases / repository security advisories / release-tag lockfiles
+    (${S.DSH_REPO}) and Electron release metadata for runtime verification
 
 Credentials:
   GH_TOKEN (or workspace 00-live/_key.mjs) for GitHub API/GraphQL.
@@ -66,7 +70,8 @@ Credentials:
   Tokens are loaded at runtime and never printed or written to disk.
 
 Raw output (raw/):
-  nvd.json, osv.json, osv-coverage.json, ghsa.json, discussions.json, metadata.json
+  nvd.json, osv.json, osv-coverage.json, ghsa.json, discussions.json,
+  releases.json, metadata.json
 `)
 }
 
@@ -83,6 +88,9 @@ function printPlan() {
   console.log(`  Discussions: ${S.DISCUSSION_NUMBERS.join(', ')}`)
   console.log(`  Discussion search: ${S.DISCUSSION_SEARCH_QUERY}`)
   console.log(`  Repo security checks: ${S.REPO_CHECKS.map((c) => c.path).join(', ')}`)
+  console.log(`  DSH release reviews: ${S.DSH_RELEASE_REVIEWS.map((r) => r.tag).join(', ')}`)
+  console.log(`  DSH runtime lockfile tags: ${S.DSH_RUNTIME_LOCKFILE_TAGS.join(', ')}`)
+  console.log(`  DSH lockfile tracked packages: ${S.DSH_LOCKFILE_TRACKED_PACKAGES.join(', ')}`)
   console.log('[dry-run] done')
 }
 
@@ -476,6 +484,368 @@ async function fetchRepoChecks(auth) {
   return { checked_at: FETCHED_AT, checks }
 }
 
+// ---------------------------------------------------------------------------
+// DSH releases, repository security advisories, tag lockfiles and runtime matrix
+// ---------------------------------------------------------------------------
+const lockfileCache = new Map()
+
+function compareVersionSafe(a, b) {
+  try {
+    return compareVersions(a, b)
+  } catch {
+    return null
+  }
+}
+
+async function githubContents(auth, path, ref) {
+  const encoded = path.split('/').map(encodeURIComponent).join('/')
+  const url = `https://api.github.com/repos/${S.DSH_REPO}/contents/${encoded}?ref=${encodeURIComponent(ref)}`
+  const res = await requestText(url, { headers: ghHeaders(auth), timeout: 30_000, retries: 2 })
+  if (res.status === 404) return null
+  if (!res.ok) {
+    throw new Error(`GitHub contents HTTP ${res.status} for ${path}@${ref}: ${res.text.slice(0, 160).replace(/\s+/g, ' ')}`)
+  }
+  return JSON.parse(res.text)
+}
+
+function parseLockfileTracked(text) {
+  const out = {}
+  for (const pkg of S.DSH_LOCKFILE_TRACKED_PACKAGES) {
+    const esc = pkg.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+    const re = new RegExp(`^  ['"]?${esc}@([0-9][^:'"\\s()]*)`, 'gm')
+    const versions = [...new Set([...text.matchAll(re)].map((m) => m[1]))]
+    versions.sort((a, b) => compareVersionSafe(a, b) ?? a.localeCompare(b))
+    out[pkg] = versions
+  }
+  return out
+}
+
+function parseElectronVersions(text) {
+  const versions = [...new Set([...text.matchAll(/^  ['"]?electron@([0-9][^:'"\s()]*)/gm)].map((m) => m[1]))]
+  versions.sort((a, b) => compareVersionSafe(a, b) ?? a.localeCompare(b))
+  return versions
+}
+
+function parseElectronSpecifier(spec) {
+  const m = String(spec || '').match(/(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)/)
+  return m ? m[1] : null
+}
+
+async function getLockfile(auth, tag) {
+  if (lockfileCache.has(tag)) return lockfileCache.get(tag)
+  const meta = await githubContents(auth, 'pnpm-lock.yaml', tag)
+  if (!meta) throw new Error(`pnpm-lock.yaml not found at ${tag}`)
+  let text
+  if (meta.content && meta.encoding === 'base64') {
+    text = Buffer.from(meta.content, 'base64').toString('utf8')
+  } else {
+    const blobUrl = `https://api.github.com/repos/${S.DSH_REPO}/git/blobs/${meta.sha}`
+    const res = await requestText(blobUrl, {
+      headers: ghHeaders(auth, { Accept: 'application/vnd.github.raw' }),
+      timeout: 60_000,
+      retries: 2,
+    })
+    if (!res.ok) throw new Error(`GitHub blob HTTP ${res.status} for pnpm-lock.yaml@${tag}`)
+    text = res.text
+  }
+  const value = {
+    meta: {
+      path: 'pnpm-lock.yaml',
+      url: meta.html_url || `https://github.com/${S.DSH_REPO}/blob/${tag}/pnpm-lock.yaml`,
+      blob_sha: meta.sha,
+      size: meta.size ?? null,
+      sha256: createHash('sha256').update(text).digest('hex'),
+    },
+    text,
+    tracked_packages: parseLockfileTracked(text),
+    electron_versions: parseElectronVersions(text),
+  }
+  lockfileCache.set(tag, value)
+  return value
+}
+
+async function fetchReleases(auth) {
+  const errors = []
+
+  // Recent releases (metadata only; reviewed release bodies are stored below).
+  let recent = []
+  try {
+    const list = await requestJson(`${S.DSH_RELEASES_API}?per_page=10`, {
+      headers: ghHeaders(auth),
+      timeout: 30_000,
+      retries: 2,
+    })
+    recent = (Array.isArray(list) ? list : []).map((r) => ({
+      tag_name: r.tag_name,
+      name: r.name || null,
+      html_url: r.html_url,
+      published_at: r.published_at || r.created_at || null,
+      prerelease: Boolean(r.prerelease),
+      draft: Boolean(r.draft),
+    }))
+  } catch (err) {
+    errors.push({ step: 'recent_releases', error: String(err.message || err).slice(0, 240) })
+    warn(`recent DSH releases fetch failed (non-fatal): ${String(err.message || err).slice(0, 200)}`)
+  }
+
+  // Published repository security advisories (empty list on a clean repo).
+  let repoAdvisories = { status: null, url: S.DSH_ADVISORIES_API, count: 0, items: [], errors: [] }
+  try {
+    const res = await requestText(`${S.DSH_ADVISORIES_API}?per_page=100`, {
+      headers: ghHeaders(auth),
+      timeout: 30_000,
+      retries: 2,
+    })
+    repoAdvisories.status = res.status
+    if (res.ok) {
+      const parsed = JSON.parse(res.text)
+      const items = (Array.isArray(parsed) ? parsed : []).map((a) => ({
+        ghsa_id: a.ghsa_id || null,
+        cve_id: a.cve_id || null,
+        summary: a.summary || '',
+        severity: a.severity || null,
+        published_at: a.published_at || null,
+        html_url: a.html_url || null,
+        vulnerabilities: (a.vulnerabilities || []).map((v) => ({
+          package: v.package || null,
+          vulnerable_version_range: v.vulnerable_version_range || null,
+          first_patched_version: v.first_patched_version || null,
+        })),
+      }))
+      repoAdvisories = { ...repoAdvisories, count: items.length, items }
+    } else {
+      repoAdvisories.errors.push(`HTTP ${res.status}: ${res.text.slice(0, 160).replace(/\s+/g, ' ')}`)
+      warn(`repository security-advisories endpoint returned HTTP ${res.status} (non-fatal)`)
+    }
+  } catch (err) {
+    repoAdvisories.errors.push(String(err.message || err).slice(0, 240))
+    warn('repository security-advisories fetch failed (non-fatal)')
+  }
+
+  // Reviewed releases: release notes, tag commit, package.json, lockfile + OSV.
+  const reviewed = {}
+  for (const { tag } of S.DSH_RELEASE_REVIEWS) {
+    let release
+    try {
+      release = await requestJson(`${S.DSH_RELEASES_API}/tags/${encodeURIComponent(tag)}`, {
+        headers: ghHeaders(auth),
+        timeout: 30_000,
+        retries: 2,
+      })
+    } catch (err) {
+      const fallback = recent.find((r) => r.tag_name === tag)
+      if (!fallback) throw new Error(`reviewed DSH release ${tag} not found: ${String(err.message || err).slice(0, 200)}`)
+      release = fallback
+    }
+    const reviewErrors = []
+    let tagCommit = null
+    try {
+      const ref = await requestJson(`https://api.github.com/repos/${S.DSH_REPO}/git/ref/tags/${encodeURIComponent(tag)}`, {
+        headers: ghHeaders(auth),
+        timeout: 30_000,
+        retries: 2,
+      })
+      if (ref?.object?.type === 'tag') {
+        const annotated = await requestJson(`https://api.github.com/repos/${S.DSH_REPO}/git/tags/${ref.object.sha}`, {
+          headers: ghHeaders(auth),
+          timeout: 30_000,
+          retries: 2,
+        })
+        tagCommit = annotated?.object?.sha || null
+      } else {
+        tagCommit = ref?.object?.sha || null
+      }
+    } catch (err) {
+      reviewErrors.push({ step: 'tag_ref', error: String(err.message || err).slice(0, 200) })
+    }
+
+    let packageJson = null
+    try {
+      const pkgMeta = await githubContents(auth, 'package.json', tag)
+      if (pkgMeta?.content) {
+        const parsed = JSON.parse(Buffer.from(pkgMeta.content, 'base64').toString('utf8'))
+        packageJson = {
+          version: parsed.version || null,
+          engines: parsed.engines || null,
+          url: pkgMeta.html_url || `https://github.com/${S.DSH_REPO}/blob/${tag}/package.json`,
+        }
+      }
+    } catch (err) {
+      reviewErrors.push({ step: 'package_json', error: String(err.message || err).slice(0, 200) })
+    }
+
+    let lock = null
+    try {
+      const lf = await getLockfile(auth, tag)
+      const keys = Object.entries(lf.tracked_packages).flatMap(([pkg, versions]) =>
+        versions.map((version) => ({ pkg, version })),
+      )
+      const osvEntries = await mapLimit(keys, 4, async ({ pkg, version }) => {
+        const key = `${pkg}@${version}`
+        try {
+          const json = await osvQuery(pkg, version)
+          return [key, { package: pkg, version, ids: [...new Set((json.vulns || []).map((v) => v.id))].sort() }]
+        } catch (err) {
+          return [key, { package: pkg, version, error: String(err.message || err).slice(0, 200) }]
+        }
+      })
+      lock = {
+        ...lf.meta,
+        tracked_packages: lf.tracked_packages,
+        electron_versions: lf.electron_versions,
+        osv: Object.fromEntries(osvEntries.sort(([a], [b]) => a.localeCompare(b))),
+      }
+    } catch (err) {
+      throw new Error(`reviewed DSH release ${tag}: lockfile verification failed: ${String(err.message || err).slice(0, 240)}`)
+    }
+
+    reviewed[tag] = {
+      tag,
+      name: release.name || null,
+      html_url: release.html_url || `https://github.com/${S.DSH_REPO}/releases/tag/${tag}`,
+      published_at: release.published_at || null,
+      created_at: release.created_at || null,
+      prerelease: Boolean(release.prerelease),
+      tag_commit: tagCommit,
+      commit_url: tagCommit ? `https://github.com/${S.DSH_REPO}/commit/${tagCommit}` : null,
+      release_body: release.body || '',
+      package_json: packageJson,
+      lockfile: lock,
+      errors: reviewErrors,
+    }
+    log(
+      `DSH release ${tag}: reviewed ${Object.keys(lock.tracked_packages).length} tracked lockfile packages; repository advisories=${repoAdvisories.count}`,
+    )
+  }
+
+  // Runtime matrix: Electron/Node version for each DSH release tag with a
+  // Desktop app (published tag package.json + key-tag lockfiles + Electron
+  // release metadata).
+  const runtimeVersions = []
+  const matrixErrors = []
+  try {
+    const seen = new Set()
+    for (let page = 1; page <= 3; page++) {
+      const tags = await requestJson(`${S.DSH_TAGS_API}?per_page=100&page=${page}`, {
+        headers: ghHeaders(auth),
+        timeout: 30_000,
+        retries: 2,
+      })
+      if (!Array.isArray(tags) || tags.length === 0) break
+      for (const t of tags) {
+        if (!t?.name || !t.name.startsWith('dsh-v') || seen.has(t.name)) continue
+        seen.add(t.name)
+        const version = t.name.slice('dsh-v'.length)
+        const cmp = compareVersionSafe(version, S.DSH_RUNTIME_TAG_MIN)
+        if (cmp === null || cmp < 0) continue
+        runtimeVersions.push(version)
+      }
+      if (tags.length < 100) break
+    }
+  } catch (err) {
+    matrixErrors.push({ step: 'tags_list', error: String(err.message || err).slice(0, 240) })
+    warn('DSH tags list fetch failed (runtime matrix may be incomplete)')
+  }
+  runtimeVersions.sort((a, b) => compareVersionSafe(a, b) ?? a.localeCompare(b))
+
+  const desktopEntries = []
+  for (const version of runtimeVersions) {
+    const tag = `dsh-v${version}`
+    try {
+      const meta = await githubContents(auth, 'apps/desktop/package.json', tag)
+      if (!meta?.content) continue
+      const pkg = JSON.parse(Buffer.from(meta.content, 'base64').toString('utf8'))
+      const spec = pkg.devDependencies?.electron ?? pkg.dependencies?.electron ?? null
+      if (typeof spec !== 'string') continue
+      desktopEntries.push({
+        tag,
+        dsh_version: version,
+        release_url: `https://github.com/${S.DSH_REPO}/releases/tag/${tag}`,
+        electron_specifier: spec,
+      })
+    } catch (err) {
+      matrixErrors.push({ step: `desktop_package:${tag}`, error: String(err.message || err).slice(0, 200) })
+    }
+  }
+
+  // Electron release metadata -> bundled Node.js version.
+  const electronMeta = { source: S.ELECTRON_RELEASES_URL, versions: {}, errors: [] }
+  try {
+    const list = await requestJson(S.ELECTRON_RELEASES_URL, {
+      headers: { 'User-Agent': 'dsh-advisory-feed/0.1', Accept: 'application/json' },
+      timeout: 60_000,
+      retries: 2,
+    })
+    const wanted = new Set(desktopEntries.map((e) => parseElectronSpecifier(e.electron_specifier)).filter(Boolean))
+    for (const entry of Array.isArray(list) ? list : []) {
+      if (wanted.has(entry.version)) {
+        electronMeta.versions[entry.version] = {
+          date: entry.date || null,
+          node: entry.node || null,
+          chrome: entry.chrome || null,
+        }
+      }
+    }
+  } catch (err) {
+    electronMeta.errors.push(String(err.message || err).slice(0, 240))
+    warn('Electron release metadata fetch failed (Node mapping may be incomplete)')
+  }
+
+  const lockfileTagSet = new Set(S.DSH_RUNTIME_LOCKFILE_TAGS)
+  for (const entry of desktopEntries) {
+    if (reviewed[entry.tag]?.lockfile?.electron_versions?.length) {
+      entry.electron_versions = reviewed[entry.tag].lockfile.electron_versions
+      entry.electron_source = 'lockfile'
+      entry.lockfile_url = reviewed[entry.tag].lockfile.url
+    } else if (lockfileTagSet.has(entry.tag)) {
+      try {
+        const lf = await getLockfile(auth, entry.tag)
+        entry.electron_versions = lf.electron_versions
+        entry.electron_source = 'lockfile'
+        entry.lockfile_url = lf.meta.url
+      } catch (err) {
+        matrixErrors.push({ step: `runtime_lockfile:${entry.tag}`, error: String(err.message || err).slice(0, 200) })
+      }
+    }
+    if (!entry.electron_versions?.length) {
+      const specVersion = parseElectronSpecifier(entry.electron_specifier)
+      entry.electron_versions = specVersion ? [specVersion] : []
+      entry.electron_source = 'package.json specifier'
+    }
+    entry.electron_version = entry.electron_versions[entry.electron_versions.length - 1] || null
+    entry.node_version = entry.electron_version ? electronMeta.versions[entry.electron_version]?.node || null : null
+  }
+
+  const out = {
+    fetched_at: FETCHED_AT,
+    source:
+      'GitHub Releases API + repository security advisories + release-tag package.json/pnpm-lock.yaml + Electron release metadata',
+    repo: S.DSH_REPO,
+    releases: recent,
+    repo_security_advisories: repoAdvisories,
+    reviewed,
+    runtime_matrix: {
+      tags_api: S.DSH_TAGS_API,
+      tag_min: S.DSH_RUNTIME_TAG_MIN,
+      electron_releases_url: S.ELECTRON_RELEASES_URL,
+      electron_versions: electronMeta.versions,
+      electron_errors: electronMeta.errors,
+      tags: desktopEntries,
+      errors: matrixErrors,
+    },
+    errors,
+  }
+  writeJson('releases.json', out)
+  const electronBeforeFix = desktopEntries.filter((e) => {
+    const cmp = e.electron_version ? compareVersionSafe(e.electron_version, '44.9.1') : null
+    return cmp !== null && cmp < 0
+  }).length
+  log(
+    `DSH runtime matrix: ${desktopEntries.length} Desktop release tags (${electronBeforeFix} with Electron < 44.9.1); reviewed releases: ${Object.keys(reviewed).length}`,
+  )
+  return out
+}
+
 async function fetchDiscussions(auth, repoChecks) {
   if (!auth.token) {
     throw new Error(
@@ -578,6 +948,7 @@ async function main() {
   const ghsa = await fetchGhsa(auth)
   const repoChecks = await fetchRepoChecks(auth)
   const discussions = await fetchDiscussions(auth, repoChecks)
+  const releases = await fetchReleases(auth)
 
   const metadata = {
     fetched_at: FETCHED_AT,
@@ -619,6 +990,24 @@ async function main() {
         search_query: S.DISCUSSION_SEARCH_QUERY,
         search_discussion_count: discussions.discovery?.discussion_count ?? null,
         bodies_persisted: false,
+      },
+      {
+        id: 'releases',
+        name: 'GitHub Releases + repository security advisories + release-tag package.json/pnpm-lock.yaml + Electron release metadata',
+        endpoint: S.DSH_RELEASES_API,
+        repo: S.DSH_REPO,
+        reviewed_releases: Object.keys(releases.reviewed),
+        repo_security_advisories_count: releases.repo_security_advisories.count ?? null,
+        repo_security_advisories_status: releases.repo_security_advisories.status ?? null,
+        runtime_desktop_tags: releases.runtime_matrix.tags.length,
+        runtime_lockfile_tags: S.DSH_RUNTIME_LOCKFILE_TAGS,
+        lockfile_tracked_packages: S.DSH_LOCKFILE_TRACKED_PACKAGES,
+        electron_releases_url: S.ELECTRON_RELEASES_URL,
+        errors: [
+          ...(releases.errors || []).map((e) => e.step),
+          ...(releases.runtime_matrix.errors || []).map((e) => e.step),
+          ...(releases.runtime_matrix.electron_errors || []).map(() => 'electron_releases'),
+        ],
       },
     ],
     credentials: {

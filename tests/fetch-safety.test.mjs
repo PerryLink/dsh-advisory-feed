@@ -53,7 +53,7 @@ test('fetch --dry-run is offline, prints no secrets, and does not modify raw sna
   assert.match(r.stdout, /NVD direct CVEs: CVE-2026-111497, CVE-2026-115570/)
   assert.match(r.stdout, /OSV pinned queries: 12/)
   assert.match(r.stdout, /GHSA IDs: 30/)
-  assert.match(r.stdout, /DSH release reviews: dsh-v0\.3\.0-rc\.2/)
+  assert.match(r.stdout, /DSH release reviews: dsh-v0\.3\.0-rc\.3/)
   assert.match(r.stdout, /DSH runtime lockfile tags: dsh-v0\.2\.2-rc\.5/)
   assert.match(r.stdout, /no network, no credentials loaded/)
   const after = readFileSync(join(ROOT, 'raw', 'metadata.json'), 'utf8')
@@ -94,7 +94,7 @@ test('raw discussions snapshot contains metadata only (no body text)', () => {
 
 test('raw releases snapshot stores public release/lockfile evidence without credentials or Discussion bodies', () => {
   const rel = loadJson('raw/releases.json')
-  assert.equal(rel.reviewed['dsh-v0.3.0-rc.2'].package_json.version, '0.3.0-rc.2')
+  assert.equal(rel.reviewed['dsh-v0.3.0-rc.3'].package_json.version, '0.3.0-rc.3')
   assert.equal(rel.repo_security_advisories.count, 0)
   assert.ok(rel.runtime_matrix.tags.length >= 30)
   const text = JSON.stringify(rel)

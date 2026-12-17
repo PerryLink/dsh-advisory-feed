@@ -7,23 +7,23 @@ const raw = loadJson('raw/releases.json')
 const rawNvd = loadJson('raw/nvd.json')
 const rawGhsa = loadJson('raw/ghsa.json')
 
-const REVIEW_TAG = 'dsh-v0.3.0-rc.2'
+const REVIEW_TAG = 'dsh-v0.3.0-rc.3'
 
-test('raw release review captures DSH v0.3.0-rc.2 release, advisories and lockfile evidence', () => {
+test('raw release review captures DSH v0.3.0-rc.3 release, advisories and lockfile evidence', () => {
   const rev = raw.reviewed[REVIEW_TAG]
   assert.ok(rev, 'reviewed release missing')
-  assert.equal(rev.package_json.version, '0.3.0-rc.2')
-  assert.equal(rev.tag_commit, '3c8592f5417a5cb74e52832ac656260f3a3b58ee')
-  assert.equal(rev.published_at, '2026-12-14T08:36:36Z')
-  assert.match(rev.release_body, /Sign the Computer Use helper distributed via npm/)
+  assert.equal(rev.package_json.version, '0.3.0-rc.3')
+  assert.equal(rev.tag_commit, '181d6850adc0aee018af2e4d66def7f42f23e3be')
+  assert.equal(rev.published_at, '2026-12-16T08:22:41Z')
+  assert.match(rev.release_body, /Enabled the Computer Use \(CUA\) plugin by default/)
   assert.equal(raw.repo_security_advisories.status, 200)
   assert.equal(raw.repo_security_advisories.count, 0)
   assert.deepEqual(raw.repo_security_advisories.items, [])
 
   const lock = rev.lockfile
   assert.equal(lock.path, 'pnpm-lock.yaml')
-  assert.equal(lock.size, 1491691)
-  assert.equal(lock.sha256, 'cdd22db56ec40d5f140c48276e0d5a5f5cc9cf9253bd8b6b79c08c4dea4a94cd')
+  assert.equal(lock.size, 1493529)
+  assert.equal(lock.sha256, 'e2566702685d96e83685703a4f8e2fc0c28c812199432428169f238a97335f62')
   assert.deepEqual(lock.tracked_packages, {
     undici: ['6.29.1', '7.30.2', '8.12.4'],
     zod: ['4.6.6'],
@@ -48,7 +48,7 @@ test('raw release review captures DSH v0.3.0-rc.2 release, advisories and lockfi
 test('runtime matrix maps DSH Desktop tags to Electron and bundled Node versions', () => {
   const matrix = raw.runtime_matrix
   assert.equal(matrix.tag_min, '0.1.5-alpha.1')
-  assert.equal(matrix.tags.length, 37)
+  assert.equal(matrix.tags.length, 38)
   assert.deepEqual(matrix.errors, [])
   for (const [version, data] of Object.entries({
     '44.0.0': '24.18.1',
@@ -69,12 +69,12 @@ test('runtime matrix maps DSH Desktop tags to Electron and bundled Node versions
   assert.equal(byTag['dsh-v0.2.3-alpha.2'].electron_source, 'lockfile')
   assert.equal(byTag['dsh-v0.2.3-alpha.2'].electron_version, '44.11.5')
   assert.equal(byTag['dsh-v0.2.3-alpha.2'].node_version, '24.22.3')
-  assert.equal(byTag['dsh-v0.3.0-rc.2'].electron_source, 'lockfile')
-  assert.equal(byTag['dsh-v0.3.0-rc.2'].electron_version, '44.11.5')
-  assert.equal(byTag['dsh-v0.3.0-rc.2'].node_version, '24.22.3')
+  assert.equal(byTag['dsh-v0.3.0-rc.3'].electron_source, 'lockfile')
+  assert.equal(byTag['dsh-v0.3.0-rc.3'].electron_version, '44.11.5')
+  assert.equal(byTag['dsh-v0.3.0-rc.3'].node_version, '24.22.3')
   assert.deepEqual(
     matrix.tags.filter((t) => t.electron_version === '44.11.5').map((t) => t.dsh_version),
-    ['0.2.3-alpha.2', '0.2.3-alpha.3', '0.2.3-alpha.4', '0.3.0-alpha.1', '0.3.0-rc.1', '0.3.0-rc.2'],
+    ['0.2.3-alpha.2', '0.2.3-alpha.3', '0.2.3-alpha.4', '0.3.0-alpha.1', '0.3.0-rc.1', '0.3.0-rc.2', '0.3.0-rc.3'],
   )
 })
 
@@ -103,10 +103,10 @@ test('feed release_review exposes lockfile matches and runtime verification with
   assert.match(rev.conclusion, /No new plugin-specific or host CVE\/GHSA\/OSV advisory was found/)
   assert.match(rev.release_notes_review, /No CVE, GHSA, vulnerability fix or exploit detail is named/)
   assert.equal(rev.runtime_verification['CVE-2026-115570'].affected_dsh_versions.length, 31)
-  assert.equal(rev.runtime_verification['CVE-2026-115570'].fixed_dsh_versions.length, 6)
+  assert.equal(rev.runtime_verification['CVE-2026-115570'].fixed_dsh_versions.length, 7)
   assert.equal(rev.runtime_verification['CVE-2026-111497'].affected_dsh_versions.at(-1), '0.2.3-alpha.1')
   assert.equal(rev.runtime_verification['CVE-2026-111497'].fixed_dsh_versions[0], '0.2.3-alpha.2')
-  assert.equal(rr.runtime_matrix.desktop_tags_checked, 37)
+  assert.equal(rr.runtime_matrix.desktop_tags_checked, 38)
   assert.match(rr.runtime_matrix.note, /Shipped DSH Desktop binaries were not inspected/)
 })
 
@@ -124,8 +124,8 @@ test('new runtime and dependency entries are grounded in raw NVD/GHSA/OSV data',
   assert.equal(rawGhsa.advisories['GHSA-22jm-h49p-29qw'].cve_id, 'CVE-2026-111767')
   assert.equal(sdk.severity, 'high')
   assert.deepEqual(sdk.dsh_exposure.verified_fixed_versions, undefined)
-  assert.deepEqual(sdk.dsh_exposure.verified_versions, ['0.3.0-rc.2'])
-  assert.ok(sdk.sources.some((s) => s.url === 'https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.3.0-rc.2/pnpm-lock.yaml'))
+  assert.deepEqual(sdk.dsh_exposure.verified_versions, ['0.3.0-rc.3'])
+  assert.ok(sdk.sources.some((s) => s.url === 'https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.3.0-rc.3/pnpm-lock.yaml'))
 
   // Plugin-specific CVE count remains zero; all new entries are non-plugin-level.
   assert.equal(feed.advisories.filter((a) => a.scope === 'plugin').length, 0)
@@ -134,5 +134,5 @@ test('new runtime and dependency entries are grounded in raw NVD/GHSA/OSV data',
     assert.ok(a, `missing ${id}`)
     assert.equal(a.plugin_level, false, `${id} must not be plugin-level`)
   }
-  assert.ok(feed.key_findings.some((k) => k.includes('0.3.0-rc.2') && k.includes('No new plugin-specific CVE')))
+  assert.ok(feed.key_findings.some((k) => k.includes('0.3.0-rc.3') && k.includes('No new plugin-specific CVE')))
 })

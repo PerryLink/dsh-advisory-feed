@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/PerryLink/plugin-advisory-db/schema/feed.schema.json",
+  "title": "Plugin Advisory Database feed v0.1.0",
+  "description": "v0.1 infrastructure preview. No public feed is published. The shipped files are an empty placeholder and a synthetic fixture feed.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "kind",
+    "generated_at",
+    "count",
+    "advisories",
+    "digest"
+  ],
+  "properties": {
+    "schema_version": { "const": "0.1.0" },
+    "kind": { "const": "plugin_advisory_feed" },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "count": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["confirmed", "retracted"],
+      "properties": {
+        "confirmed": { "type": "integer", "minimum": 0 },
+        "retracted": { "type": "integer", "minimum": 0 },
+        "fixtures": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "advisories": {
+      "type": "array",
+      "items": { "$ref": "advisory.schema.json" }
+    },
+    "digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "placeholder": { "type": "boolean" },
+    "fixtures_only": { "type": "boolean" },
+    "notice": { "type": "string", "minLength": 1 }
+  }
+}

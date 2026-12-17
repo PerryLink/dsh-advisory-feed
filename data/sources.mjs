@@ -26,8 +26,8 @@ export const DSH_TAGS_API = `https://api.github.com/repos/${DSH_REPO}/tags`
 // reviewed by build.mjs (curation is required in data/curation.mjs).
 export const DSH_RELEASE_REVIEWS = [
   {
-    tag: 'dsh-v0.3.0-rc.2',
-    reason: 'Latest published DSH release at the 2026-12-15 refresh; checked for security advisories, release notes and dependency/runtime pins.',
+    tag: 'dsh-v0.3.0-rc.3',
+    reason: 'Latest published DSH release at the 2026-12-17 refresh; checked for security advisories, release notes and dependency/runtime pins.',
   },
 ]
 
@@ -50,7 +50,7 @@ export const DSH_RUNTIME_LOCKFILE_TAGS = [
   'dsh-v0.2.2-rc.5',
   'dsh-v0.2.3-alpha.1',
   'dsh-v0.2.3-alpha.2',
-  'dsh-v0.3.0-rc.2',
+  'dsh-v0.3.0-rc.3',
 ]
 
 // Only tags at or above this DSH version have an Electron desktop runtime.
@@ -148,13 +148,13 @@ export const OSV_PINNED_QUERIES = [
     package: 'electron',
     version: '44.11.5',
     context:
-      'Resolved in DSH Desktop release tag lockfiles from 0.2.3-alpha.2 onward, including 0.3.0-rc.2 (fixed for CVE-2026-115570; bundles Node 24.22.3)',
+      'Resolved in DSH Desktop release tag lockfiles from 0.2.3-alpha.2 onward, including 0.3.0-rc.3 (fixed for CVE-2026-115570; bundles Node 24.22.3)',
   },
   {
     package: '@modelcontextprotocol/sdk',
     version: '1.31.0',
     context:
-      'Resolved in DSH 0.3.0-rc.2 (direct dependency of packages/subagent/subagent-claude-code); exposes GHSA-22jm-h49p-29qw plus the seeded MCP advisories',
+      'Resolved in DSH 0.3.0-rc.2 and 0.3.0-rc.3 (direct dependency of packages/subagent/subagent-claude-code); exposes GHSA-22jm-h49p-29qw plus the seeded MCP advisories',
   },
 ]
 
@@ -244,7 +244,7 @@ export const GHSA_IDS = [
   'GHSA-mhqm-9wj8-w7r4', // tar < 8.0.0 (CVE-2026-140244)
   'GHSA-wq5f-xc86-pv6w', // sharp < 0.35.5 (librsvg CVE-2026-96889)
   'GHSA-rgj7-g3m4-5g8c', // sharp < 0.35.4 (libheif)
-  'GHSA-22jm-h49p-29qw', // @modelcontextprotocol/sdk < 1.32.0 (CVE-2026-111767; exposed in 0.3.0-rc.2 lockfile)
+  'GHSA-22jm-h49p-29qw', // @modelcontextprotocol/sdk < 1.32.0 (CVE-2026-111767; exposed in 0.3.0-rc.2 and 0.3.0-rc.3 lockfiles)
 ]
 
 // Review status observed in github/advisory-database on 2026-12-14. Used only

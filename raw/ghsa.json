@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-15T10:34:23.220Z",
+  "fetched_at": "2026-12-17T04:46:16.288Z",
   "source": "GitHub Security Advisories REST API + github/advisory-database code search",
   "api_base": "https://api.github.com/advisories",
   "advisories": {

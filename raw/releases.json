@@ -1,8 +1,16 @@
 {
-  "fetched_at": "2026-12-15T10:34:23.220Z",
+  "fetched_at": "2026-12-17T04:46:16.288Z",
   "source": "GitHub Releases API + repository security advisories + release-tag package.json/pnpm-lock.yaml + Electron release metadata",
   "repo": "deepseek-ai/deepseek-harness",
   "releases": [
+    {
+      "tag_name": "dsh-v0.3.0-rc.3",
+      "name": "v0.3.0-rc.3",
+      "html_url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.3.0-rc.3",
+      "published_at": "2026-12-16T08:22:41Z",
+      "prerelease": true,
+      "draft": false
+    },
     {
       "tag_name": "dsh-v0.3.0-rc.2",
       "name": "v0.3.0-rc.2",
@@ -74,14 +82,6 @@
       "published_at": "2026-11-17T17:53:41Z",
       "prerelease": true,
       "draft": false
-    },
-    {
-      "tag_name": "dsh-v0.2.2-rc.3",
-      "name": "v0.2.2-rc.3",
-      "html_url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.2.2-rc.3",
-      "published_at": "2026-11-13T07:56:55Z",
-      "prerelease": true,
-      "draft": false
     }
   ],
   "repo_security_advisories": {
@@ -92,29 +92,29 @@
     "errors": []
   },
   "reviewed": {
-    "dsh-v0.3.0-rc.2": {
-      "tag": "dsh-v0.3.0-rc.2",
-      "name": "v0.3.0-rc.2",
-      "html_url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.3.0-rc.2",
-      "published_at": "2026-12-14T08:36:36Z",
-      "created_at": "2026-12-14T07:17:45Z",
+    "dsh-v0.3.0-rc.3": {
+      "tag": "dsh-v0.3.0-rc.3",
+      "name": "v0.3.0-rc.3",
+      "html_url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.3.0-rc.3",
+      "published_at": "2026-12-16T08:22:41Z",
+      "created_at": "2026-12-16T06:24:43Z",
       "prerelease": true,
-      "tag_commit": "3c8592f5417a5cb74e52832ac656260f3a3b58ee",
-      "commit_url": "https://github.com/deepseek-ai/deepseek-harness/commit/3c8592f5417a5cb74e52832ac656260f3a3b58ee",
-      "release_body": "[中文](#cn-v0.3.0-rc.2) | [English](#en-v0.3.0-rc.2)\n\n<h3 id=\"cn-v0.3.0-rc.2\">新增功能</h3>\n\n- 自动电脑操作（Computer Use）功能可在插件页的「内置插件配置」中开启。 @CreatixChu, @Tuyixiang, @Dudu-0223, @he-yufeng\n\n### 问题修复\n\n- 针对经 NPM 发布的 Computer Use 辅助程序进行签名。 @yudshj\n- 兼容旧版 profile 中弃用的 `agents` 配置导启动失败的问题。 @Dudu-0223\n- 修复会话面板中展开行为可能非预期的问题。 @Tuyixiang\n\n### 其他变更\n\n- 提供 cua-mcp 官方模板，可通过 `dsh --profile cua-mcp` 方式直接启动。 @LegGasai\n\n<h3 id=\"en-v0.3.0-rc.2\">New Features</h3>\n\n- Enable Computer Use from Built-in plugin configuration in the Plugins page. by @CreatixChu, @Tuyixiang, @Dudu-0223, @he-yufeng\n\n### Bug Fixes\n\n- Sign the Computer Use helper distributed via npm. by @yudshj\n- Fix startup failures caused by deprecated `agents` configuration in legacy profiles. by @Dudu-0223\n- Fix unexpected section expansion behavior in the session panel. by @Tuyixiang\n\n### Chores\n\n- Add an official cua-mcp profile template that launches directly with `dsh --profile cua-mcp`. by @LegGasai\n\nFull Changelog: https://github.com/deepseek-ai/deepseek-harness/compare/dsh-v0.3.0-rc.1...dsh-v0.3.0-rc.2",
+      "tag_commit": "181d6850adc0aee018af2e4d66def7f42f23e3be",
+      "commit_url": "https://github.com/deepseek-ai/deepseek-harness/commit/181d6850adc0aee018af2e4d66def7f42f23e3be",
+      "release_body": "[中文](#cn-v0.3.0-rc.3) | [English](#en-v0.3.0-rc.3)\n\n<h3 id=\"cn-v0.3.0-rc.3\">新增功能</h3>\n\n- 默认启用自动电脑操作（CUA）插件，并优化智能体和用户引导提醒。 @Tuyixiang, @CreatixChu\n\n### 体验优化\n\n- 优化自动电脑操作（CUA）投屏预览，并在界面中显示虚拟指针，呈现智能体操作移动轨迹和点击位置 @CreatixChu, @yudshj\n\n### 问题修复\n\n- 修复聊天模式在启用插件时会额外带入非预期工具的问题 @LegGasai\n- 修复 macOS 上 CUA 窗口截图可能选中虚拟指针或流光提示面板的问题 @yudshj\n- 修复 Windows 上 CUA 在操作失败或取消时完整释放已按下按键和鼠标按钮的问题 @CreatixChu\n- 修复 Windows 上 CUA 将 UWP 临时窗口当作可操作窗口及缩放截图误报尺寸失败的问题 @huoyaoyuan\n\n<h3 id=\"en-v0.3.0-rc.3\">New Features</h3>\n\n- Enabled the Computer Use (CUA) plugin by default and improved guidance and reminders for agents and users by @Tuyixiang, @CreatixChu\n\n### Improvements\n\n- Improved the Computer Use (CUA) screen-cast preview with a virtual pointer that shows the agent's movement path and click locations by @CreatixChu, @yudshj\n\n### Bug Fixes\n\n- Fixed Chat mode bringing in unexpected extra tools when plugins are enabled by @LegGasai\n- Fixed macOS CUA window captures selecting the virtual pointer or glow hint panel by @yudshj\n- Fixed Windows CUA fully releasing pressed keys and mouse buttons after an operation fails or is cancelled by @CreatixChu\n- Fixed Windows CUA treating transient UWP windows as operable and falsely reporting scaled-capture size failures by @huoyaoyuan\n\nFull Changelog: https://github.com/deepseek-ai/deepseek-harness/compare/dsh-v0.3.0-rc.2...dsh-v0.3.0-rc.3",
       "package_json": {
-        "version": "0.3.0-rc.2",
+        "version": "0.3.0-rc.3",
         "engines": {
           "node": "^24.22.3 || >=26.13.1"
         },
-        "url": "https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.3.0-rc.2/package.json"
+        "url": "https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.3.0-rc.3/package.json"
       },
       "lockfile": {
         "path": "pnpm-lock.yaml",
-        "url": "https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.3.0-rc.2/pnpm-lock.yaml",
-        "blob_sha": "09dd790887d4831de022e2394e360fa11aa71cd2",
-        "size": 1491691,
-        "sha256": "cdd22db56ec40d5f140c48276e0d5a5f5cc9cf9253bd8b6b79c08c4dea4a94cd",
+        "url": "https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.3.0-rc.3/pnpm-lock.yaml",
+        "blob_sha": "bf3fb01193f56793d6b540e2c0463288ffd777a1",
+        "size": 1493529,
+        "sha256": "e2566702685d96e83685703a4f8e2fc0c28c812199432428169f238a97335f62",
         "tracked_packages": {
           "undici": [
             "6.29.1",
@@ -711,8 +711,20 @@
         "electron_versions": [
           "44.11.5"
         ],
+        "electron_source": "package.json specifier",
+        "electron_version": "44.11.5",
+        "node_version": "24.22.3"
+      },
+      {
+        "tag": "dsh-v0.3.0-rc.3",
+        "dsh_version": "0.3.0-rc.3",
+        "release_url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.3.0-rc.3",
+        "electron_specifier": "^44.11.5",
+        "electron_versions": [
+          "44.11.5"
+        ],
         "electron_source": "lockfile",
-        "lockfile_url": "https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.3.0-rc.2/pnpm-lock.yaml",
+        "lockfile_url": "https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.3.0-rc.3/pnpm-lock.yaml",
         "electron_version": "44.11.5",
         "node_version": "24.22.3"
       }

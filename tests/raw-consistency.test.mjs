@@ -238,7 +238,7 @@ test('feed snapshot metadata matches raw metadata', () => {
   assert.equal(feed.coverage.raw_snapshot.discussion_threads, 19)
   assert.equal(feed.coverage.raw_snapshot.nvd_queries.length, 3)
   assert.equal(feed.coverage.raw_snapshot.release_reviews, 1)
-  assert.equal(feed.coverage.raw_snapshot.runtime_desktop_tags, 37)
+  assert.equal(feed.coverage.raw_snapshot.runtime_desktop_tags, 38)
   assert.equal(feed.coverage.discussion_search.discussion_count, raw.discussions.discovery.discussion_count)
   const ghsaDiscovery = raw.ghsa.discovery.queries
   assert.equal(feed.coverage.ghsa_advisory_database_discovery.unique_paths, Object.keys(raw.ghsa.discovery.paths).length)

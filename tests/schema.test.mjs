@@ -51,7 +51,7 @@ test('feed metadata and snapshot counts are internally consistent', () => {
   assert.equal(c.release_review.new_plugin_specific_cves, 0)
   assert.equal(c.release_review.lockfile_exposed_dependency_advisories, 8)
   assert.equal(c.release_review.lockfile_not_matched_dependency_advisories, 6)
-  assert.equal(c.release_review.runtime_desktop_tags_checked, 37)
+  assert.equal(c.release_review.runtime_desktop_tags_checked, 38)
 })
 
 test('snapshot contains all 14 DSH NVD CVEs and the embedded Node/Electron runtime CVEs', () => {
@@ -97,8 +97,8 @@ test('snapshot contains all 14 DSH NVD CVEs and the embedded Node/Electron runti
   assert.equal(electron.dsh_exposure.verified_versions[0], '0.1.5-alpha.1')
   assert.equal(electron.dsh_exposure.verified_versions.at(-1), '0.2.3-alpha.1')
   assert.equal(electron.dsh_exposure.verified_fixed_versions[0], '0.2.3-alpha.2')
-  assert.equal(electron.dsh_exposure.verified_fixed_versions.at(-1), '0.3.0-rc.2')
-  assert.ok(runtime.dsh_exposure.verified_fixed_versions.includes('0.3.0-rc.2'))
+  assert.equal(electron.dsh_exposure.verified_fixed_versions.at(-1), '0.3.0-rc.3')
+  assert.ok(runtime.dsh_exposure.verified_fixed_versions.includes('0.3.0-rc.3'))
 })
 
 test('plugin-level entries are explicitly marked and no third-party plugin CVE is claimed', () => {
@@ -124,7 +124,7 @@ test('plugin-level entries are explicitly marked and no third-party plugin CVE i
   assert.equal(sdk.plugin_level, false)
   assert.equal(sdk.fixed_version, '1.32.0')
   assert.deepEqual(sdk.affected_ranges, [{ introduced: '1.24.0', fixed: '1.32.0' }])
-  assert.deepEqual(sdk.dsh_exposure.verified_versions, ['0.3.0-rc.2'])
+  assert.deepEqual(sdk.dsh_exposure.verified_versions, ['0.3.0-rc.3'])
   for (const id of ['CVE-2026-95182', 'CVE-2026-95183']) {
     const a = feed.advisories.find((x) => x.id === id)
     assert.equal(a.version_matching, 'commit-only')

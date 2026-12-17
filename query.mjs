@@ -60,7 +60,7 @@ Examples:
   node query.mjs list --scope plugin_runtime
   node query.mjs query sharp
   node query.mjs check @deepseek-ai/dsh@0.3.0-rc.1
-  node query.mjs check @deepseek-ai/dsh@0.3.0-rc.2
+  node query.mjs check @deepseek-ai/dsh@0.3.0-rc.3
   node query.mjs check @deepseek-ai/dsh@0.1.1-rc.2
   node query.mjs check zod@4.4.3
   node query.mjs check zod@4.6.6
@@ -166,7 +166,7 @@ function main() {
 
   if (command === 'check') {
     const spec = positionals[1]
-    if (!spec) fail('check requires <package>[@<version>], e.g. "node query.mjs check @deepseek-ai/dsh@0.3.0-rc.2"')
+    if (!spec) fail('check requires <package>[@<version>], e.g. "node query.mjs check @deepseek-ai/dsh@0.3.0-rc.3"')
     let result
     try {
       result = checkPackage(feed, spec)

@@ -129,3 +129,14 @@ test('committed 2026-12-15 change report covers the three new entries', () => {
   assert.match(md, /New entries \| 3/)
   assert.match(md, /Changed entries \| 14/)
 })
+
+test('committed 2026-12-17 change report records the rc.3 refresh without new entries', () => {
+  const md = readFileSync(join(ROOT, 'reports', 'changes-2026-12-17.md'), 'utf8')
+  assert.match(md, /New entries \| 0/)
+  assert.match(md, /Changed entries \| 18/)
+  assert.match(md, /Removed entries \| 0/)
+  assert.match(md, /not a safety conclusion/)
+  for (const id of ['CVE-2026-111497', 'CVE-2026-115570', 'GHSA-22jm-h49p-29qw']) {
+    assert.ok(md.includes(id), `change report missing ${id}`)
+  }
+})

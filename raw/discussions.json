@@ -1,9 +1,9 @@
 {
-  "fetched_at": "2026-12-15T10:34:23.220Z",
+  "fetched_at": "2026-12-17T04:46:16.288Z",
   "source": "GitHub Discussions GraphQL (metadata only; bodies not persisted)",
   "repo": "deepseek-ai/deepseek-harness",
   "repo_state": {
-    "checked_at": "2026-12-15T10:34:23.220Z",
+    "checked_at": "2026-12-17T04:46:16.288Z",
     "checks": [
       {
         "name": "SECURITY.md (repository root)",
@@ -35,7 +35,7 @@
   },
   "discovery": {
     "query": "repo:deepseek-ai/deepseek-harness security OR vulnerability OR CVE OR 漏洞 OR 安全",
-    "discussion_count": 4003,
+    "discussion_count": 4040,
     "sampled": [
       {
         "number": 10847,
@@ -66,6 +66,13 @@
         "category": "General"
       },
       {
+        "number": 15752,
+        "title": "多插件复合的安全隐患",
+        "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/15752",
+        "created_at": "2026-12-15T13:17:52Z",
+        "category": "Ideas"
+      },
+      {
         "number": 10625,
         "title": "建议升级内嵌 Node：24.21.0 受 CVE-2026-111497（Brotli 越界写）等影响，修复版 24.22.1",
         "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/10625",
@@ -78,13 +85,6 @@
         "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/2756",
         "created_at": "2026-08-17T08:46:43Z",
         "category": "Ideas"
-      },
-      {
-        "number": 9977,
-        "title": "DeepSeek Harness：cordis 动态插件 node:vm 沙箱逃逸导致宿主机任意代码执行",
-        "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/9977",
-        "created_at": "2026-10-17T11:17:18Z",
-        "category": "General"
       },
       {
         "number": 9680,
@@ -101,6 +101,20 @@
         "category": "General"
       },
       {
+        "number": 9977,
+        "title": "DeepSeek Harness：cordis 动态插件 node:vm 沙箱逃逸导致宿主机任意代码执行",
+        "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/9977",
+        "created_at": "2026-10-17T11:17:18Z",
+        "category": "General"
+      },
+      {
+        "number": 15867,
+        "title": "[Show Your Plugins] dsh-tool-optimizer 0.2.1 — 可逆工具输出压缩 + batch_tools",
+        "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/15867",
+        "created_at": "2026-12-16T18:56:44Z",
+        "category": "Show Your Plugins!"
+      },
+      {
         "number": 13799,
         "title": "[Security] Sandboxed tool process can read the dsh parent environment (provider keys), bypassing env scrubbing",
         "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/13799",
@@ -115,6 +129,13 @@
         "category": "Q&A"
       },
       {
+        "number": 15666,
+        "title": "DSH｜dsh-quota-router v2｜峰谷避险 + Prompt Cache 亲和 + 日预算护栏 + 纵向升级（支持 DSH v0.3 & 内置一键配置 Skill）",
+        "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/15666",
+        "created_at": "2026-12-14T23:16:29Z",
+        "category": "Show Your Plugins!"
+      },
+      {
         "number": 15690,
         "title": "Windows 应用内升级静默失败并回滚（NSIS 卸载旧版阶段 exit=2），用户无任何感知",
         "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/15690",
@@ -122,11 +143,11 @@
         "category": "General"
       },
       {
-        "number": 15666,
-        "title": "DSH｜dsh-quota-router v2｜峰谷避险 + Prompt Cache 亲和 + 日预算护栏 + 纵向升级（支持 DSH v0.3 & 内置一键配置 Skill）",
-        "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/15666",
-        "created_at": "2026-12-14T23:16:29Z",
-        "category": "Show Your Plugins!"
+        "number": 13914,
+        "title": "[Feature request] Host-level fail-closed delivery gate for managed sessions | 受管会话的宿主级 fail-closed 交付门",
+        "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/13914",
+        "created_at": "2026-11-20T13:24:20Z",
+        "category": "Ideas"
       },
       {
         "number": 12376,
@@ -143,20 +164,6 @@
         "category": "General"
       },
       {
-        "number": 15660,
-        "title": "Windows 桌面端自动更新经常失败：安装目录被其他进程占用时整目录改名被拒，重启后仍是旧版",
-        "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/15660",
-        "created_at": "2026-12-14T19:08:41Z",
-        "category": "General"
-      },
-      {
-        "number": 13589,
-        "title": "插件 API：ctx.inject 的双层 ctx 遮蔽只在运行时静默失败；附一个与 #250 同族的\"人类授权身份\"缺失实例",
-        "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/13589",
-        "created_at": "2026-11-17T10:50:29Z",
-        "category": "General"
-      },
-      {
         "number": 5068,
         "title": "dsh 有没有安全防护插件",
         "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/5068",
@@ -164,10 +171,17 @@
         "category": "Q&A"
       },
       {
-        "number": 15694,
-        "title": "[Bug][Windows] CUA helper fails from pnpm global install: .NET assembly path hits 260-char MAX_PATH (NATIVE_IO)",
-        "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/15694",
-        "created_at": "2026-12-15T04:32:05Z",
+        "number": 15660,
+        "title": "Windows 桌面端自动更新经常失败：安装目录被其他进程占用时整目录改名被拒，重启后仍是旧版",
+        "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/15660",
+        "created_at": "2026-12-14T19:08:41Z",
+        "category": "General"
+      },
+      {
+        "number": 6004,
+        "title": "[Security]Path traversal / arbitrary file write in `@deepseek-ai/dsh-storage-json` 0.1.5-alpha.1 legacy bootstrap (unvalidated record key)",
+        "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/6004",
+        "created_at": "2026-09-09T04:38:39Z",
         "category": "General"
       },
       {
@@ -178,11 +192,39 @@
         "category": "Ideas"
       },
       {
-        "number": 6004,
-        "title": "[Security]Path traversal / arbitrary file write in `@deepseek-ai/dsh-storage-json` 0.1.5-alpha.1 legacy bootstrap (unvalidated record key)",
-        "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/6004",
-        "created_at": "2026-09-09T04:38:39Z",
+        "number": 13589,
+        "title": "插件 API：ctx.inject 的双层 ctx 遮蔽只在运行时静默失败；附一个与 #250 同族的\"人类授权身份\"缺失实例",
+        "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/13589",
+        "created_at": "2026-11-17T10:50:29Z",
         "category": "General"
+      },
+      {
+        "number": 15694,
+        "title": "[Bug][Windows] CUA helper fails from pnpm global install: .NET assembly path hits 260-char MAX_PATH (NATIVE_IO)",
+        "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/15694",
+        "created_at": "2026-12-15T04:32:05Z",
+        "category": "General"
+      },
+      {
+        "number": 15846,
+        "title": "[Safety/UX] 运行中的 Agent 不能热修 DSH 自身状态：建议内置自修复安全规则、风险拦截和官方离线镜像修复",
+        "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/15846",
+        "created_at": "2026-12-16T14:16:18Z",
+        "category": "General"
+      },
+      {
+        "number": 14002,
+        "title": "[Bug][Windows][Desktop 0.2.1-rc.2] 把安装目录设为工作区后，临时目录/原子写类工具调用全部 EPERM（exe 继承 Low 完整性标签）",
+        "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/14002",
+        "created_at": "2026-11-21T14:24:17Z",
+        "category": "General"
+      },
+      {
+        "number": 15637,
+        "title": "可行性报告：在 KDE Wayland 上通过 Portal + AT-SPI + KWin scripting 实现 DSH 原生电脑控制",
+        "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/15637",
+        "created_at": "2026-12-14T15:30:04Z",
+        "category": "Ideas"
       },
       {
         "number": 10575,
@@ -190,6 +232,13 @@
         "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/10575",
         "created_at": "2026-10-21T17:55:36Z",
         "category": "General"
+      },
+      {
+        "number": 2687,
+        "title": "DSH 插件市场(社区插件):生命周期管理、安全启用、一键自动重启",
+        "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/2687",
+        "created_at": "2026-08-17T05:58:37Z",
+        "category": "Show Your Plugins!"
       },
       {
         "number": 15695,
@@ -220,25 +269,18 @@
         "category": "General"
       },
       {
-        "number": 14002,
-        "title": "[Bug][Windows][Desktop 0.2.1-rc.2] 把安装目录设为工作区后，临时目录/原子写类工具调用全部 EPERM（exe 继承 Low 完整性标签）",
-        "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/14002",
-        "created_at": "2026-11-21T14:24:17Z",
+        "number": 2593,
+        "title": "[Bug]Windows：Agent 用 Remove-Item $home 会清空用户主目录（$HOME 只读导致赋值失败）",
+        "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/2593",
+        "created_at": "2026-08-17T01:31:57Z",
         "category": "General"
       },
       {
-        "number": 13914,
-        "title": "[Feature request] Host-level fail-closed delivery gate for managed sessions | 受管会话的宿主级 fail-closed 交付门",
-        "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/13914",
-        "created_at": "2026-11-20T13:24:20Z",
-        "category": "Ideas"
-      },
-      {
-        "number": 15617,
-        "title": "为什么今天升级 0.3.0 RC1 ， RC2，都升级失败",
-        "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/15617",
-        "created_at": "2026-12-14T12:42:16Z",
-        "category": "Q&A"
+        "number": 15863,
+        "title": "DSH｜dsh-enhance-suite｜桌面板 7 合 1 增强套件：提示词增强 · 撤回编辑 · 快拍截图 · 浏览器控制 · 人设记忆 · 技能/MCP 管理 · 扩展中心",
+        "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/15863",
+        "created_at": "2026-12-16T17:08:00Z",
+        "category": "Show Your Plugins!"
       },
       {
         "number": 12592,
@@ -246,6 +288,13 @@
         "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/12592",
         "created_at": "2026-11-08T00:01:27Z",
         "category": "General"
+      },
+      {
+        "number": 15617,
+        "title": "为什么今天升级 0.3.0 RC1 ， RC2，都升级失败",
+        "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/15617",
+        "created_at": "2026-12-14T12:42:16Z",
+        "category": "Q&A"
       },
       {
         "number": 15719,
@@ -262,59 +311,17 @@
         "category": "Ideas"
       },
       {
+        "number": 14229,
+        "title": "[Bug][Windows] workspace 授权递归写入 Low 完整性标签，导致目录被判为 Internet 区并弹「打开文件 - 安全警告」 | Workspace grant recursively applies a Low-integrity mandatory label → Internet Zone mapping → \"Open File - Security Warning\"",
+        "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/14229",
+        "created_at": "2026-11-24T08:37:54Z",
+        "category": "Q&A"
+      },
+      {
         "number": 15468,
         "title": "[bug] dsh 0.3.0-rc.1 更新会删除所有安装目录下的非应用文件",
         "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/15468",
         "created_at": "2026-12-13T05:29:38Z",
-        "category": "General"
-      },
-      {
-        "number": 15082,
-        "title": "[Bug][Windows] 0.2.2-rc.5 默认 workspace-write 打开桌面即静默写入 Low 标签，导致 exe 完整性降级（NSIS 安装失败）且修复后持续复发",
-        "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/15082",
-        "created_at": "2026-12-07T13:36:10Z",
-        "category": "General"
-      },
-      {
-        "number": 2687,
-        "title": "DSH 插件市场(社区插件):生命周期管理、安全启用、一键自动重启",
-        "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/2687",
-        "created_at": "2026-08-17T05:58:37Z",
-        "category": "Show Your Plugins!"
-      },
-      {
-        "number": 14928,
-        "title": "DSH | 皮肤大全 Skin Collection | 20 套可即时切换的桌面主题",
-        "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/14928",
-        "created_at": "2026-12-04T19:16:21Z",
-        "category": "Show Your Plugins!"
-      },
-      {
-        "number": 15637,
-        "title": "可行性报告：在 KDE Wayland 上通过 Portal + AT-SPI + KWin scripting 实现 DSH 原生电脑控制",
-        "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/15637",
-        "created_at": "2026-12-14T15:30:04Z",
-        "category": "Ideas"
-      },
-      {
-        "number": 2593,
-        "title": "[Bug]Windows：Agent 用 Remove-Item $home 会清空用户主目录（$HOME 只读导致赋值失败）",
-        "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/2593",
-        "created_at": "2026-08-17T01:31:57Z",
-        "category": "General"
-      },
-      {
-        "number": 4384,
-        "title": "[Security]AI自行提级的潜在安全漏洞Potential security risks of AI upgrading itself",
-        "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/4384",
-        "created_at": "2026-08-24T13:13:00Z",
-        "category": "General"
-      },
-      {
-        "number": 15545,
-        "title": "[app-cast] Windows 11 24H2: live preview never shows frames (spinner/black) ｜ 预览只转圈或纯黑，始终没有画面",
-        "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/15545",
-        "created_at": "2026-12-13T20:57:07Z",
         "category": "General"
       },
       {
@@ -325,11 +332,25 @@
         "category": "Q&A"
       },
       {
-        "number": 14229,
-        "title": "[Bug][Windows] workspace 授权递归写入 Low 完整性标签，导致目录被判为 Internet 区并弹「打开文件 - 安全警告」 | Workspace grant recursively applies a Low-integrity mandatory label → Internet Zone mapping → \"Open File - Security Warning\"",
-        "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/14229",
-        "created_at": "2026-11-24T08:37:54Z",
-        "category": "Q&A"
+        "number": 15082,
+        "title": "[Bug][Windows] 0.2.2-rc.5 默认 workspace-write 打开桌面即静默写入 Low 标签，导致 exe 完整性降级（NSIS 安装失败）且修复后持续复发",
+        "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/15082",
+        "created_at": "2026-12-07T13:36:10Z",
+        "category": "General"
+      },
+      {
+        "number": 15630,
+        "title": "[Bug][Desktop][Windows] 下载完成后最小化主窗口导致「安装并重启」永久转圈（0.2.2-rc.5 / 0.3.0-rc.2）",
+        "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/15630",
+        "created_at": "2026-12-14T13:55:49Z",
+        "category": "General"
+      },
+      {
+        "number": 14928,
+        "title": "DSH | 皮肤大全 Skin Collection | 20 套可即时切换的桌面主题",
+        "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/14928",
+        "created_at": "2026-12-04T19:16:21Z",
+        "category": "Show Your Plugins!"
       },
       {
         "number": 1024,
@@ -339,18 +360,18 @@
         "category": "General"
       },
       {
-        "number": 15699,
-        "title": "[Plugin] DSH 会话分栏：保存双栏组合、整组排序与关闭恢复（0.2.2-rc.5）",
-        "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/15699",
-        "created_at": "2026-12-15T05:34:00Z",
-        "category": "Show Your Plugins!"
+        "number": 9672,
+        "title": "[Serictriy]Vulnerability Report: Unauthenticated `/api` gateway — Host-header trust fence bypassable by non-browser clients → RCE",
+        "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/9672",
+        "created_at": "2026-10-14T08:30:49Z",
+        "category": "General"
       },
       {
-        "number": 13341,
-        "title": "🔗 dsh-remote-hub — Remote DSH Control with QR/Code Pairing & 3-Tier Roles",
-        "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/13341",
-        "created_at": "2026-11-14T17:14:32Z",
-        "category": "Show Your Plugins!"
+        "number": 4384,
+        "title": "[Security]AI自行提级的潜在安全漏洞Potential security risks of AI upgrading itself",
+        "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/4384",
+        "created_at": "2026-08-24T13:13:00Z",
+        "category": "General"
       },
       {
         "number": 15677,
@@ -360,31 +381,10 @@
         "category": "Q&A"
       },
       {
-        "number": 15051,
-        "title": "[Feature Proposal] 电脑端内置远程维护接口（供 DSH Go 远程检查更新、软刷新界面与安全重启）",
-        "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/15051",
-        "created_at": "2026-12-07T02:43:14Z",
-        "category": "Ideas"
-      },
-      {
-        "number": 15601,
-        "title": "DSH | Quickfind | 本地聊天历史搜索",
-        "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/15601",
-        "created_at": "2026-12-14T08:30:38Z",
-        "category": "Show Your Plugins!"
-      },
-      {
-        "number": 15444,
-        "title": "DSH｜dsh-reverse-host｜让只有出站网络的开发机成为 DeepSeek Harness Web 的执行主机",
-        "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/15444",
-        "created_at": "2026-12-12T19:13:47Z",
-        "category": "Show Your Plugins!"
-      },
-      {
-        "number": 14784,
-        "title": "DeepSeek Harness 自动更新失败反馈（macOS）",
-        "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/14784",
-        "created_at": "2026-12-03T05:56:11Z",
+        "number": 15545,
+        "title": "[app-cast] Windows 11 24H2: live preview never shows frames (spinner/black) ｜ 预览只转圈或纯黑，始终没有画面",
+        "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/15545",
+        "created_at": "2026-12-13T20:57:07Z",
         "category": "General"
       }
     ]

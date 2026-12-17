@@ -3,8 +3,8 @@
   "feed_id": "dsh-advisory-feed",
   "feed_version": "v0.1-seed",
   "title": "DSH Plugin-Level CVE / Advisory / Recall Feed (v0.1 seed)",
-  "snapshot_date": "2026-12-15",
-  "generated_at": "2026-12-15T10:34:23.220Z",
+  "snapshot_date": "2026-12-17",
+  "generated_at": "2026-12-17T04:46:16.288Z",
   "license": "Data: CC-BY-4.0; build/query code: MIT",
   "disclaimer": "Public-source seed feed for DSH plugins and adjacent DSH components. It is not a security certification and makes no safe/secure conclusion: absence of an entry is not evidence that a package or version is safe. Summaries omit PoC code and unfixed exploit steps. Severity/CVSS are reproduced from public sources (NVD, GHSA, OSV, or reporter self-assessment as noted); community reports are not independently confirmed unless stated. Recall advice is advisory only; this feed performs no yanks or removals.",
   "scope_note": "This seed feed is focused on DSH plugin-level CVE/advisory/recall data. No public plugin-specific CVE/GHSA/OSV advisory was found, so adjacent non-plugin-level entries are included and clearly marked (plugin_level: false, scope fields). Release review and runtime verification are recorded in release_review. See coverage and key_findings.",
@@ -83,25 +83,25 @@
     },
     "discussion_search": {
       "query": "repo:deepseek-ai/deepseek-harness security OR vulnerability OR CVE OR 漏洞 OR 安全",
-      "discussion_count": 4003,
+      "discussion_count": 4040,
       "sampled": 50
     },
     "release_review": {
       "releases_reviewed": 1,
       "reviewed_tags": [
-        "dsh-v0.3.0-rc.2"
+        "dsh-v0.3.0-rc.3"
       ],
       "repo_security_advisories_published": 0,
       "new_plugin_specific_cves": 0,
       "new_advisories_for_reviewed_releases": 0,
       "lockfile_exposed_dependency_advisories": 8,
       "lockfile_not_matched_dependency_advisories": 6,
-      "runtime_desktop_tags_checked": 37,
+      "runtime_desktop_tags_checked": 38,
       "runtime_entries_verified": 2
     },
     "raw_snapshot": {
-      "fetched_at": "2026-12-15T10:34:23.220Z",
-      "snapshot_date": "2026-12-15",
+      "fetched_at": "2026-12-17T04:46:16.288Z",
+      "snapshot_date": "2026-12-17",
       "nvd_queries": [
         {
           "name": "deepseek-harness",
@@ -123,53 +123,53 @@
       "osv_pinned_queries": 12,
       "discussion_threads": 19,
       "release_reviews": 1,
-      "runtime_desktop_tags": 37
+      "runtime_desktop_tags": 38
     }
   },
   "key_findings": [
-    "No public plugin-specific CVE, GHSA, or OSV advisory was found for any third-party DSH plugin in the 23-package community sample as of 2026-12-15. The feed therefore marks every entry with an explicit scope; none is a third-party plugin CVE.",
+    "No public plugin-specific CVE, GHSA, or OSV advisory was found for any third-party DSH plugin in the 23-package community sample as of 2026-12-17. The feed therefore marks every entry with an explicit scope; none is a third-party plugin CVE.",
     "14 NVD CVEs match DeepSeek Harness (host/bundled-level, none third-party-plugin-specific). One of them, CVE-2026-82533, is also backed by the GitHub-reviewed package advisory GHSA-8m2g-8cgm-3vcp for official package @deepseek-ai/dsh-client-connection. Two additional NVD runtime CVEs are tracked: CVE-2026-111497 (embedded Node/Brotli) and CVE-2026-115570 (embedded Electron eMudhra certificates).",
     "2 plugin-level entries are public DSH Discussions reports about the plugin mechanism (DSH-DISC-587 trust boundary; DSH-DISC-9977 dynamic-plugin node:vm escape). Neither has a CVE or a stated fixed version as of the snapshot.",
     "14 dependency advisories were seeded from OSV/GHSA for packages DSH pinned or declared in DSH Discussions #10847, #15548 and #12376, alongside 2 NVD runtime advisories (Node/Brotli; Electron eMudhra certificates).",
     "OSV returned 0 advisories for 23 community DSH plugin/ecosystem packages sampled; 1 of 9 official @deepseek-ai/dsh-* packages sampled had an advisory (GHSA-8m2g-8cgm-3vcp, which maps to CVE-2026-82533). This sample is not exhaustive.",
-    "DSH v0.3.0-rc.2 (released 2026-12-14) was reviewed: the repository security-advisories list is empty and the release notes name no CVE/GHSA/vulnerability fix. The tag lockfile still resolves affected versions for 8 of 14 seeded dependency advisories (MCP client 2.2.0, MCP server 2.2.0, MCP SDK 1.31.0, tar 7.5.22, fflate 0.8.2 via libreoffice-kit 0.2.5) and resolves Electron 44.11.5 (fixed for CVE-2026-115570; bundles Node 24.22.3, fixed for CVE-2026-111497); 6 seeded dependency advisories are not matched by the resolved versions. The SDK 1.31.0 exposure also revealed one previously unseeded advisory (GHSA-22jm-h49p-29qw / CVE-2026-111767), added in this refresh. No new plugin-specific CVE was found.",
-    "Runtime verification across 37 DSH Desktop release tags: 31 tags (0.1.5-alpha.1 through 0.2.3-alpha.1) declare/lock Electron 44.0.0/44.7.0 and are affected by CVE-2026-115570; they embed Node 24.18.1/24.21.0, inside the CVE-2026-111497 affected range. 6 tags (0.2.3-alpha.2 onward, including 0.3.0-rc.2) resolve Electron 44.11.5 and Node 24.22.3 (fixed for both). Derived from release-tag package.json/pnpm-lock.yaml and Electron release metadata; shipped binaries were not inspected.",
-    "As observed on 2026-12-15, deepseek-ai/deepseek-harness has no SECURITY.md (repository root and org .github) and GitHub private vulnerability reporting is disabled; multiple public Discussions request a private channel (#1932, #4661, #5001, #6471, #8645, #12690).",
+    "DSH v0.3.0-rc.3 (released 2026-12-16) was reviewed: the repository security-advisories list is empty and the release notes name no CVE/GHSA/vulnerability fix. The tag lockfile still resolves affected versions for 8 of 14 seeded dependency advisories (MCP client 2.2.0, MCP server 2.2.0, MCP SDK 1.31.0, tar 7.5.22, fflate 0.8.2 via libreoffice-kit 0.2.5; the lockfile also resolves fflate 0.8.3, but the nested 0.8.2 copy keeps GHSA-px8p-9vwx-vf98 exposed) and resolves Electron 44.11.5 (fixed for CVE-2026-115570; bundles Node 24.22.3, fixed for CVE-2026-111497); 6 seeded dependency advisories are not matched by the resolved versions. No advisory was added in this refresh. No new plugin-specific CVE was found.",
+    "Runtime verification across 38 DSH Desktop release tags: 31 tags (0.1.5-alpha.1 through 0.2.3-alpha.1) declare/lock Electron 44.0.0/44.7.0 and are affected by CVE-2026-115570; they embed Node 24.18.1/24.21.0, inside the CVE-2026-111497 affected range. 7 tags (0.2.3-alpha.2 onward, including 0.3.0-rc.3) resolve Electron 44.11.5 and Node 24.22.3 (fixed for both). Derived from release-tag package.json/pnpm-lock.yaml and Electron release metadata; shipped binaries were not inspected.",
+    "As observed on 2026-12-17, deepseek-ai/deepseek-harness has no SECURITY.md (repository root and org .github) and GitHub private vulnerability reporting is disabled; multiple public Discussions request a private channel (#1932, #4661, #5001, #6471, #8645, #12690).",
     "No documented plugin-level yank/recall mechanism was found; every entry has yank_available: false and recall_advice is advisory-only. DSH-DISC-14203 proposes a submit → review → publish → recall flow, and notes recall is manual today."
   ],
   "release_review": {
-    "reviewed_at": "2026-12-15T10:34:23.220Z",
+    "reviewed_at": "2026-12-17T04:46:16.288Z",
     "policy": "Reviews DSH release notes, published repository security advisories, release-tag lockfiles and runtime pins. It does not conclude that a release is safe; absence of an advisory is not evidence of security.",
     "reviewed_releases": [
       {
-        "tag": "dsh-v0.3.0-rc.2",
-        "name": "v0.3.0-rc.2",
-        "url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.3.0-rc.2",
-        "published_at": "2026-12-14T08:36:36Z",
+        "tag": "dsh-v0.3.0-rc.3",
+        "name": "v0.3.0-rc.3",
+        "url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.3.0-rc.3",
+        "published_at": "2026-12-16T08:22:41Z",
         "prerelease": true,
-        "tag_commit": "3c8592f5417a5cb74e52832ac656260f3a3b58ee",
-        "commit_url": "https://github.com/deepseek-ai/deepseek-harness/commit/3c8592f5417a5cb74e52832ac656260f3a3b58ee",
-        "release_notes_review": "Release notes (published 2026-12-14T08:36:36Z) cover enabling Computer Use in built-in plugin configuration, signing the npm-distributed Computer Use helper, a legacy-profile agents-config startup fix, a session-panel expansion fix, and a cua-mcp profile template. No CVE, GHSA, vulnerability fix or exploit detail is named; signing the helper is a supply-chain hardening change, not an advisory.",
-        "scope_note": "Release body only; the full compare link (dsh-v0.3.0-rc.1...dsh-v0.3.0-rc.2) was not audited commit-by-commit in this refresh.",
-        "conclusion": "No new plugin-specific or host CVE/GHSA/OSV advisory was found for DSH v0.3.0-rc.2: the repository security-advisories list is empty and the release notes name no advisory. The plugin-specific CVE count remains 0. The release tag lockfile still resolves affected versions for 8 of 14 seeded dependency advisories (MCP client 2.2.0, MCP server 2.2.0, MCP SDK 1.31.0, tar 7.5.22, fflate 0.8.2 via libreoffice-kit 0.2.5) and resolves Electron 44.11.5 (fixed for CVE-2026-115570; bundles Node 24.22.3, fixed for CVE-2026-111497). The SDK 1.31.0 exposure also surfaced one previously unseeded advisory, GHSA-22jm-h49p-29qw (CVE-2026-111767), which was added to the feed in this refresh.",
+        "tag_commit": "181d6850adc0aee018af2e4d66def7f42f23e3be",
+        "commit_url": "https://github.com/deepseek-ai/deepseek-harness/commit/181d6850adc0aee018af2e4d66def7f42f23e3be",
+        "release_notes_review": "Release notes (published 2026-12-16T08:22:41Z) cover enabling the Computer Use (CUA) plugin by default with improved agent/user guidance and reminders, a CUA screen-cast preview with a virtual pointer showing movement and click positions, and fixes for chat mode bringing in unexpected extra tools when plugins are enabled, macOS CUA captures selecting the virtual pointer/glow panel, Windows CUA releasing pressed keys and mouse buttons after failure/cancel, and Windows CUA misclassifying transient UWP windows or reporting scaled-capture size failures. No CVE, GHSA, vulnerability fix or exploit detail is named.",
+        "scope_note": "Release body only; the full compare link (dsh-v0.3.0-rc.2...dsh-v0.3.0-rc.3) was not audited commit-by-commit in this refresh.",
+        "conclusion": "No new plugin-specific or host CVE/GHSA/OSV advisory was found for DSH v0.3.0-rc.3: the repository security-advisories list is empty and the release notes name no advisory. The plugin-specific CVE count remains 0. The release tag lockfile still resolves affected versions for 8 of 14 seeded dependency advisories (MCP client 2.2.0, MCP server 2.2.0, MCP SDK 1.31.0, tar 7.5.22, fflate 0.8.2 via libreoffice-kit 0.2.5) and resolves Electron 44.11.5 (fixed for CVE-2026-115570; bundles Node 24.22.3, fixed for CVE-2026-111497). The lockfile now also resolves fflate 0.8.3 (fixed for GHSA-px8p-9vwx-vf98) for one importer, but the nested fflate 0.8.2 copy keeps that advisory exposed. No advisory was added in this refresh; GHSA-22jm-h49p-29qw (CVE-2026-111767) was already added during the 2026-12-15 rc.2 review.",
         "caveats": [
           "The repository security-advisories endpoint lists published advisories only; GitHub-reviewed entries in github/advisory-database are checked separately via GHSA discovery.",
           "The lockfile check covers the declared tracked packages and seeded advisories; other OSV advisories may exist (for example tar@7.5.22 returns 23 OSV advisories, of which the feed seeds 2; MCP SDK 1.31.0 returns 4, all now seeded).",
           "The embedded Node version is inferred from the Electron version via public Electron release metadata; shipped DSH Desktop binaries were not inspected.",
-          "The full commit range dsh-v0.3.0-rc.1...dsh-v0.3.0-rc.2 was not audited commit-by-commit."
+          "The full commit range dsh-v0.3.0-rc.2...dsh-v0.3.0-rc.3 was not audited commit-by-commit."
         ],
         "package_json": {
-          "version": "0.3.0-rc.2",
+          "version": "0.3.0-rc.3",
           "engines": {
             "node": "^24.22.3 || >=26.13.1"
           },
-          "url": "https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.3.0-rc.2/package.json"
+          "url": "https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.3.0-rc.3/package.json"
         },
         "lockfile": {
-          "url": "https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.3.0-rc.2/pnpm-lock.yaml",
-          "blob_sha": "09dd790887d4831de022e2394e360fa11aa71cd2",
-          "size": 1491691,
-          "sha256": "cdd22db56ec40d5f140c48276e0d5a5f5cc9cf9253bd8b6b79c08c4dea4a94cd",
+          "url": "https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.3.0-rc.3/pnpm-lock.yaml",
+          "blob_sha": "bf3fb01193f56793d6b540e2c0463288ffd777a1",
+          "size": 1493529,
+          "sha256": "e2566702685d96e83685703a4f8e2fc0c28c812199432428169f238a97335f62",
           "tracked_packages": {
             "undici": [
               "6.29.1",
@@ -591,7 +591,8 @@
               "0.2.3-alpha.4",
               "0.3.0-alpha.1",
               "0.3.0-rc.1",
-              "0.3.0-rc.2"
+              "0.3.0-rc.2",
+              "0.3.0-rc.3"
             ]
           },
           "CVE-2026-111497": {
@@ -635,7 +636,8 @@
               "0.2.3-alpha.4",
               "0.3.0-alpha.1",
               "0.3.0-rc.1",
-              "0.3.0-rc.2"
+              "0.3.0-rc.2",
+              "0.3.0-rc.3"
             ]
           }
         },
@@ -650,7 +652,7 @@
       }
     ],
     "runtime_matrix": {
-      "desktop_tags_checked": 37,
+      "desktop_tags_checked": 38,
       "electron_releases_url": "https://releases.electronjs.org/releases.json",
       "electron_versions": {
         "44.11.5": {
@@ -1004,8 +1006,17 @@
           "release_url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.3.0-rc.2",
           "electron_specifier": "^44.11.5",
           "electron_version": "44.11.5",
+          "electron_source": "package.json specifier",
+          "node_version": "24.22.3"
+        },
+        {
+          "tag": "dsh-v0.3.0-rc.3",
+          "dsh_version": "0.3.0-rc.3",
+          "release_url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.3.0-rc.3",
+          "electron_specifier": "^44.11.5",
+          "electron_version": "44.11.5",
           "electron_source": "lockfile",
-          "lockfile_url": "https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.3.0-rc.2/pnpm-lock.yaml",
+          "lockfile_url": "https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.3.0-rc.3/pnpm-lock.yaml",
           "node_version": "24.22.3"
         }
       ],
@@ -1023,7 +1034,7 @@
       "notes": "The feed policy is 90-day coordinated disclosure with a 7-day author-response window before any public write-up; unfixed exploit details are not published; the feed never concludes that a version is safe. This policy is the feed’s own editorial policy, not an official DSH policy."
     },
     "observed_repo_state": {
-      "checked_at": "2026-12-15T10:34:23.220Z",
+      "checked_at": "2026-12-17T04:46:16.288Z",
       "security_md_root": "absent",
       "security_md_org_github": "absent",
       "private_vulnerability_reporting_enabled": false,
@@ -1163,13 +1174,13 @@
   },
   "limitations": [
     "Public sources only. Zero-days, private reports, and unindexed issues are not represented.",
-    "The snapshot is dated 2026-12-15 and will go stale; re-run fetch + build and triage new findings.",
+    "The snapshot is dated 2026-12-17 and will go stale; re-run fetch + build and triage new findings.",
     "All 14 DSH NVD entries are status \"Deferred\" (VulDB/VulnCheck records); CVE-2026-111497 is \"Analyzed\" and CVE-2026-115570 is \"Awaiting Analysis\" (CVSS from GitHub). NVD has not independently analyzed the DSH entries, and several do not state a fixed version.",
     "Some NVD records describe declared design limitations (e.g. code-mode worker; dynamic-plugin vm sandbox) and severity may be disputed.",
     "Community reports from DSH Discussions are not independently confirmed unless verification_notes state otherwise; they have no CVE/GHSA and may be single-reporter.",
     "Dependency exposure is based on public reports (#10847, #15548, #12376) and OSV queries; exploitability/reachability inside DSH was not independently tested by this feed.",
     "Runtime verification for Electron/Node uses DSH release-tag package.json and pnpm-lock.yaml plus public Electron release metadata; it assumes DSH Desktop binaries embed the release-tag Electron version and does not inspect shipped binaries. Future releases or non-Electron hosts are not covered.",
-    "The v0.3.0-rc.2 review covered release notes, the published repository security-advisories list, the tag lockfile and runtime pins; it did not audit the full commit range or every OSV advisory (tar@7.5.22 returns 23 OSV advisories, of which the feed seeds 2). Absence of a finding is not a safety conclusion.",
+    "The v0.3.0-rc.3 review covered release notes, the published repository security-advisories list, the tag lockfile and runtime pins; it did not audit the full commit range or every OSV advisory (tar@7.5.22 returns 23 OSV advisories, of which the feed seeds 2). Absence of a finding is not a safety conclusion.",
     "DSH-DISC-15079 is a single-reporter community report with no comments or independent confirmation; it is included as host-level context and does not change the plugin-specific CVE count (0).",
     "The 50-thread Discussions discovery sample is not exhaustive; other security-related threads (for example #8678, #9680/#9678, #13810) remain uncurated in this seed.",
     "OSV plugin coverage samples 23 community packages and 9 official packages; absence of advisories is not evidence of safety.",
@@ -1200,7 +1211,7 @@
         "CVE-2026-115570"
       ],
       "cve_count": 16,
-      "accessed_at": "2026-12-15T10:34:23.220Z",
+      "accessed_at": "2026-12-17T04:46:16.288Z",
       "notes": "NVD keyword queries plus direct CVE lookup; NVD raw records are stored unmodified."
     },
     {
@@ -1226,7 +1237,7 @@
           "error": null
         }
       ],
-      "accessed_at": "2026-12-15T10:34:23.220Z",
+      "accessed_at": "2026-12-17T04:46:16.288Z",
       "notes": "GHSA REST records for curated IDs; github/advisory-database code search helps discover/review DSH records."
     },
     {
@@ -1236,7 +1247,7 @@
       "pinned_query_count": 12,
       "community_packages_checked": 23,
       "official_packages_checked": 9,
-      "accessed_at": "2026-12-15T10:34:23.220Z",
+      "accessed_at": "2026-12-17T04:46:16.288Z",
       "notes": "Pinned dependency queries verify DSH exposure; package-name queries sample plugin coverage."
     },
     {
@@ -1246,9 +1257,9 @@
       "repo": "deepseek-ai/deepseek-harness",
       "thread_count": 19,
       "search_query": "repo:deepseek-ai/deepseek-harness security OR vulnerability OR CVE OR 漏洞 OR 安全",
-      "search_discussion_count": 4003,
+      "search_discussion_count": 4040,
       "bodies_persisted": false,
-      "accessed_at": "2026-12-15T10:34:23.220Z",
+      "accessed_at": "2026-12-17T04:46:16.288Z",
       "notes": "Discussion metadata and search counts; full bodies intentionally not persisted."
     },
     {
@@ -1257,16 +1268,16 @@
       "endpoint": "https://api.github.com/repos/deepseek-ai/deepseek-harness/releases",
       "repo": "deepseek-ai/deepseek-harness",
       "reviewed_releases": [
-        "dsh-v0.3.0-rc.2"
+        "dsh-v0.3.0-rc.3"
       ],
       "repo_security_advisories_count": 0,
       "repo_security_advisories_status": 200,
-      "runtime_desktop_tags": 37,
+      "runtime_desktop_tags": 38,
       "runtime_lockfile_tags": [
         "dsh-v0.2.2-rc.5",
         "dsh-v0.2.3-alpha.1",
         "dsh-v0.2.3-alpha.2",
-        "dsh-v0.3.0-rc.2"
+        "dsh-v0.3.0-rc.3"
       ],
       "lockfile_tracked_packages": [
         "undici",
@@ -1280,7 +1291,7 @@
       ],
       "electron_releases_url": "https://releases.electronjs.org/releases.json",
       "errors": [],
-      "accessed_at": "2026-12-15T10:34:23.220Z",
+      "accessed_at": "2026-12-17T04:46:16.288Z",
       "notes": "DSH release notes, published repository security advisories, release-tag package.json/pnpm-lock.yaml and Electron release metadata; used for release_review and runtime verification."
     }
   ],
@@ -1632,7 +1643,7 @@
         "version": "3.1",
         "score": 4.3,
         "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:N/A:N",
-        "source": "cna@vuldb.com (primary)",
+        "source": "cna@vuldb.com (secondary)",
         "v4": {
           "score": 2.1,
           "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N/E:P/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X"
@@ -1715,7 +1726,7 @@
       ],
       "discovered_date": "2026-12-07",
       "verification_status": "community-reproduced",
-      "verification_notes": "Public report with high-level reproduction (no payload) and observed 401 vs 303 auth responses; the reporter states the full approval bypass was not tested and that other control-plane consequences were recorded in earlier reports. No comments or independent confirmation; no maintainer response recorded. No NVD CVE, GHSA or OSV advisory found for this report; 0.3.0-rc.2 release notes name no fix.",
+      "verification_notes": "Public report with high-level reproduction (no payload) and observed 401 vs 303 auth responses; the reporter states the full approval bypass was not tested and that other control-plane consequences were recorded in earlier reports. No comments or independent confirmation; no maintainer response recorded. No NVD CVE, GHSA or OSV advisory found for this report; 0.3.0-rc.2 and 0.3.0-rc.3 release notes name no fix.",
       "disclosure_status": "public-discussion-no-advisory",
       "disclosure_notes": "Public DSH Discussion #15079; no CVE/GHSA/OSV advisory found as of the snapshot. Published because the repository has no SECURITY.md and private vulnerability reporting is disabled (see disclosure_process). No maintainer response recorded in thread metadata.",
       "vendor_response": "no-response-recorded",
@@ -2707,8 +2718,8 @@
         },
         {
           "type": "release-lockfile",
-          "label": "DSH 0.3.0-rc.2 release lockfile (pnpm-lock.yaml)",
-          "url": "https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.3.0-rc.2/pnpm-lock.yaml"
+          "label": "DSH 0.3.0-rc.3 release lockfile (pnpm-lock.yaml)",
+          "url": "https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.3.0-rc.3/pnpm-lock.yaml"
         }
       ],
       "discovered_date": "2026-12-02",
@@ -2729,13 +2740,13 @@
           "0.3.0-alpha.1",
           "0.3.0-rc.1"
         ],
-        "status": "Resolved tar 7.5.24 reported in DSH 0.3.0-alpha.1 (#10847); DSH 0.3.0-rc.1 still declares tar ranges such as ^7.5.22 and a packaged tree reported tar <= 8.0.1 (#15548). Fixing requires a major-range review (tar >= 8.0.2). Release-tag verification: DSH 0.3.0-rc.2 release-tag lockfile matches this advisory's seeded ranges: tar@7.5.22.",
+        "status": "Resolved tar 7.5.24 reported in DSH 0.3.0-alpha.1 (#10847); DSH 0.3.0-rc.1 still declares tar ranges such as ^7.5.22 and a packaged tree reported tar <= 8.0.1 (#15548). Fixing requires a major-range review (tar >= 8.0.2). Release-tag verification: DSH 0.3.0-rc.3 release-tag lockfile matches this advisory's seeded ranges: tar@7.5.22.",
         "sources": [
           "DSH-DISC-10847",
           "DSH-DISC-15548"
         ],
         "verified_versions": [
-          "0.3.0-rc.2"
+          "0.3.0-rc.3"
         ]
       },
       "notes": "OSV query for tar@7.5.24 returned 22 advisories on 2026-12-14; this feed seeds the 2 cited in #15548. Use npm audit/OSV for the full set.",
@@ -2749,7 +2760,7 @@
           15548
         ],
         "release_lockfiles": [
-          "0.3.0-rc.2"
+          "0.3.0-rc.3"
         ]
       }
     },
@@ -2816,8 +2827,8 @@
         },
         {
           "type": "release-lockfile",
-          "label": "DSH 0.3.0-rc.2 release lockfile (pnpm-lock.yaml)",
-          "url": "https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.3.0-rc.2/pnpm-lock.yaml"
+          "label": "DSH 0.3.0-rc.3 release lockfile (pnpm-lock.yaml)",
+          "url": "https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.3.0-rc.3/pnpm-lock.yaml"
         }
       ],
       "discovered_date": "2026-12-02",
@@ -2838,13 +2849,13 @@
           "0.3.0-alpha.1",
           "0.3.0-rc.1"
         ],
-        "status": "Resolved tar 7.5.24 reported in DSH 0.3.0-alpha.1 (#10847); DSH 0.3.0-rc.1 packaged tree reported tar <= 8.0.1 (#15548). Fixing requires tar >= 8.0.0 (recommend >= 8.0.2 to also clear GHSA-7c32-79xj-j3jp). Release-tag verification: DSH 0.3.0-rc.2 release-tag lockfile matches this advisory's seeded ranges: tar@7.5.22.",
+        "status": "Resolved tar 7.5.24 reported in DSH 0.3.0-alpha.1 (#10847); DSH 0.3.0-rc.1 packaged tree reported tar <= 8.0.1 (#15548). Fixing requires tar >= 8.0.0 (recommend >= 8.0.2 to also clear GHSA-7c32-79xj-j3jp). Release-tag verification: DSH 0.3.0-rc.3 release-tag lockfile matches this advisory's seeded ranges: tar@7.5.22.",
         "sources": [
           "DSH-DISC-10847",
           "DSH-DISC-15548"
         ],
         "verified_versions": [
-          "0.3.0-rc.2"
+          "0.3.0-rc.3"
         ]
       },
       "related_ids": [
@@ -2861,7 +2872,7 @@
           15548
         ],
         "release_lockfiles": [
-          "0.3.0-rc.2"
+          "0.3.0-rc.3"
         ]
       }
     },
@@ -2933,8 +2944,8 @@
         },
         {
           "type": "release-lockfile",
-          "label": "DSH 0.3.0-rc.2 release lockfile (pnpm-lock.yaml)",
-          "url": "https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.3.0-rc.2/pnpm-lock.yaml"
+          "label": "DSH 0.3.0-rc.3 release lockfile (pnpm-lock.yaml)",
+          "url": "https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.3.0-rc.3/pnpm-lock.yaml"
         }
       ],
       "discovered_date": "2026-10-23",
@@ -2956,12 +2967,12 @@
           "0.2.1-rc.2",
           "0.2.1-rc.3"
         ],
-        "status": "Reported in DSH 0.2.1-rc.2 / 0.2.1-rc.3 (#10847); follow-up says DSH 0.3.0-alpha.1 resolves undici 8.12.4 (resolved). Release-tag verification: DSH 0.3.0-rc.2 release-tag lockfile resolves undici@6.29.1/7.30.2/8.12.4 (not matched by this advisory's seeded ranges).",
+        "status": "Reported in DSH 0.2.1-rc.2 / 0.2.1-rc.3 (#10847); follow-up says DSH 0.3.0-alpha.1 resolves undici 8.12.4 (resolved). Release-tag verification: DSH 0.3.0-rc.3 release-tag lockfile resolves undici@6.29.1/7.30.2/8.12.4 (not matched by this advisory's seeded ranges).",
         "sources": [
           "DSH-DISC-10847"
         ],
         "verified_fixed_versions": [
-          "0.3.0-rc.2"
+          "0.3.0-rc.3"
         ]
       },
       "notes": "OSV query for undici@8.11.2 returned 8 advisories on 2026-12-14; this feed seeds the 3 cited in DSH Discussions #10847.",
@@ -2974,7 +2985,7 @@
           10847
         ],
         "release_lockfiles": [
-          "0.3.0-rc.2"
+          "0.3.0-rc.3"
         ]
       }
     },
@@ -3041,8 +3052,8 @@
         },
         {
           "type": "release-lockfile",
-          "label": "DSH 0.3.0-rc.2 release lockfile (pnpm-lock.yaml)",
-          "url": "https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.3.0-rc.2/pnpm-lock.yaml"
+          "label": "DSH 0.3.0-rc.3 release lockfile (pnpm-lock.yaml)",
+          "url": "https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.3.0-rc.3/pnpm-lock.yaml"
         }
       ],
       "discovered_date": "2026-10-23",
@@ -3064,12 +3075,12 @@
           "0.2.1-rc.2",
           "0.2.1-rc.3"
         ],
-        "status": "Reported in DSH 0.2.1-rc.2 / 0.2.1-rc.3 (#10847); follow-up says DSH 0.3.0-alpha.1 resolves undici 8.12.4 (resolved). Release-tag verification: DSH 0.3.0-rc.2 release-tag lockfile resolves undici@6.29.1/7.30.2/8.12.4 (not matched by this advisory's seeded ranges).",
+        "status": "Reported in DSH 0.2.1-rc.2 / 0.2.1-rc.3 (#10847); follow-up says DSH 0.3.0-alpha.1 resolves undici 8.12.4 (resolved). Release-tag verification: DSH 0.3.0-rc.3 release-tag lockfile resolves undici@6.29.1/7.30.2/8.12.4 (not matched by this advisory's seeded ranges).",
         "sources": [
           "DSH-DISC-10847"
         ],
         "verified_fixed_versions": [
-          "0.3.0-rc.2"
+          "0.3.0-rc.3"
         ]
       },
       "notes": "OSV query for undici@8.11.2 returned 8 advisories on 2026-12-14; this feed seeds the 3 cited in DSH Discussions #10847.",
@@ -3082,7 +3093,7 @@
           10847
         ],
         "release_lockfiles": [
-          "0.3.0-rc.2"
+          "0.3.0-rc.3"
         ]
       }
     },
@@ -3154,8 +3165,8 @@
         },
         {
           "type": "release-lockfile",
-          "label": "DSH 0.3.0-rc.2 release lockfile (pnpm-lock.yaml)",
-          "url": "https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.3.0-rc.2/pnpm-lock.yaml"
+          "label": "DSH 0.3.0-rc.3 release lockfile (pnpm-lock.yaml)",
+          "url": "https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.3.0-rc.3/pnpm-lock.yaml"
         }
       ],
       "discovered_date": "2026-10-23",
@@ -3177,12 +3188,12 @@
           "0.2.1-rc.2",
           "0.2.1-rc.3"
         ],
-        "status": "Reported in DSH 0.2.1-rc.2 / 0.2.1-rc.3 (#10847); follow-up says DSH 0.3.0-alpha.1 resolves undici 8.12.4 (resolved). Release-tag verification: DSH 0.3.0-rc.2 release-tag lockfile resolves undici@6.29.1/7.30.2/8.12.4 (not matched by this advisory's seeded ranges).",
+        "status": "Reported in DSH 0.2.1-rc.2 / 0.2.1-rc.3 (#10847); follow-up says DSH 0.3.0-alpha.1 resolves undici 8.12.4 (resolved). Release-tag verification: DSH 0.3.0-rc.3 release-tag lockfile resolves undici@6.29.1/7.30.2/8.12.4 (not matched by this advisory's seeded ranges).",
         "sources": [
           "DSH-DISC-10847"
         ],
         "verified_fixed_versions": [
-          "0.3.0-rc.2"
+          "0.3.0-rc.3"
         ]
       },
       "notes": "OSV query for undici@8.11.2 returned 8 advisories on 2026-12-14; this feed seeds the 3 cited in DSH Discussions #10847.",
@@ -3195,7 +3206,7 @@
           10847
         ],
         "release_lockfiles": [
-          "0.3.0-rc.2"
+          "0.3.0-rc.3"
         ]
       }
     },
@@ -3247,15 +3258,15 @@
         },
         {
           "type": "release-lockfile",
-          "label": "DSH 0.3.0-rc.2 release lockfile (pnpm-lock.yaml)",
-          "url": "https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.3.0-rc.2/pnpm-lock.yaml"
+          "label": "DSH 0.3.0-rc.3 release lockfile (pnpm-lock.yaml)",
+          "url": "https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.3.0-rc.3/pnpm-lock.yaml"
         }
       ],
       "discovered_date": "2026-10-20",
       "verification_status": "authoritative-ghsa",
       "verification_notes": "GitHub Security Advisory GHSA-22jm-h49p-29qw (published 2026-10-20, severity high), CVE CVE-2026-111767. Ranges/fixed versions come from the GHSA API; OSV query for @modelcontextprotocol/sdk@1.31.0 returned this advisory in the current OSV snapshot (see raw/osv.json).",
       "disclosure_status": "public-ghsa",
-      "disclosure_notes": "Public GitHub Security Advisory / OSV record. DSH exposure: Found during the 2026-12-15 DSH v0.3.0-rc.2 review: the release-tag lockfile resolves @modelcontextprotocol/sdk@1.31.0, which is inside the affected range >= 1.24.0, < 1.32.0. Earlier DSH versions were not mapped for this advisory in this snapshot; #10847/#15548 reported the MCP client/server advisories, not this SDK-only advisory. (DSH release dsh-v0.3.0-rc.2 lockfile)",
+      "disclosure_notes": "Public GitHub Security Advisory / OSV record. DSH exposure: Found during the 2026-12-15 DSH v0.3.0-rc.2 review and still present in the 2026-12-17 v0.3.0-rc.3 review: the release-tag lockfile resolves @modelcontextprotocol/sdk@1.31.0, which is inside the affected range >= 1.24.0, < 1.32.0. Earlier DSH versions were not mapped for this advisory in this snapshot; #10847/#15548 reported the MCP client/server advisories, not this SDK-only advisory. (DSH release dsh-v0.3.0-rc.3 lockfile)",
       "vendor_response": "fix-referenced",
       "recall_advice": "Upgrade @modelcontextprotocol/sdk to >= 1.32.0 (or @modelcontextprotocol/client and @modelcontextprotocol/server to >= 2.3.0, whose 1.32.0 SDK dependency clears this range). For DSH, use a release resolving SDK >= 1.32.0; verify the installed tree with npm audit/OSV. Advisory-only: no plugin-level yank.",
       "replacement": null,
@@ -3263,16 +3274,16 @@
       "dsh_exposure": {
         "pinned_version": "1.31.0",
         "pinned_in": [
-          "packages/subagent/subagent-claude-code (direct dependency in 0.3.0-rc.2 lockfile)",
+          "packages/subagent/subagent-claude-code (direct dependency in 0.3.0-rc.3 lockfile)",
           "@anthropic-ai/claude-agent-sdk (transitive dependent)"
         ],
         "reported_versions": [],
-        "status": "Found during the 2026-12-15 DSH v0.3.0-rc.2 review: the release-tag lockfile resolves @modelcontextprotocol/sdk@1.31.0, which is inside the affected range >= 1.24.0, < 1.32.0. Earlier DSH versions were not mapped for this advisory in this snapshot; #10847/#15548 reported the MCP client/server advisories, not this SDK-only advisory. Release-tag verification: DSH 0.3.0-rc.2 release-tag lockfile matches this advisory's seeded ranges: @modelcontextprotocol/sdk@1.31.0.",
+        "status": "Found during the 2026-12-15 DSH v0.3.0-rc.2 review and still present in the 2026-12-17 v0.3.0-rc.3 review: the release-tag lockfile resolves @modelcontextprotocol/sdk@1.31.0, which is inside the affected range >= 1.24.0, < 1.32.0. Earlier DSH versions were not mapped for this advisory in this snapshot; #10847/#15548 reported the MCP client/server advisories, not this SDK-only advisory. Release-tag verification: DSH 0.3.0-rc.3 release-tag lockfile matches this advisory's seeded ranges: @modelcontextprotocol/sdk@1.31.0.",
         "sources": [
-          "DSH release dsh-v0.3.0-rc.2 lockfile"
+          "DSH release dsh-v0.3.0-rc.3 lockfile"
         ],
         "verified_versions": [
-          "0.3.0-rc.2"
+          "0.3.0-rc.3"
         ]
       },
       "related_ids": [
@@ -3280,7 +3291,7 @@
         "GHSA-46jr-4wx8-v453",
         "GHSA-rvq5-wwqv-78pq"
       ],
-      "notes": "New dependency advisory added during the 2026-12-15 refresh after the 0.3.0-rc.2 lockfile exposed @modelcontextprotocol/sdk@1.31.0. OSV query for @modelcontextprotocol/sdk@1.31.0 returned 4 advisories: this SDK-only advisory plus the three MCP client/server advisories already seeded. Not a plugin-level CVE.",
+      "notes": "New dependency advisory added during the 2026-12-15 refresh after the 0.3.0-rc.2 lockfile exposed @modelcontextprotocol/sdk@1.31.0; still resolved at 1.31.0 in the 0.3.0-rc.3 lockfile. OSV query for @modelcontextprotocol/sdk@1.31.0 returned 4 advisories: this SDK-only advisory plus the three MCP client/server advisories already seeded. Not a plugin-level CVE.",
       "provenance": {
         "ghsa": "GHSA-22jm-h49p-29qw",
         "osv": [
@@ -3288,7 +3299,7 @@
         ],
         "discussions": [],
         "release_lockfiles": [
-          "0.3.0-rc.2"
+          "0.3.0-rc.3"
         ]
       }
     },
@@ -3353,8 +3364,8 @@
         },
         {
           "type": "release-lockfile",
-          "label": "DSH 0.3.0-rc.2 release lockfile (pnpm-lock.yaml)",
-          "url": "https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.3.0-rc.2/pnpm-lock.yaml"
+          "label": "DSH 0.3.0-rc.3 release lockfile (pnpm-lock.yaml)",
+          "url": "https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.3.0-rc.3/pnpm-lock.yaml"
         }
       ],
       "discovered_date": "2026-10-20",
@@ -3376,13 +3387,13 @@
           "0.3.0-alpha.1",
           "0.3.0-rc.1"
         ],
-        "status": "Reported in DSH 0.3.0-alpha.1 (#10847) and still pinned in 0.3.0-rc.1 (#15548). Release-tag verification: DSH 0.3.0-rc.2 release-tag lockfile matches this advisory's seeded ranges: @modelcontextprotocol/sdk@1.31.0, @modelcontextprotocol/server@2.2.0.",
+        "status": "Reported in DSH 0.3.0-alpha.1 (#10847) and still pinned in 0.3.0-rc.1 (#15548). Release-tag verification: DSH 0.3.0-rc.3 release-tag lockfile matches this advisory's seeded ranges: @modelcontextprotocol/sdk@1.31.0, @modelcontextprotocol/server@2.2.0.",
         "sources": [
           "DSH-DISC-10847",
           "DSH-DISC-15548"
         ],
         "verified_versions": [
-          "0.3.0-rc.2"
+          "0.3.0-rc.3"
         ]
       },
       "notes": "One of 3 advisories OSV returned for @modelcontextprotocol/server@2.2.0 on 2026-12-14.",
@@ -3397,7 +3408,7 @@
           15548
         ],
         "release_lockfiles": [
-          "0.3.0-rc.2"
+          "0.3.0-rc.3"
         ]
       }
     },
@@ -3457,8 +3468,8 @@
         },
         {
           "type": "release-lockfile",
-          "label": "DSH 0.3.0-rc.2 release lockfile (pnpm-lock.yaml)",
-          "url": "https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.3.0-rc.2/pnpm-lock.yaml"
+          "label": "DSH 0.3.0-rc.3 release lockfile (pnpm-lock.yaml)",
+          "url": "https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.3.0-rc.3/pnpm-lock.yaml"
         }
       ],
       "discovered_date": "2026-10-20",
@@ -3480,12 +3491,12 @@
           "0.2.1-rc.3",
           "0.3.0-alpha.1"
         ],
-        "status": "Reported in DSH 0.2.1-rc.2 / 0.2.1-rc.3 (#10847); follow-up says @deepseek-ai/dsh-mcp-client still pins @modelcontextprotocol/client@2.2.0 in 0.3.0-alpha.1 (still affected). Release-tag verification: DSH 0.3.0-rc.2 release-tag lockfile matches this advisory's seeded ranges: @modelcontextprotocol/sdk@1.31.0, @modelcontextprotocol/client@2.2.0.",
+        "status": "Reported in DSH 0.2.1-rc.2 / 0.2.1-rc.3 (#10847); follow-up says @deepseek-ai/dsh-mcp-client still pins @modelcontextprotocol/client@2.2.0 in 0.3.0-alpha.1 (still affected). Release-tag verification: DSH 0.3.0-rc.3 release-tag lockfile matches this advisory's seeded ranges: @modelcontextprotocol/sdk@1.31.0, @modelcontextprotocol/client@2.2.0.",
         "sources": [
           "DSH-DISC-10847"
         ],
         "verified_versions": [
-          "0.3.0-rc.2"
+          "0.3.0-rc.3"
         ]
       },
       "notes": "GHSA affects both @modelcontextprotocol/client and @modelcontextprotocol/sdk; this entry is keyed to the package DSH pins and lists the SDK as another affected package.",
@@ -3499,7 +3510,7 @@
           10847
         ],
         "release_lockfiles": [
-          "0.3.0-rc.2"
+          "0.3.0-rc.3"
         ]
       }
     },
@@ -3561,8 +3572,8 @@
         },
         {
           "type": "release-lockfile",
-          "label": "DSH 0.3.0-rc.2 release lockfile (pnpm-lock.yaml)",
-          "url": "https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.3.0-rc.2/pnpm-lock.yaml"
+          "label": "DSH 0.3.0-rc.3 release lockfile (pnpm-lock.yaml)",
+          "url": "https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.3.0-rc.3/pnpm-lock.yaml"
         }
       ],
       "discovered_date": "2026-10-20",
@@ -3584,13 +3595,13 @@
           "0.3.0-alpha.1",
           "0.3.0-rc.1"
         ],
-        "status": "Reported in DSH 0.3.0-alpha.1 (#10847) and still pinned in 0.3.0-rc.1 (#15548). Release-tag verification: DSH 0.3.0-rc.2 release-tag lockfile matches this advisory's seeded ranges: @modelcontextprotocol/server@2.2.0.",
+        "status": "Reported in DSH 0.3.0-alpha.1 (#10847) and still pinned in 0.3.0-rc.1 (#15548). Release-tag verification: DSH 0.3.0-rc.3 release-tag lockfile matches this advisory's seeded ranges: @modelcontextprotocol/server@2.2.0.",
         "sources": [
           "DSH-DISC-10847",
           "DSH-DISC-15548"
         ],
         "verified_versions": [
-          "0.3.0-rc.2"
+          "0.3.0-rc.3"
         ]
       },
       "notes": "One of 3 advisories OSV returned for @modelcontextprotocol/server@2.2.0 on 2026-12-14.",
@@ -3604,7 +3615,7 @@
           15548
         ],
         "release_lockfiles": [
-          "0.3.0-rc.2"
+          "0.3.0-rc.3"
         ]
       }
     },
@@ -3671,8 +3682,8 @@
         },
         {
           "type": "release-lockfile",
-          "label": "DSH 0.3.0-rc.2 release lockfile (pnpm-lock.yaml)",
-          "url": "https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.3.0-rc.2/pnpm-lock.yaml"
+          "label": "DSH 0.3.0-rc.3 release lockfile (pnpm-lock.yaml)",
+          "url": "https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.3.0-rc.3/pnpm-lock.yaml"
         }
       ],
       "discovered_date": "2026-10-20",
@@ -3694,13 +3705,13 @@
           "0.3.0-alpha.1",
           "0.3.0-rc.1"
         ],
-        "status": "Reported in DSH 0.3.0-alpha.1 (#10847) and still pinned in 0.3.0-rc.1 (#15548). Release-tag verification: DSH 0.3.0-rc.2 release-tag lockfile matches this advisory's seeded ranges: @modelcontextprotocol/sdk@1.31.0, @modelcontextprotocol/server@2.2.0.",
+        "status": "Reported in DSH 0.3.0-alpha.1 (#10847) and still pinned in 0.3.0-rc.1 (#15548). Release-tag verification: DSH 0.3.0-rc.3 release-tag lockfile matches this advisory's seeded ranges: @modelcontextprotocol/sdk@1.31.0, @modelcontextprotocol/server@2.2.0.",
         "sources": [
           "DSH-DISC-10847",
           "DSH-DISC-15548"
         ],
         "verified_versions": [
-          "0.3.0-rc.2"
+          "0.3.0-rc.3"
         ]
       },
       "notes": "Third advisory OSV returned for @modelcontextprotocol/server@2.2.0; #15548 cited two server advisories, this feed seeds all three returned by OSV.",
@@ -3715,7 +3726,7 @@
           15548
         ],
         "release_lockfiles": [
-          "0.3.0-rc.2"
+          "0.3.0-rc.3"
         ]
       }
     },
@@ -3772,8 +3783,8 @@
         },
         {
           "type": "release-lockfile",
-          "label": "DSH 0.3.0-rc.2 release lockfile (pnpm-lock.yaml)",
-          "url": "https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.3.0-rc.2/pnpm-lock.yaml"
+          "label": "DSH 0.3.0-rc.3 release lockfile (pnpm-lock.yaml)",
+          "url": "https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.3.0-rc.3/pnpm-lock.yaml"
         }
       ],
       "discovered_date": "2026-10-06",
@@ -3791,12 +3802,12 @@
           "@deepseek-ai/dsh-attachment-local (exact pin in 0.2.2-rc.1)"
         ],
         "reported_versions": [],
-        "status": "DSH 0.2.2-rc.1 pins sharp 0.35.5 (fixed). Downstream hosts that also depend on sharp < 0.35.5 can end up with two copies of sharp; #12376 reports an enterprise registry blocking sharp 0.35.3. Release-tag verification: DSH 0.3.0-rc.2 release-tag lockfile resolves sharp@0.35.5 (not matched by this advisory's seeded ranges).",
+        "status": "DSH 0.2.2-rc.1 pins sharp 0.35.5 (fixed). Downstream hosts that also depend on sharp < 0.35.5 can end up with two copies of sharp; #12376 reports an enterprise registry blocking sharp 0.35.3. Release-tag verification: DSH 0.3.0-rc.3 release-tag lockfile resolves sharp@0.35.5 (not matched by this advisory's seeded ranges).",
         "sources": [
           "DSH-DISC-12376"
         ],
         "verified_fixed_versions": [
-          "0.3.0-rc.2"
+          "0.3.0-rc.3"
         ]
       },
       "related_ids": [
@@ -3812,7 +3823,7 @@
           12376
         ],
         "release_lockfiles": [
-          "0.3.0-rc.2"
+          "0.3.0-rc.3"
         ]
       }
     },
@@ -3874,8 +3885,8 @@
         },
         {
           "type": "release-lockfile",
-          "label": "DSH 0.3.0-rc.2 release lockfile (pnpm-lock.yaml)",
-          "url": "https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.3.0-rc.2/pnpm-lock.yaml"
+          "label": "DSH 0.3.0-rc.3 release lockfile (pnpm-lock.yaml)",
+          "url": "https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.3.0-rc.3/pnpm-lock.yaml"
         }
       ],
       "discovered_date": "2026-10-01",
@@ -3897,12 +3908,12 @@
           "0.2.1-rc.3",
           "0.2.2-alpha.3"
         ],
-        "status": "Reported in DSH 0.2.1-rc.2 / 0.2.1-rc.3 (#10847); follow-up comment says six official packages still pinned zod 4.4.3 in 0.2.2-alpha.3; DSH 0.3.0-alpha.1 resolves zod 4.6.6 (resolved). Release-tag verification: DSH 0.3.0-rc.2 release-tag lockfile resolves zod@4.6.6 (not matched by this advisory's seeded ranges).",
+        "status": "Reported in DSH 0.2.1-rc.2 / 0.2.1-rc.3 (#10847); follow-up comment says six official packages still pinned zod 4.4.3 in 0.2.2-alpha.3; DSH 0.3.0-alpha.1 resolves zod 4.6.6 (resolved). Release-tag verification: DSH 0.3.0-rc.3 release-tag lockfile resolves zod@4.6.6 (not matched by this advisory's seeded ranges).",
         "sources": [
           "DSH-DISC-10847"
         ],
         "verified_fixed_versions": [
-          "0.3.0-rc.2"
+          "0.3.0-rc.3"
         ]
       },
       "notes": "The GHSA/OSV alias is CVE-2023-54404; the 2026 GHSA publication date reflects advisory publication, not the original discovery date.",
@@ -3915,7 +3926,7 @@
           10847
         ],
         "release_lockfiles": [
-          "0.3.0-rc.2"
+          "0.3.0-rc.3"
         ]
       }
     },
@@ -3972,8 +3983,8 @@
         },
         {
           "type": "release-lockfile",
-          "label": "DSH 0.3.0-rc.2 release lockfile (pnpm-lock.yaml)",
-          "url": "https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.3.0-rc.2/pnpm-lock.yaml"
+          "label": "DSH 0.3.0-rc.3 release lockfile (pnpm-lock.yaml)",
+          "url": "https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.3.0-rc.3/pnpm-lock.yaml"
         }
       ],
       "discovered_date": "2026-09-08",
@@ -3991,12 +4002,12 @@
           "@deepseek-ai/dsh-attachment-local (exact pin in 0.2.2-rc.1)"
         ],
         "reported_versions": [],
-        "status": "DSH 0.2.2-rc.1 pins sharp 0.35.5 (fixed). Downstream hosts that also depend on sharp < 0.35.4 are exposed; #12376 describes how an older host copy (0.35.3) was blocked by a registry policy. Release-tag verification: DSH 0.3.0-rc.2 release-tag lockfile resolves sharp@0.35.5 (not matched by this advisory's seeded ranges).",
+        "status": "DSH 0.2.2-rc.1 pins sharp 0.35.5 (fixed). Downstream hosts that also depend on sharp < 0.35.4 are exposed; #12376 describes how an older host copy (0.35.3) was blocked by a registry policy. Release-tag verification: DSH 0.3.0-rc.3 release-tag lockfile resolves sharp@0.35.5 (not matched by this advisory's seeded ranges).",
         "sources": [
           "DSH-DISC-12376"
         ],
         "verified_fixed_versions": [
-          "0.3.0-rc.2"
+          "0.3.0-rc.3"
         ]
       },
       "related_ids": [
@@ -4012,7 +4023,7 @@
           12376
         ],
         "release_lockfiles": [
-          "0.3.0-rc.2"
+          "0.3.0-rc.3"
         ]
       }
     },
@@ -4094,8 +4105,8 @@
         },
         {
           "type": "release-lockfile",
-          "label": "DSH 0.3.0-rc.2 release lockfile (pnpm-lock.yaml)",
-          "url": "https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.3.0-rc.2/pnpm-lock.yaml"
+          "label": "DSH 0.3.0-rc.3 release lockfile (pnpm-lock.yaml)",
+          "url": "https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.3.0-rc.3/pnpm-lock.yaml"
         }
       ],
       "discovered_date": "2026-07-22",
@@ -4117,12 +4128,12 @@
           "0.2.1-rc.3",
           "0.3.0-alpha.1"
         ],
-        "status": "Reported in DSH 0.2.1-rc.2 / 0.2.1-rc.3 (#10847); follow-up says @deepseek-ai/libreoffice-kit@0.2.5 still pins fflate@0.8.2 as a nested dependency in 0.3.0-alpha.1 (still affected). Release-tag verification: DSH 0.3.0-rc.2 release-tag lockfile matches this advisory's seeded ranges: fflate@0.8.2.",
+        "status": "Reported in DSH 0.2.1-rc.2 / 0.2.1-rc.3 (#10847); follow-up says @deepseek-ai/libreoffice-kit@0.2.5 still pins fflate@0.8.2 as a nested dependency in 0.3.0-alpha.1 (still affected). Release-tag verification: DSH 0.3.0-rc.3 release-tag lockfile matches this advisory's seeded ranges: fflate@0.8.2.",
         "sources": [
           "DSH-DISC-10847"
         ],
         "verified_versions": [
-          "0.3.0-rc.2"
+          "0.3.0-rc.3"
         ]
       },
       "notes": "GHSA labels this medium while its CVSS v3.1 vector scores 7.5; both are shown as published, without overriding the source severity label.",
@@ -4135,7 +4146,7 @@
           10847
         ],
         "release_lockfiles": [
-          "0.3.0-rc.2"
+          "0.3.0-rc.3"
         ]
       }
     },
@@ -4154,7 +4165,7 @@
         "name": "electron",
         "ecosystem": "npm",
         "component": "embedded Electron runtime (DSH Desktop)",
-        "note": "DSH Desktop is built with Electron (apps/desktop/package.json; resolved in pnpm-lock.yaml). 0.3.0-rc.2 resolves Electron 44.11.5, which includes the fix."
+        "note": "DSH Desktop is built with Electron (apps/desktop/package.json; resolved in pnpm-lock.yaml). 0.3.0-rc.3 resolves Electron 44.11.5, which includes the fix."
       },
       "affected_versions": "Electron < 42.11.16; >= 43.0.0-alpha.1 < 43.8.1; >= 44.0.0-alpha.1 < 44.9.1; >= 45.0.0-alpha.1 < 45.0.0-beta.6. DSH Desktop 0.1.5-alpha.1–0.2.3-alpha.1 resolve Electron 44.0.0/44.7.0; DSH 0.2.3-alpha.2 onward resolves 44.11.5.",
       "affected_ranges": [
@@ -4231,13 +4242,13 @@
         },
         {
           "type": "release-lockfile",
-          "label": "DSH v0.3.0-rc.2 pnpm-lock.yaml (electron 44.11.5)",
-          "url": "https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.3.0-rc.2/pnpm-lock.yaml"
+          "label": "DSH v0.3.0-rc.3 pnpm-lock.yaml (electron 44.11.5)",
+          "url": "https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.3.0-rc.3/pnpm-lock.yaml"
         }
       ],
       "discovered_date": "2026-10-23",
       "verification_status": "authoritative-nvd",
-      "verification_notes": "NVD record published 2026-10-23 (status: Awaiting Analysis); GHSA-jr5w-w6x2-84p9 (high, CVSS 7.4 from GitHub) publishes the npm electron ranges and fixed versions; OSV returns GHSA-jr5w-w6x2-84p9 for electron@44.7.0 and no advisory for electron@44.11.5. DSH release-tag matrix: 0.1.5-alpha.1–0.2.3-alpha.1 declare/lock Electron 44.0.0 or 44.7.0; 0.2.3-alpha.2 onward (including 0.3.0-rc.2) locks Electron 44.11.5.",
+      "verification_notes": "NVD record published 2026-10-23 (status: Awaiting Analysis); GHSA-jr5w-w6x2-84p9 (high, CVSS 7.4 from GitHub) publishes the npm electron ranges and fixed versions; OSV returns GHSA-jr5w-w6x2-84p9 for electron@44.7.0 and no advisory for electron@44.11.5. DSH release-tag matrix: 0.1.5-alpha.1–0.2.3-alpha.1 declare/lock Electron 44.0.0 or 44.7.0; 0.2.3-alpha.2 onward (including 0.3.0-rc.3) locks Electron 44.11.5.",
       "disclosure_status": "public-cve",
       "disclosure_notes": "Public CVE, GitHub advisory GHSA-jr5w-w6x2-84p9, and upstream Electron releases (42.11.16, 43.8.1, 44.9.1, 45.0.0-beta.6). DSH fixed its bundled Electron in 0.2.3-alpha.2 (44.11.5). No DSH SECURITY.md or private reporting channel was available (see disclosure_process).",
       "vendor_response": "fix-referenced",
@@ -4250,7 +4261,7 @@
           "apps/desktop (DSH Desktop Electron runtime)"
         ],
         "reported_versions": [],
-        "status": "DSH Desktop 0.1.5-alpha.1–0.2.3-alpha.1 declare/lock Electron 44.0.0/44.7.0 (< 44.9.1, affected); 0.2.3-alpha.2 onward (including 0.3.0-rc.2) resolve Electron 44.11.5 (fixed). DSH Discussion #13537 is titled CVE-2026-115570 but has no technical content.",
+        "status": "DSH Desktop 0.1.5-alpha.1–0.2.3-alpha.1 declare/lock Electron 44.0.0/44.7.0 (< 44.9.1, affected); 0.2.3-alpha.2 onward (including 0.3.0-rc.3) resolve Electron 44.11.5 (fixed). DSH Discussion #13537 is titled CVE-2026-115570 but has no technical content.",
         "sources": [
           "release-tag runtime matrix"
         ],
@@ -4293,7 +4304,8 @@
           "0.2.3-alpha.4",
           "0.3.0-alpha.1",
           "0.3.0-rc.1",
-          "0.3.0-rc.2"
+          "0.3.0-rc.2",
+          "0.3.0-rc.3"
         ]
       },
       "notes": "Non-plugin-level runtime dependency. Electron 44.7.0 bundles Node 24.21.0 and Electron 44.11.5 bundles Node 24.22.3; the DSH upgrade therefore also moves the embedded Node runtime above the CVE-2026-111497 fix line (24.22.1). NVD has not independently analyzed the record (status Awaiting Analysis); CVSS is from GitHub. DSH release-tag evidence is in raw/releases.json.",
@@ -4315,12 +4327,12 @@
       "plugin_level": false,
       "target_plugin": null,
       "title": "Node.js / Brotli decoder out-of-bounds write (embedded DSH runtime)",
-      "summary": "NVD-analyzed critical buffer overflow in the Brotli decoder affecting Node.js lines that include 24.21.0. DSH Desktop 0.2.1-rc.2 reported an embedded Node 24.21.0 (DSH Discussions #10625); release-tag verification maps Electron 44.0.0/44.7.0 (DSH 0.1.5-alpha.1–0.2.3-alpha.1) to Node 24.18.1/24.21.0 and Electron 44.11.5 (DSH 0.2.3-alpha.2 onward, including 0.3.0-rc.2) to Node 24.22.3. Fixed Node releases include 22.23.4, 24.22.1 and 26.12.1.",
+      "summary": "NVD-analyzed critical buffer overflow in the Brotli decoder affecting Node.js lines that include 24.21.0. DSH Desktop 0.2.1-rc.2 reported an embedded Node 24.21.0 (DSH Discussions #10625); release-tag verification maps Electron 44.0.0/44.7.0 (DSH 0.1.5-alpha.1–0.2.3-alpha.1) to Node 24.18.1/24.21.0 and Electron 44.11.5 (DSH 0.2.3-alpha.2 onward, including 0.3.0-rc.3) to Node 24.22.3. Fixed Node releases include 22.23.4, 24.22.1 and 26.12.1.",
       "package": {
         "name": "node",
         "ecosystem": "runtime",
         "component": "embedded Node.js runtime (Desktop/Electron)",
-        "note": "DSH Desktop 0.2.1-rc.2 reported embedded Node 24.21.0 in DSH Discussions #10625. Release-tag verification: Electron 44.7.0 (DSH 0.1.5-alpha.1–0.2.3-alpha.1) bundles Node 24.21.0; Electron 44.11.5 (DSH 0.2.3-alpha.2 onward, including 0.3.0-rc.2) bundles Node 24.22.3."
+        "note": "DSH Desktop 0.2.1-rc.2 reported embedded Node 24.21.0 in DSH Discussions #10625. Release-tag verification: Electron 44.7.0 (DSH 0.1.5-alpha.1–0.2.3-alpha.1) bundles Node 24.21.0; Electron 44.11.5 (DSH 0.2.3-alpha.2 onward, including 0.3.0-rc.3) bundles Node 24.22.3."
       },
       "affected_versions": "Node.js < 22.23.4; >= 23.0.0 < 24.22.1; >= 25.0.0 < 26.12.1 (Node CPE ranges in NVD; Brotli 1.0.3–1.2.0). DSH Desktop 0.2.1-rc.2 reported Node 24.21.0.",
       "affected_ranges": [
@@ -4387,8 +4399,8 @@
         },
         {
           "type": "release-lockfile",
-          "label": "DSH v0.3.0-rc.2 release lockfile (Electron 44.11.5)",
-          "url": "https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.3.0-rc.2/pnpm-lock.yaml"
+          "label": "DSH v0.3.0-rc.3 release lockfile (Electron 44.11.5)",
+          "url": "https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.3.0-rc.3/pnpm-lock.yaml"
         },
         {
           "type": "discussion",
@@ -4398,9 +4410,9 @@
       ],
       "discovered_date": "2026-10-22",
       "verification_status": "authoritative-nvd",
-      "verification_notes": "NVD record published 2026-10-22, status: Analyzed. Primary CVSS is NVD v3.1 (9.8, critical); NVD v4.0 (9.2, critical) is also recorded. GHSA-9v8h-qqgm-4m35 covers the same issue. Node CPE ranges and fixed versions are taken from NVD configurations; the DSH embedded version is from DSH Discussions #10625. Release-tag runtime matrix (Electron release metadata): Electron 44.0.0 → Node 24.18.1 and Electron 44.7.0 → Node 24.21.0 are inside the affected 24.x range; Electron 44.11.5 → Node 24.22.3 is fixed. DSH 0.2.3-alpha.2 onward (including 0.3.0-rc.2) resolves Electron 44.11.5.",
+      "verification_notes": "NVD record published 2026-10-22, status: Analyzed. Primary CVSS is NVD v3.1 (9.8, critical); NVD v4.0 (9.2, critical) is also recorded. GHSA-9v8h-qqgm-4m35 covers the same issue. Node CPE ranges and fixed versions are taken from NVD configurations; the DSH embedded version is from DSH Discussions #10625. Release-tag runtime matrix (Electron release metadata): Electron 44.0.0 → Node 24.18.1 and Electron 44.7.0 → Node 24.21.0 are inside the affected 24.x range; Electron 44.11.5 → Node 24.22.3 is fixed. DSH 0.2.3-alpha.2 onward (including 0.3.0-rc.3) resolves Electron 44.11.5.",
       "disclosure_status": "public-cve",
-      "disclosure_notes": "Public CVE and GHSA; Node security releases are referenced by NVD; DSH exposure was raised publicly in DSH Discussions #10625. DSH resolves the affected Electron/Node pairing from 0.2.3-alpha.2 onward; 0.3.0-rc.2 is verified through its release-tag lockfile.",
+      "disclosure_notes": "Public CVE and GHSA; Node security releases are referenced by NVD; DSH exposure was raised publicly in DSH Discussions #10625. DSH resolves the affected Electron/Node pairing from 0.2.3-alpha.2 onward; 0.3.0-rc.3 is verified through its release-tag lockfile.",
       "vendor_response": "fix-referenced",
       "recall_advice": "Upgrade the embedded runtime to Node >= 24.22.1 (or >= 22.23.4 on the 22.x line / >= 26.12.1 on the 26.x line). Check process.versions.node in the DSH Desktop build; do not rely on a DSH version string alone. Advisory-only: no plugin-level yank.",
       "replacement": null,
@@ -4410,7 +4422,7 @@
         "reported_versions": [
           "0.2.1-rc.2"
         ],
-        "status": "DSH Desktop 0.2.1-rc.2 reported embedded Node 24.21.0 (DSH Discussions #10625). Release-tag verification maps Electron 44.0.0/44.7.0 (DSH 0.1.5-alpha.1–0.2.3-alpha.1) to Node 24.18.1/24.21.0 (affected) and Electron 44.11.5 (DSH 0.2.3-alpha.2 onward, including 0.3.0-rc.2) to Node 24.22.3 (fixed).",
+        "status": "DSH Desktop 0.2.1-rc.2 reported embedded Node 24.21.0 (DSH Discussions #10625). Release-tag verification maps Electron 44.0.0/44.7.0 (DSH 0.1.5-alpha.1–0.2.3-alpha.1) to Node 24.18.1/24.21.0 (affected) and Electron 44.11.5 (DSH 0.2.3-alpha.2 onward, including 0.3.0-rc.3) to Node 24.22.3 (fixed).",
         "sources": [
           "DSH-DISC-10625",
           "release-tag runtime matrix"
@@ -4454,10 +4466,11 @@
           "0.2.3-alpha.4",
           "0.3.0-alpha.1",
           "0.3.0-rc.1",
-          "0.3.0-rc.2"
+          "0.3.0-rc.2",
+          "0.3.0-rc.3"
         ]
       },
-      "notes": "Non-plugin-level runtime dependency. NVD record also lists non-Node Brotli CPEs; this entry only maps the Node.js runtime range relevant to DSH. The 0.3.0-rc.2 embedded Node version is verified indirectly via its Electron 44.11.5 pin and public Electron release metadata (Node 24.22.3); shipped binaries were not inspected. See raw/releases.json runtime matrix.",
+      "notes": "Non-plugin-level runtime dependency. NVD record also lists non-Node Brotli CPEs; this entry only maps the Node.js runtime range relevant to DSH. The 0.3.0-rc.3 embedded Node version is verified indirectly via its Electron 44.11.5 pin and public Electron release metadata (Node 24.22.3); shipped binaries were not inspected. See raw/releases.json runtime matrix.",
       "provenance": {
         "nvd": "CVE-2026-111497",
         "ghsa": [

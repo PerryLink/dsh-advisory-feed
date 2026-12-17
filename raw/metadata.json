@@ -1,6 +1,6 @@
 {
-  "fetched_at": "2026-12-15T10:34:23.220Z",
-  "fetched_date": "2026-12-15",
+  "fetched_at": "2026-12-17T04:46:16.288Z",
+  "fetched_date": "2026-12-17",
   "feed_version": "0.1.0",
   "tool": "cve-feed/scripts/fetch.mjs",
   "node_version": "v24.22.3",
@@ -68,7 +68,7 @@
       "repo": "deepseek-ai/deepseek-harness",
       "thread_count": 19,
       "search_query": "repo:deepseek-ai/deepseek-harness security OR vulnerability OR CVE OR 漏洞 OR 安全",
-      "search_discussion_count": 4003,
+      "search_discussion_count": 4040,
       "bodies_persisted": false
     },
     {
@@ -77,16 +77,16 @@
       "endpoint": "https://api.github.com/repos/deepseek-ai/deepseek-harness/releases",
       "repo": "deepseek-ai/deepseek-harness",
       "reviewed_releases": [
-        "dsh-v0.3.0-rc.2"
+        "dsh-v0.3.0-rc.3"
       ],
       "repo_security_advisories_count": 0,
       "repo_security_advisories_status": 200,
-      "runtime_desktop_tags": 37,
+      "runtime_desktop_tags": 38,
       "runtime_lockfile_tags": [
         "dsh-v0.2.2-rc.5",
         "dsh-v0.2.3-alpha.1",
         "dsh-v0.2.3-alpha.2",
-        "dsh-v0.3.0-rc.2"
+        "dsh-v0.3.0-rc.3"
       ],
       "lockfile_tracked_packages": [
         "undici",

@@ -43,7 +43,7 @@ test('README covers required methodology, disclosure policy and safety disciplin
   assert.match(readme, /第 90 天/)
   assert.match(readme, /node scripts\/diff\.mjs/)
   assert.match(readme, /release_review/)
-  assert.match(readme, /0\.3\.0-rc\.2/)
+  assert.match(readme, /0\.3\.0-rc\.3/)
 })
 
 test('README local links and referenced files exist', () => {
@@ -76,7 +76,9 @@ test('README local links and referenced files exist', () => {
     'schema/advisory-feed.schema.json',
     'reports/advisories-2026-12-14.md',
     'reports/advisories-2026-12-15.md',
+    'reports/advisories-2026-12-17.md',
     'reports/changes-2026-12-15.md',
+    'reports/changes-2026-12-17.md',
     'SECURITY.md',
     'DISCLOSURE.md',
     'scripts/diff.mjs',
@@ -104,7 +106,9 @@ test('deliverable has no hard-coded workspace absolute paths or real-user paths'
     'SECURITY.md',
     'DISCLOSURE.md',
     'reports/advisories-2026-12-15.md',
+    'reports/advisories-2026-12-17.md',
     'reports/changes-2026-12-15.md',
+    'reports/changes-2026-12-17.md',
   ]
   for (const f of files) {
     const text = readFileSync(join(ROOT, f), 'utf8')

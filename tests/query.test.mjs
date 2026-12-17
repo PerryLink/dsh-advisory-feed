@@ -138,7 +138,7 @@ test('DSH version checks combine host ranges, commit/design undecidables and rep
     ],
   )
 
-  const e = check('@deepseek-ai/dsh@0.3.0-rc.2')
+  const e = check('@deepseek-ai/dsh@0.3.0-rc.3')
   assert.equal(e.groups.affected.length, 0)
   assert.equal(e.groups.notMatched.length, 13)
   assert.equal(e.dependencyExposures.length, 8)
@@ -220,8 +220,8 @@ test('unknown packages and --fail-on-affected exit codes behave as documented', 
   assert.equal(notAffected.status, 0)
   const exposed = runNode('query.mjs', ['check', '@deepseek-ai/dsh@0.3.0-rc.1', '--fail-on-affected'])
   assert.equal(exposed.status, 1)
-  const exposedRc2 = runNode('query.mjs', ['check', '@deepseek-ai/dsh@0.3.0-rc.2', '--fail-on-affected'])
-  assert.equal(exposedRc2.status, 1)
+  const exposedRc3 = runNode('query.mjs', ['check', '@deepseek-ai/dsh@0.3.0-rc.3', '--fail-on-affected'])
+  assert.equal(exposedRc3.status, 1)
   const clean = runNode('query.mjs', ['check', '@deepseek-ai/dsh@9.9.9', '--fail-on-affected'])
   assert.equal(clean.status, 0)
 })

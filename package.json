@@ -39,6 +39,7 @@
     "query.mjs",
     "lib",
     "schema",
+    "docs",
     "reports",
     "data",
     "scripts",

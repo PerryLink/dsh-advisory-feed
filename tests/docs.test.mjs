@@ -153,6 +153,6 @@ test('refresh workflow is scheduled/manual, read-only and secret-free', () => {
   assert.match(refreshYml, /node scripts\/report\.mjs/)
   assert.match(refreshYml, /node scripts\/diff\.mjs/)
   assert.match(refreshYml, /npm test/)
-  assert.match(refreshYml, /actions\/upload-artifact@v4/)
+  assert.match(refreshYml, /actions\/upload-artifact@(?:v4|[0-9a-f]{40})/)
   assert.match(refreshYml, /--fail-on-new/)
 })

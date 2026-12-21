@@ -1,6 +1,6 @@
 # DSH Plugin-Level CVE / Advisory / Recall Feed — v0.1 种子版（2026-12-17 刷新）
 
-> **发布状态（2026-12-17）**：GitHub https://github.com/PerryLink/dsh-advisory-feed 已发布（tag v0.1.0）；npm https://www.npmjs.com/package/dsh-advisory-feed 尚未发布（首版 bootstrap 需要有效 npm token 或网页手动发布；OIDC 需包已存在）。本快照为本地刷新提交，未 push；此前 MVP 定稿时的“未发布/未 push”为历史表述。
+> **发布状态（2026-12-21）**：GitHub https://github.com/PerryLink/dsh-advisory-feed 已发布（最新 tag v0.1.1）；npm https://www.npmjs.com/package/dsh-advisory-feed 已发布（2026-12-21 bootstrap）。本快照为本地刷新提交；此前 MVP 定稿时的“未发布/未 push”为历史表述。
 
 > **快照日期：2026-12-17**（UTC；抓取时间 `2026-12-17T04:46:16.288Z`）
 > **定位：** DeepSeek Harness（DSH）**插件级** CVE / 安全公告 / 召回（recall）feed 的可刷新种子版。
@@ -500,7 +500,7 @@ node scripts/build.mjs --check && npm test
 - 尚未接入 200 个高下载插件的逐包 OSV/GHSA 扫描（当前为 23 社区 + 9 官方抽样）；下一步可扩展到完整插件清单与 per-version 检查。
 - Discussions 仅复核 19 个线程；本轮新增 #15079，但 #8678、#9680/#9678、#13810 等更早安全讨论仍待 triage。
 - Release 复核目前只覆盖 `dsh-v0.3.0-rc.3` 一个 tag；后续 release 需加入 `DSH_RELEASE_REVIEWS` 并 triage（`build.mjs` 会强制要求 curation）。未逐 commit 审计 release；未检查 Desktop 实际二进制。
-- CI 刷新默认为只读 + artifact + 人工 promotion；未启用自动 PR/自动提交（需单独评审写权限与凭据策略）。npm 包仍未发布（见 [`PUBLISHING.md`](PUBLISHING.md)）。
+- CI 刷新默认为只读 + artifact + 人工 promotion；未启用自动 PR/自动提交（需单独评审写权限与凭据策略）。npm 包已发布（见顶部；bootstrap 记录见 [`PUBLISHING.md`](PUBLISHING.md)）。
 
 ---
 

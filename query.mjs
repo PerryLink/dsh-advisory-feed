@@ -112,7 +112,7 @@ function main() {
     return
   }
   if (values.version) {
-    console.log('dsh-advisory-feed 0.1.0')
+    console.log('dsh-advisory-feed 0.1.1')
     return
   }
 

@@ -10,6 +10,10 @@
 
 ---
 
+<!-- automd:npm-downloads -->
+> npm 累计下载量：**331**（2026-12-21 至 2026-12-21，[官方 API 核验](https://api.npmjs.org/downloads/point/2026-12-21:2026-12-21/dsh-advisory-feed)；npm 官方口径，含 CI/镜像/爬虫）
+<!-- /automd:npm-downloads -->
+
 ## 0. 一句话结论（必须如实说明的空白）
 
 **截至 2026-12-17，在 NVD、GitHub Security Advisories、OSV、DSH Releases/Advisories 与 DSH Discussions 的公开来源中，没有找到任何第三方 DSH 插件专属的 CVE / GHSA / OSV 公告。** 因此：

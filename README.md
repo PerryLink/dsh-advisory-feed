@@ -1,6 +1,6 @@
 # DSH Plugin-Level CVE / Advisory / Recall Feed — v0.1 种子版（2026-12-17 刷新）
 
-> **发布状态（2026-12-21）**：GitHub https://github.com/PerryLink/dsh-advisory-feed 已发布（最新 tag v0.1.1）；npm https://www.npmjs.com/package/dsh-advisory-feed 已发布（2026-12-21 bootstrap）。本快照为本地刷新提交；此前 MVP 定稿时的“未发布/未 push”为历史表述。
+> **发布状态（2026-12-21）**：GitHub https://github.com/PerryLink/dsh-advisory-feed 已发布（最新 tag v0.1.2）；npm https://www.npmjs.com/package/dsh-advisory-feed 已发布（2026-12-21 bootstrap）。本快照为本地刷新提交；此前 MVP 定稿时的“未发布/未 push”为历史表述。
 
 > **快照日期：2026-12-17**（UTC；抓取时间 `2026-12-17T04:46:16.288Z`）
 > **定位：** DeepSeek Harness（DSH）**插件级** CVE / 安全公告 / 召回（recall）feed 的可刷新种子版。

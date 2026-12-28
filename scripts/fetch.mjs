@@ -397,9 +397,25 @@ async function fetchGhsa(auth) {
   const discovery = { queries: [], paths: {}, reviewed: { ...S.GHSA_REVIEWED_HINTS } }
   if (auth.token) {
     for (const q of S.GHSA_DISCOVERY_QUERIES) {
+      const url = `https://api.github.com/search/code?q=${encodeURIComponent(q)}&per_page=100`
+      let j = null
+      let lastErr = null
+      for (let attempt = 1; attempt <= 4; attempt += 1) {
+        try {
+          j = await requestJson(url, { headers: ghHeaders(auth), timeout: 30_000, retries: 1 })
+          break
+        } catch (err) {
+          lastErr = err
+          const message = String(err.message || err)
+          const retryAfter = /try again in ([0-9.]+)s/.exec(message)
+          if (attempt === 4 || !/HTTP 429/.test(message)) break
+          const waitMs = retryAfter ? Math.min(60_000, Math.ceil(Number(retryAfter[1]) * 1000) + 1500) : 15_000 * attempt
+          warn(`GHSA discovery rate-limited; retry ${attempt}/3 in ${Math.ceil(waitMs / 1000)}s: ${q}`)
+          await sleep(waitMs)
+        }
+      }
       try {
-        const url = `https://api.github.com/search/code?q=${encodeURIComponent(q)}&per_page=100`
-        const j = await requestJson(url, { headers: ghHeaders(auth), timeout: 30_000, retries: 1 })
+        if (j === null) throw lastErr
         const paths = (j.items || []).map((i) => i.path)
         discovery.queries.push({ query: q, total_count: j.total_count ?? null, paths })
         for (const p of paths) {

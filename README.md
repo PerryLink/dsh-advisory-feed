@@ -1,8 +1,8 @@
-# DSH Plugin-Level CVE / Advisory / Recall Feed — v0.1 种子版（2026-12-17 刷新）
+# DSH Plugin-Level CVE / Advisory / Recall Feed — v0.1 种子版（2026-12-28 刷新）
 
 > **发布状态（2026-12-21）**：GitHub https://github.com/PerryLink/dsh-advisory-feed 已发布（最新 tag v0.1.2）；npm https://www.npmjs.com/package/dsh-advisory-feed 已发布（2026-12-21 bootstrap）。本快照为本地刷新提交；此前 MVP 定稿时的“未发布/未 push”为历史表述。
 
-> **快照日期：2026-12-17**（UTC；抓取时间 `2026-12-17T04:46:16.288Z`）
+> **快照日期：2026-12-28**（UTC；抓取时间 `2026-12-28T17:04:17.786Z`）
 > **定位：** DeepSeek Harness（DSH）**插件级** CVE / 安全公告 / 召回（recall）feed 的可刷新种子版。
 > **不是**官方 DSH 公告，**不是**安全认证，**不是**扫描器，**不是**目录，**不执行**任何 yank/删除动作。
 
@@ -16,21 +16,21 @@
 
 ## 0. 一句话结论（必须如实说明的空白）
 
-**截至 2026-12-17，在 NVD、GitHub Security Advisories、OSV、DSH Releases/Advisories 与 DSH Discussions 的公开来源中，没有找到任何第三方 DSH 插件专属的 CVE / GHSA / OSV 公告。** 因此：
+**截至 2026-12-28，在 NVD、GitHub Security Advisories、OSV、DSH Releases/Advisories 与 DSH Discussions 的公开来源中，没有找到任何第三方 DSH 插件专属的 CVE / GHSA / OSV 公告。** 因此：
 
-- 本 feed 共 **36 条**已复核条目，全部带显式 `scope` 与 `plugin_level` 标记；
+- 本 feed 共 **37 条**已复核条目，全部带显式 `scope` 与 `plugin_level` 标记；
 - **插件专属 CVE 数：0**；
 - **插件机制级（plugin-level）条目：2 条**，均为 DSH Discussions 公开报告，无 CVE、无已公布修复版本：
   - `DSH-DISC-587`（插件信任边界：第三方 bundle 在 boot 期进入核心进程执行、安装无签名/来源校验）；
   - `DSH-DISC-9977`（cordis 动态插件 `node:vm` 沙箱逃逸，报告于 v0.2.1-alpha.5；报告人自述为已声明的设计限制）；
-- 其余 34 条是**非插件级**（`plugin_level: false`）的相邻种子数据，均明确标注，防止把它们误读为「DSH 插件 CVE」：
-  - **NVD 来源（16 条）**：14 条 DSH CVE（其中 `CVE-2026-82533` 归 `bundled_package`，其余 13 条归 `host`；`CVE-2026-82533` 另有 GitHub-reviewed 的官方包 GHSA `GHSA-8m2g-8cgm-3vcp`，`@deepseek-ai/dsh-client-connection` < 0.1.2-alpha.1）+ **2 条运行时 CVE**：
+- 其余 35 条是**非插件级**（`plugin_level: false`）的相邻种子数据，均明确标注，防止把它们误读为「DSH 插件 CVE」：
+  - **NVD 来源（17 条）**：15 条 DSH CVE（其中 `CVE-2026-82533` 归 `bundled_package`，其余 14 条归 `host`；`CVE-2026-82533` 另有 GitHub-reviewed 的官方包 GHSA `GHSA-8m2g-8cgm-3vcp`，`@deepseek-ai/dsh-client-connection` < 0.1.2-alpha.1；2026-12-28 刷新新增 `CVE-2026-155214`：host，本地 sandbox profile 链接跟随 CWE-59，影响至 0.3.0-rc.3，无固定版本）+ **2 条运行时 CVE**：
     - `CVE-2026-111497`（Node.js/Brotli；DSH Desktop 0.2.1-rc.2 报告内嵌 Node 24.21.0，见 #10625）；
     - `CVE-2026-115570`（Electron eMudhra 中间证书绕过；2026-12-15 刷新新增；DSH Desktop 0.1.5-alpha.1–0.2.3-alpha.1 release tag 解析到 Electron 44.0.0/44.7.0，受影响；0.2.3-alpha.2 起解析到 44.11.5，已修复，0.3.0-rc.3 为 44.11.5）；
   - **DSH Discussions 来源的非插件级条目（4 条）**：`DSH-DISC-6004`（`bundled_package`，`@deepseek-ai/dsh-storage-json` 路径遍历）、`DSH-DISC-12376`（`bundled_package`，`@deepseek-ai/dsh-attachment-local` 精确锁 sharp 的供应链/可安装性问题）、`DSH-DISC-14801`（`host`，hardlink 沙箱逃逸）、`DSH-DISC-15079`（`host`，2026-12-15 刷新新增：`dsh web` 主进程接受 SIGUSR1 触发 inspector，同 UID 沙箱 agent 可读取内存 launch token 并获取 owner 会话；报告于 0.2.2-rc.5；无固定版本）；
   - **依赖公告（14 条，OSV/GHSA）**：来自 DSH Discussions #10847、#15548、#12376 所报告的 pinned 依赖（undici 3 条、zod 1 条、`@modelcontextprotocol/client` 1 条、fflate 1 条、`@modelcontextprotocol/server` 3 条、tar 2 条、sharp 2 条），外加 2026-12-15 刷新新增的 `GHSA-22jm-h49p-29qw`（`@modelcontextprotocol/sdk` < 1.32.0；0.3.0-rc.2/0.3.0-rc.3 lockfile 均解析到 1.31.0）。
 
-### 0.1 DSH v0.3.0-rc.3 复核结果（2026-12-17）
+### 0.1 DSH v0.3.0-rc.3 复核结果（2026-12-17 复核；2026-12-28 快照沿用）
 
 本次刷新按 [`raw/releases.json`](raw/releases.json) 复核了 **DSH v0.3.0-rc.3**（2026-12-16 发布，tag `dsh-v0.3.0-rc.3`，commit `181d6850adc0aee018af2e4d66def7f42f23e3be`）：
 
@@ -40,31 +40,31 @@
   - 仍命中已收录区间（**8/14** 条依赖公告）：MCP client 2.2.0、MCP server 2.2.0、MCP SDK 1.31.0、tar 7.5.22、fflate 0.8.2（由 `@deepseek-ai/libreoffice-kit@0.2.5` 嵌套引入；lockfile 同时解析到 fflate 0.8.3，但 0.8.2 副本仍在，命中 `GHSA-px8p-9vwx-vf98`）；
   - 未被已收录区间命中（**6/14**）：undici 6.29.1/7.30.2/8.12.4、zod 4.6.6、sharp 0.35.5；
   - Electron 44.11.5（内置 Node 24.22.3）：同时高于 `CVE-2026-115570` 的修复线（44.9.1）与 `CVE-2026-111497` 的 Node 修复线（24.22.1）。
-- **结论**：**没有发现 0.3.0-rc.3 专属的新 CVE/GHSA/OSV 公告，本次刷新未新增 advisory，插件专属 CVE 仍为 0**；MCP SDK 1.31.0 暴露的 `GHSA-22jm-h49p-29qw` 已在 2026-12-15 rc.2 复核时收录。**本复核不构成“0.3.0-rc.3 安全”的结论**；未逐 commit 审计，未检查实际 Desktop 二进制。
+- **结论**：**没有发现 0.3.0-rc.3 专属的新 CVE/GHSA/OSV 公告，该次刷新未新增 advisory，插件专属 CVE 仍为 0**；2026-12-28 快照新增 NVD `CVE-2026-155214`（host，非插件级，见 §0）；MCP SDK 1.31.0 暴露的 `GHSA-22jm-h49p-29qw` 已在 2026-12-15 rc.2 复核时收录。**本复核不构成“0.3.0-rc.3 安全”的结论**；未逐 commit 审计，未检查实际 Desktop 二进制。
 
-### 0.2 覆盖数字（2026-12-17 快照）
+### 0.2 覆盖数字（2026-12-28 快照）
 
 | 维度 | 数字 |
 |---|---|
-| 条目总数 | 36 |
+| 条目总数 | 37 |
 | `plugin`（具体第三方插件） | 0 |
 | `plugin_runtime` / `plugin_ecosystem`（插件机制级） | 1 / 1 |
 | `bundled_package`（官方 `@deepseek-ai/*` 包） | 3 |
-| `host`（DSH 宿主/运行时） | 15（13 条 NVD + `DSH-DISC-14801` + `DSH-DISC-15079`） |
+| `host`（DSH 宿主/运行时） | 16（14 条 NVD + `DSH-DISC-14801` + `DSH-DISC-15079`） |
 | `dependency`（第三方依赖） | 14 |
 | `runtime_dependency`（内嵌运行时） | 2（Node/Brotli、Electron） |
-| 严重度（critical / high / medium / low / unscored） | 3 / 14 / 13 / 2 / 4 |
-| NVD 检索到的 DSH CVE 数 / 已收录 | 14 / 14 |
+| 严重度（critical / high / medium / low / unscored） | 3 / 14 / 13 / 3 / 4 |
+| NVD 检索到的 DSH CVE 数 / 已收录 | 15 / 15 |
 | NVD 运行时 CVE（直查）/ 已收录 | 2 / 2 |
 | OSV 社区包抽样：检查数 / 有公告数 | 23 / 0 |
 | OSV 官方包抽样：检查数 / 有公告数 | 9 / 1（`GHSA-8m2g-8cgm-3vcp`） |
-| GHSA 记录拉取 / GitHub-reviewed 的 DSH 包级 GHSA | 30 / 1 |
+| GHSA 记录拉取 / GitHub-reviewed 的 DSH 包级 GHSA | 31 / 1 |
 | 本轮复核的 Discussions 线程元数据 | 19（搜索命中 4,040，抽样 50） |
-| DSH release 复核 / Desktop release tag runtime 矩阵 | 1（`dsh-v0.3.0-rc.3`）/ 38 |
-| 仓库 `SECURITY.md` / GitHub 私密漏洞报告（DSH 上游，2026-12-17 实测） | **缺失** / **未启用** |
+| DSH release 复核 / Desktop release tag runtime 矩阵 | 1（`dsh-v0.3.0-rc.3`）/ 44 |
+| 仓库 `SECURITY.md` / GitHub 私密漏洞报告（DSH 上游，2026-12-28 实测） | **缺失** / **未启用** |
 | 本 feed 仓库自身的 `SECURITY.md` / 披露纪律 | 本目录已新增 [`SECURITY.md`](SECURITY.md) / [`DISCLOSURE.md`](DISCLOSURE.md)（尚未 push；已发布 v0.1.0 tag 不含） |
 
-完整机器可读覆盖与发现口径在 `advisories.json` 的 `coverage`、`release_review`、`key_findings`、`disclosure_process`、`methodology` 字段中；可读版本见 [`reports/advisories-2026-12-17.md`](reports/advisories-2026-12-17.md)，相对 2026-12-15 快照的变更见 [`reports/changes-2026-12-17.md`](reports/changes-2026-12-17.md)。
+完整机器可读覆盖与发现口径在 `advisories.json` 的 `coverage`、`release_review`、`key_findings`、`disclosure_process`、`methodology` 字段中；可读版本见 [`reports/advisories-2026-12-28.md`](reports/advisories-2026-12-28.md)，相对 2026-12-17 快照的变更见 [`reports/changes-2026-12-28.md`](reports/changes-2026-12-28.md)。
 
 > **「未找到」不等于「不存在」**：OSV 只抽样了 23 个社区插件/生态包与 9 个官方包；GHSA 只做了 advisory-database 代码搜索与 30 条记录拉取；Discussions 只复核了 19 个线程的元数据；release 复核只覆盖 1 个 tag 与声明的 tracked 包。本 feed 是种子，不是完备数据库。
 
@@ -93,28 +93,28 @@
 
 ---
 
-## 2. 数据源与发现方法（2026-12-17）
+## 2. 数据源与发现方法（2026-12-28）
 
 | 来源 | 端点 / 定位 | 本轮实际做了什么 | 原始快照 |
 |---|---|---|---|
-| **NVD API 2.0** | `https://services.nvd.nist.gov/rest/json/cves/2.0` | 3 个关键词查询（`deepseek-harness` 7 条、`deepseek harness` 7 条、宽泛 `deepseek` 36 条并过滤出 14 条 DSH CVE）+ 直查 `CVE-2026-111497`、`CVE-2026-115570` | `raw/nvd.json` |
-| **GitHub Security Advisories** | `https://api.github.com/advisories/{ghsa_id}` + `github/advisory-database` 代码搜索 | 拉取 30 条 GHSA 记录（16 条 DSH/Node/Electron 映射 + 14 条依赖）；3 个 advisory-database 搜索查询发现 10 个唯一路径、其中 1 个 github-reviewed（`GHSA-8m2g-8cgm-3vcp`） | `raw/ghsa.json` |
+| **NVD API 2.0** | `https://services.nvd.nist.gov/rest/json/cves/2.0` | 3 个关键词查询（`deepseek-harness` 8 条、`deepseek harness` 7 条、宽泛 `deepseek` 42 条并过滤出 15 条 DSH CVE）+ 直查 `CVE-2026-111497`、`CVE-2026-115570` | `raw/nvd.json` |
+| **GitHub Security Advisories** | `https://api.github.com/advisories/{ghsa_id}` + `github/advisory-database` 代码搜索 | 拉取 31 条 GHSA 记录（17 条 DSH/Node/Electron 映射 + 14 条依赖）；3 个 advisory-database 搜索查询发现 13 个唯一路径、其中 1 个 github-reviewed（`GHSA-8m2g-8cgm-3vcp`） | `raw/ghsa.json` |
 | **OSV API** | `https://api.osv.dev/v1/query` | 12 个 pinned 版本查询（验证 DSH 暴露；含 electron 44.7.0/44.11.5、MCP SDK 1.31.0）+ 23 个社区插件/生态包与 9 个官方包的包名抽样 | `raw/osv.json`、`raw/osv-coverage.json` |
 | **DSH Discussions** | `https://api.github.com/graphql`（`deepseek-ai/deepseek-harness`） | 安全关键词搜索（返回 4,040 条 Discussions，抽样 50 条元数据）；按编号拉取 19 个安全/流程相关线程的**元数据**（标题、URL、时间、分类、作者、评论数/最后评论时间）；**不落盘正文** | `raw/discussions.json` |
-| **DSH Releases / Advisories / Lockfiles** | GitHub REST：`releases`、`security-advisories`、`tags`、`contents`/`git/blobs` | 复核 `dsh-v0.3.0-rc.3` 的 release notes、tag commit、`package.json`、`pnpm-lock.yaml`（tracked 依赖 + OSV）；复核 38 个带 Desktop 的 DSH release tag 的 Electron 版本；检查仓库 published security advisories（0 条） | `raw/releases.json` |
+| **DSH Releases / Advisories / Lockfiles** | GitHub REST：`releases`、`security-advisories`、`tags`、`contents`/`git/blobs` | 复核 `dsh-v0.3.0-rc.3` 的 release notes、tag commit、`package.json`、`pnpm-lock.yaml`（tracked 依赖 + OSV）；复核 44 个带 Desktop 的 DSH release tag 的 Electron 版本；检查仓库 published security advisories（0 条） | `raw/releases.json` |
 | **Electron release metadata** | `https://releases.electronjs.org/releases.json` | 把 Electron 44.0.0/44.7.0/44.11.5 映射到内置 Node 24.18.1/24.21.0/24.22.3，用于 `CVE-2026-111497` 与 `CVE-2026-115570` 的 runtime 验证 | `raw/releases.json` → `runtime_matrix.electron_versions` |
 | **仓库安全渠道检查** | GitHub REST：`contents/SECURITY.md`（仓库与 org `.github`）、`private-vulnerability-reporting` | 2026-12-17 实测：DSH 两个 `SECURITY.md` 均 404（absent）；private vulnerability reporting 返回 `enabled: false` | `raw/discussions.json` → `repo_state` |
 
 ### 2.1 关键发现与空白（逐条可核验）
 
-1. **NVD：** 宽泛 `deepseek` 查询共 36 条；过滤 DSH 相关后 14 条（另有 Node/Brotli `CVE-2026-111497` 与 Electron `CVE-2026-115570` 两条运行时 CVE 通过直查纳入）。14 条 DSH CVE 在 NVD 中全部为 `Deferred`（VulDB / VulnCheck 记录）；`CVE-2026-111497` 为 `Analyzed`；`CVE-2026-115570` 为 `Awaiting Analysis`（CVSS 来自 GitHub）。只有 `CVE-2026-82533` 有 package 级 GHSA 版本区间，且仅在官方包 `@deepseek-ai/dsh-client-connection` 上（`< 0.1.2-alpha.1`）。
+1. **NVD：** 宽泛 `deepseek` 查询共 42 条；过滤 DSH 相关后 15 条（另有 Node/Brotli `CVE-2026-111497` 与 Electron `CVE-2026-115570` 两条运行时 CVE 通过直查纳入）。15 条 DSH CVE 在 NVD 中全部为 `Deferred`（VulDB / VulnCheck 记录）；`CVE-2026-111497` 为 `Analyzed`；`CVE-2026-115570` 为 `Awaiting Analysis`（CVSS 来自 GitHub）。只有 `CVE-2026-82533` 有 package 级 GHSA 版本区间，且仅在官方包 `@deepseek-ai/dsh-client-connection` 上（`< 0.1.2-alpha.1`）。
 2. **GHSA：** `github/advisory-database` 中 DSH 相关记录 = 1 条 reviewed（`GHSA-8m2g-8cgm-3vcp`）+ 14 条 unreviewed（镜像 NVD，其中 `GHSA-9v8h-qqgm-4m35` 是 Node/Brotli）；另外拉取 Electron 的 `GHSA-jr5w-w6x2-84p9`（CVE-2026-115570）。未发现第三方插件的 GHSA。
 3. **OSV：** 社区包抽样 23 个，全部 0 条公告；官方包抽样 9 个，只有 `@deepseek-ai/dsh-client-connection` 返回 `GHSA-8m2g-8cgm-3vcp`。pinned 依赖的公告数与 DSH Discussions #10847/#15548 的公开报告一致（undici@8.11.2 返回 8 条，本 feed 收录 #10847 引用的 3 条；tar@7.5.24 返回 22 条，本 feed 收录 #15548 引用的 2 条；MCP SDK 1.31.0 返回 4 条，现全部收录；其余为透明抽样）。
 4. **Discussions：** 安全相关讨论很多，但绝大多数是 host/sandbox/web 安全报告、漏洞披露渠道请求或功能建议；真正属于「插件机制级」的核心是 #587（信任边界）与 #9977（动态插件 vm 沙箱）。#6004（`dsh-storage-json` 路径遍历）与 #12376（`dsh-attachment-local` 锁 sharp）属于官方 bundled 包。#14801（hardlink 沙箱逃逸）属于 host；本次新增 #15079（SIGUSR1 inspector/launch token，host）。
 5. **披露渠道：** DSH 仓库根目录与 `deepseek-ai/.github` 的 `SECURITY.md` 均不存在；GitHub private vulnerability reporting 关闭。多个公开 Discussions（#1932、#4661、#5001、#6471、#8645、#12690）请求私密上报渠道或 SECURITY.md。#14203 提出插件 `submit → review → publish → recall` 流程，并指出 recall 目前是手动的。**本目录/待提交版本**已新增 [`SECURITY.md`](SECURITY.md) 与 [`DISCLOSURE.md`](DISCLOSURE.md)（尚未 push），但不代表上游。
 6. **召回机制：** 在本次复核的公开来源与官方 CLI 文档中，**未找到插件级 yank / recall 机制**；公开研究记录 `dsh plugin yank` 搜索 0 命中、退出仅见官方 `RETIRED_BUNDLES`。因此 `yank_available` 全为 `false`，`recall_advice` 只是建议，不执行任何删除/yank。
 7. **v0.3.0-rc.3 复核：** 见 §0.1。仓库 advisories 为空、release notes 无安全修复；tag lockfile 仍命中 8/14 条已收录依赖公告；Electron 44.11.5 / Node 24.22.3 高于两项运行时 CVE 的修复线；**本次刷新无新 advisory、无新插件专属 CVE**。
-8. **Runtime 验证：** 38 个带 Desktop 的 DSH release tag 中，31 个（`0.1.5-alpha.1`–`0.2.3-alpha.1`）声明/锁定 Electron 44.0.0/44.7.0，命中 `CVE-2026-115570`，且内置 Node 24.18.1/24.21.0 命中 `CVE-2026-111497`；7 个（`0.2.3-alpha.2`–`0.3.0-rc.3`）解析到 Electron 44.11.5 / Node 24.22.3，两项均不命中。证据为 tag `package.json`/`pnpm-lock.yaml` + Electron release metadata；**未检查实际发布二进制**。
+8. **Runtime 验证：** 44 个带 Desktop 的 DSH release tag 中，31 个（`0.1.5-alpha.1`–`0.2.3-alpha.1`）声明/锁定 Electron 44.0.0/44.7.0，命中 `CVE-2026-115570`，且内置 Node 24.18.1/24.21.0 命中 `CVE-2026-111497`；13 个（`0.2.3-alpha.2`–`0.4.0-rc.1`）解析到 Electron 44.11.5 / Node 24.22.3，两项均不命中。证据为 tag `package.json`/`pnpm-lock.yaml` + Electron release metadata；**未检查实际发布二进制**。
 
 ### 2.2 筛选与收录规则
 
@@ -138,7 +138,7 @@ cve-feed/
 ├── README.md                         # 本文件：方法学、刷新/披露纪律、schema、用法
 ├── SECURITY.md                       # 本 feed 仓库自身的漏洞报告渠道与 7 天作者回应窗口
 ├── DISCLOSURE.md                     # 90 天协调披露 + 7 天作者回应窗口的编辑政策
-├── advisories.json                   # 主产物：36 条种子 + 覆盖/release_review/方法学/披露流程元数据
+├── advisories.json                   # 主产物：37 条种子 + 覆盖/release_review/方法学/披露流程元数据
 ├── query.mjs                         # CLI：list / query / check / report / stats
 ├── package.json                      # npm scripts（无第三方依赖，Node 内置模块）
 ├── .github/workflows/
@@ -158,13 +158,13 @@ cve-feed/
 ├── data/
 │   ├── sources.mjs                   # 查询清单、GHSA/Discussion 编号、release/runtime 配置、抽样包清单
 │   └── curation.mjs                  # 人工复核层：摘要、scope、范围解释、召回建议、发布复核说明
-├── raw/                              # 2026-12-17 原始证据快照（无 token；无 Discussion 正文）
-│   ├── nvd.json                      # 16 条 CVE（14 DSH + Node + Electron）
+├── raw/                              # 2026-12-28 原始证据快照（无 token；无 Discussion 正文）
+│   ├── nvd.json                      # 17 条 CVE（15 DSH + Node + Electron）
 │   ├── ghsa.json                     # 30 条 GHSA 记录 + advisory-database 发现结果
 │   ├── osv.json                      # 12 个 pinned 版本查询结果
 │   ├── osv-coverage.json             # 23 社区包 + 9 官方包抽样结果
 │   ├── discussions.json              # 19 线程元数据 + 仓库安全渠道检查
-│   ├── releases.json                 # v0.3.0-rc.3 release/advisories/lockfile + 38 tag runtime 矩阵
+│   ├── releases.json                 # v0.3.0-rc.3 release/advisories/lockfile + 44 tag runtime 矩阵
 │   └── metadata.json                 # 抓取时间、来源、认证模式（无凭据值）
 ├── schema/
 │   ├── advisory-feed.schema.json     # 本 feed 的 JSON Schema（draft 2020-12）0.1.0
@@ -229,7 +229,7 @@ node query.mjs check @deepseek-ai/dsh@0.2.1-rc.2
 node query.mjs check zod@4.4.3
 node query.mjs check zod@4.6.6
 node query.mjs check node@24.21.0
-node query.mjs report --out reports/advisories-2026-12-17.md
+node query.mjs report --out reports/advisories-2026-12-28.md
 node query.mjs stats
 
 # 5) 测试
@@ -309,7 +309,7 @@ node scripts/build.mjs --check && npm test
 |---|---|
 | `schema_version` | `"0.1.0"` |
 | `feed_id` / `feed_version` / `title` | feed 标识与标题 |
-| `snapshot_date` / `generated_at` | 快照日期（UTC，`2026-12-17`）/ 抓取时间戳（来自 `raw/metadata.json`，非构建时钟） |
+| `snapshot_date` / `generated_at` | 快照日期（UTC，`2026-12-28`）/ 抓取时间戳（来自 `raw/metadata.json`，非构建时钟） |
 | `license` | 数据 CC-BY-4.0；构建/查询代码 MIT |
 | `disclaimer` | 非安全认证、不写「安全」结论、不写未修复 exploit、召回仅建议 |
 | `scope_note` | 解释「无插件专属 CVE，相邻非插件级条目已标注；release_review 记录发布复核」 |
@@ -320,7 +320,7 @@ node scripts/build.mjs --check && npm test
 | `methodology` | scope 分类、`plugin_level` 定义、`discovered_date` 语义、核验级别、release review/runtime/lockfile 验证说明、无 exploit/无安全结论/召回语义、复现方式 |
 | `limitations` | 13 条限制（含 runtime 推断、lockfile 范围、#15079 单报告、未穷举讨论等） |
 | `sources_used` | 5 个来源（NVD/GHSA/OSV/Discussions/Releases）的端点、访问时间、说明 |
-| `advisories` | 36 条 advisory 数组（排序：scope 优先 → 发现日期倒序 → id） |
+| `advisories` | 37 条 advisory 数组（排序：scope 优先 → 发现日期倒序 → id） |
 
 ### 5.2 每条 advisory 的字段（任务要求逐项对应）
 
@@ -359,7 +359,7 @@ node scripts/build.mjs --check && npm test
 
 | 值 | 含义 | 本快照例子 |
 |---|---|---|
-| `authoritative-nvd` | 有公开 NVD CVE 记录；`verification_notes` 记录 NVD 状态（`Deferred`/`Analyzed`/`Awaiting Analysis`）与 CVSS 来源；同时列出镜像 GHSA | 14 条 DSH CVE + `CVE-2026-111497` + `CVE-2026-115570` |
+| `authoritative-nvd` | 有公开 NVD CVE 记录；`verification_notes` 记录 NVD 状态（`Deferred`/`Analyzed`/`Awaiting Analysis`）与 CVSS 来源；同时列出镜像 GHSA | 15 条 DSH CVE + `CVE-2026-111497` + `CVE-2026-115570` |
 | `authoritative-ghsa` | 有公开 GHSA / OSV 记录；范围、修复版本、严重度取自 GitHub Advisory API / OSV | 14 条依赖公告；`GHSA-8m2g-8cgm-3vcp` 为 github-reviewed |
 | `community-reproduced` | DSH Discussions 公开报告，报告人（或评论者）给出复现/验证细节；除非 `verification_notes` 说明，否则未独立确认 | #587（有独立复现评论 + 0.2.2-rc.1 复测）、#9977、#14801、#12376、#15079 |
 | `community-source-reviewed` | 公开报告 + 至少一条独立源码级复核评论；无权威公告 | #6004（评论者对 master 5dda764 逐行复核） |
@@ -410,7 +410,7 @@ node scripts/build.mjs --check && npm test
 
 - **当前现实约束（2026-12-17 实测）：** `deepseek-ai/deepseek-harness` 无 `SECURITY.md`、GitHub private vulnerability reporting 关闭；公开 Discussions 是已观察到的上报渠道。本 feed 对「新增未修复问题」尚无可用上游私密渠道，因此在建立私密入口前，**不鼓励公开贴出未修复 exploit 细节**；本 feed 的公开条目只汇总已公开来源。
 - **本 feed 仓库自身的渠道：** 本目录/待提交版本已新增 [`SECURITY.md`](SECURITY.md) 与 [`DISCLOSURE.md`](DISCLOSURE.md)（尚未 push），为 feed 脚本/数据/工作流问题提供 7 天作者回应窗口与 90 天协调披露纪律；该渠道**不**代表上游 DSH。
-- **对已公开来源的处理：** 如果一个问题已经在 NVD/GHSA/Discussions 公开（如本快照的 36 条），本 feed 视为「已进入公开域」，仅做汇总与去 exploit 化摘要，不重新计时 90 天，也不复制 PoC。
+- **对已公开来源的处理：** 如果一个问题已经在 NVD/GHSA/Discussions 公开（如本快照的 37 条），本 feed 视为「已进入公开域」，仅做汇总与去 exploit 化摘要，不重新计时 90 天，也不复制 PoC。
 - **时间线记录：** 每条条目的 `discovered_date`、`verification_notes`、`disclosure_notes`、`vendor_response` 组成可审计时间线；`disclosure_process.policy` 在 `advisories.json` 中机器可读。
 
 ### 7.3 召回 / 替代（recall / replacement）
@@ -433,8 +433,8 @@ node scripts/build.mjs --check && npm test
 ## 8. 本快照的覆盖边界与限制
 
 - **公开来源限定**：0-day、私报、未索引 issue 不在其中；未访问非公开数据。
-- **快照时效**：2026-12-17；NVD 新 CVE、GHSA 新 review、OSV 新公告、Discussions 新帖、DSH 新 release 都会使结论变化。`build.mjs` 会对新增 DSH CVE、未 triage 的 release advisory 报错，需人工复核。
-- **NVD 状态**：14 条 DSH CVE 全部为 `Deferred`（VulDB/VulnCheck CNA/次级源），NVD 未独立分析；`CVE-2026-111497` 为 `Analyzed`；`CVE-2026-115570` 为 `Awaiting Analysis`（CVSS 来自 GitHub）；部分条目无 fixed 版本；部分描述称「已联系厂商但无回应」；CVSS 主要来自 CNA/次级源，可能被争议。
+- **快照时效**：2026-12-28；NVD 新 CVE、GHSA 新 review、OSV 新公告、Discussions 新帖、DSH 新 release 都会使结论变化。`build.mjs` 会对新增 DSH CVE、未 triage 的 release advisory 报错，需人工复核。
+- **NVD 状态**：15 条 DSH CVE 全部为 `Deferred`（VulDB/VulnCheck CNA/次级源），NVD 未独立分析；`CVE-2026-111497` 为 `Analyzed`；`CVE-2026-115570` 为 `Awaiting Analysis`（CVSS 来自 GitHub）；部分条目无 fixed 版本；部分描述称「已联系厂商但无回应」；CVSS 主要来自 CNA/次级源，可能被争议。
 - **设计限制 vs 漏洞**：`CVE-2026-101102`（code-mode worker）与 `DSH-DISC-9977`（动态插件 vm）在来源中被描述为「已声明非安全边界/设计限制」，本 feed 保留这一限定，不夸大。
 - **社区报告**：#587、#9977、#6004、#12376、#14801、#15079 没有 CVE/GHSA/OSV；有些只有单一报告人或自评 CVSS；验证级别已在字段中区分，不当作权威结论。#15079 无评论、无独立确认，且未测试完整审批绕过。
 - **依赖暴露**：pinned 版本与 DSH 版本映射来自公开 Discussions（#10847、#15548、#12376）、OSV 查询与 v0.3.0-rc.3 tag lockfile；**未**由本 feed 独立验证在 DSH 运行路径中的可利用性/可达性；`check` 的依赖暴露只覆盖报告中点名或 release-tag 验证的精确 DSH 版本，不是依赖树审计。
@@ -444,7 +444,7 @@ node scripts/build.mjs --check && npm test
 - **OSV/GHSA 抽样**：社区 23 个 + 官方 9 个包名查询；未覆盖全部 DSH 生态，未逐一检查每个版本的完整依赖树；「0 条公告」不是安全证明。
 - **GHSA 发现**：`github/advisory-database` 代码搜索 3 个查询（10 个唯一路径，1 个 reviewed）；搜索可能受索引/限流影响。
 - **Discussions**：只保存元数据；安全相关搜索命中 4,040 条，抽样 50 条，人工只复核 19 个线程；未穷举全部安全讨论。其他安全相关线程（如 #8678、#9680/#9678、#13810）仍列为待 triage backlog。
-- **测试与快照耦合**：测试断言本快照的关键数字/版本（36 条、0 插件 CVE、14 条依赖、8 条 0.3.0-rc.3 暴露等）；快照日期与报告文件名已尽量动态化，但新增/变化条目仍需按新快照人工复核并更新 curation、README 与这些断言，而不是机械改数。
+- **测试与快照耦合**：测试断言本快照的关键数字/版本（37 条、0 插件 CVE、15 条 DSH CVE、14 条依赖、8 条 0.3.0-rc.3 暴露等）；快照日期与报告文件名已尽量动态化，但新增/变化条目仍需按新快照人工复核并更新 curation、README 与这些断言，而不是机械改数。
 
 ---
 
@@ -480,19 +480,19 @@ node scripts/build.mjs --check && npm test
 
 | 任务要求 | 本实现 | 证据 |
 |---|---|---|
-| 数据源：NVD（deepseek harness/DSH） | 3 个 NVD 查询 + 直查 `CVE-2026-111497`、`CVE-2026-115570`；收录 14 条 DSH CVE + 2 条 runtime CVE | `raw/nvd.json`、`advisories.json`、`tests/raw-consistency.test.mjs` |
-| 数据源：GitHub Security Advisories（token 经 `00-live/_key.mjs` / CI 只读 token，不回显） | 30 条 GHSA（16 条 DSH/Node/Electron + 14 条依赖）；1 条 github-reviewed；token 运行时读取 | `raw/ghsa.json`、`scripts/fetch.mjs`、`tests/fetch-safety.test.mjs` |
+| 数据源：NVD（deepseek harness/DSH） | 3 个 NVD 查询 + 直查 `CVE-2026-111497`、`CVE-2026-115570`；收录 15 条 DSH CVE + 2 条 runtime CVE | `raw/nvd.json`、`advisories.json`、`tests/raw-consistency.test.mjs` |
+| 数据源：GitHub Security Advisories（token 经 `00-live/_key.mjs` / CI 只读 token，不回显） | 31 条 GHSA（17 条 DSH/Node/Electron + 14 条依赖）；1 条 github-reviewed；token 运行时读取 | `raw/ghsa.json`、`scripts/fetch.mjs`、`tests/fetch-safety.test.mjs` |
 | 数据源：DSH Discussions 安全相关 | 4,040 条搜索命中；19 个线程元数据；6 条 Discussion-derived 条目 + 6 条披露渠道证据 + #14203 recall 流程 | `raw/discussions.json`、`advisories.json` |
 | 数据源：npm/OSV（如相关） | 12 个 pinned 查询 + 23 社区/9 官方包抽样；14 条依赖公告 | `raw/osv.json`、`raw/osv-coverage.json` |
-| 数据源：DSH Releases/Advisories + runtime | v0.3.0-rc.3 release notes/advisories/lockfile 复核；38 个 Desktop tag 的 Electron/Node 矩阵；2 条 runtime CVE | `raw/releases.json`、`advisories.json` `release_review`、`tests/release-review.test.mjs` |
+| 数据源：DSH Releases/Advisories + runtime | v0.3.0-rc.3 release notes/advisories/lockfile 复核；44 个 Desktop tag 的 Electron/Node 矩阵；2 条 runtime CVE | `raw/releases.json`、`advisories.json` `release_review`、`tests/release-review.test.mjs` |
 | 只收有公开来源/可核验的条目 | 每条 ≥1 公开 URL；测试逐 URL 回查 raw/规范来源；无来源不写 | `tests/raw-consistency.test.mjs`、`lib/validate.mjs` |
 | `advisories.json` schema（要求字段） | id / package+plugin / 受影响 / 修复 / 严重度+CVSS / 来源 / 发现日期 / 核验 / 披露 / 召回+替代 全部具备；见 §5.2；JSON Schema 文件 | `advisories.json`、`schema/advisory-feed.schema.json` |
-| 至少 5–10 条真实种子；不足时收 NVD 并明确非插件级 | 36 条真实条目；**0 条插件专属 CVE**；NVD 14 条 host CVE + 2 条 runtime、bundled/dependency 全部 `plugin_level: false`；2 条插件机制级报告明确标注 | `advisories.json` `coverage`/`key_findings`；`tests/schema.test.mjs` |
-| `query.mjs` CLI（按名字/版本查询 + Markdown 报告） | `list`/`query`/`check`/`report`/`stats`；版本 SemVer 匹配（含预发布）；`report --out` 生成 Markdown | `query.mjs`、`lib/feed.mjs`、`reports/advisories-2026-12-17.md`、`tests/query.test.mjs` |
+| 至少 5–10 条真实种子；不足时收 NVD 并明确非插件级 | 37 条真实条目；**0 条插件专属 CVE**；NVD 15 条 DSH CVE + 2 条 runtime、bundled/dependency 全部 `plugin_level: false`；2 条插件机制级报告明确标注 | `advisories.json` `coverage`/`key_findings`；`tests/schema.test.mjs` |
+| `query.mjs` CLI（按名字/版本查询 + Markdown 报告） | `list`/`query`/`check`/`report`/`stats`；版本 SemVer 匹配（含预发布）；`report --out` 生成 Markdown | `query.mjs`、`lib/feed.mjs`、`reports/advisories-2026-12-28.md`、`tests/query.test.mjs` |
 | `README.md`（方法学、90 天披露、作者回应窗口、不写未修复 exploit、不写「安全」结论） | 见 §7（90 天 + 7 天窗口 + 不写 exploit + 不写安全结论 + 召回）；§6、§8；另见 [`SECURITY.md`](SECURITY.md)、[`DISCLOSURE.md`](DISCLOSURE.md) | 本文件、`advisories.json` `disclosure_process`、`tests/docs.test.mjs` |
 | 真实数据带 fetch 脚本，可复跑；不编造 CVE/链接 | `scripts/fetch.mjs`（NVD/GHSA/OSV/Discussions/Releases/runtime）+ `scripts/build.mjs` 确定性构建；`--dry-run`；来源逐条回查 | `raw/`、`scripts/`、`tests/build-repro.test.mjs`、`tests/raw-consistency.test.mjs` |
 | 只读定时/手动刷新 workflow | `.github/workflows/refresh.yml`：weekly + dispatch、`contents: read` + `discussions: read`、只读 `GITHUB_TOKEN`、无 secrets、不写仓库；fetch/build/report/diff/tests/artifact/gate | `tests/docs.test.mjs`、`.github/workflows/refresh.yml` |
-| 月度/变更 diff 或 `--since` 摘要 | `scripts/diff.mjs`：新/变化/移除条目 + metadata 变化 + `--since` + `--json` + `--fail-on-new/changes`；已生成 `reports/changes-2026-12-17.md` | `scripts/diff.mjs`、`tests/diff.test.mjs`、`reports/changes-2026-12-17.md` |
+| 月度/变更 diff 或 `--since` 摘要 | `scripts/diff.mjs`：新/变化/移除条目 + metadata 变化 + `--since` + `--json` + `--fail-on-new/changes`；已生成 `reports/changes-2026-12-28.md` | `scripts/diff.mjs`、`tests/diff.test.mjs`、`reports/changes-2026-12-17.md` |
 | 0.3.0-rc.3 复核；发现真实新条目则加入，否则写清 0 插件 CVE | v0.3.0-rc.3 无新 advisory、无新插件 CVE（本次新增 0 条；18 条因 rc.2→rc.3 复核说明/来源更新而变化）；插件专属 CVE 仍为 0 | `release_review`、`tests/release-review.test.mjs`、`reports/changes-2026-12-17.md` |
 | SECURITY.md / DISCLOSURE.md + 作者回应窗口；不伪造漏洞 | 新增 [`SECURITY.md`](SECURITY.md)、[`DISCLOSURE.md`](DISCLOSURE.md)；7 天作者回应窗口 + 90 天协调披露；不伪造/不写 exploit/不写安全结论 | `SECURITY.md`、`DISCLOSURE.md`、`tests/docs.test.mjs` |
 | 不发布/push；不改宿主/真实 `.dsh`；临时目录用 mktemp；token 不落盘不回显 | 仅在本目录写入；未 push/发布；临时目录用 `mkdtemp`；token 不落盘不回显；未改 DSH checkout / `~/.dsh` | `tests/fetch-safety.test.mjs`；本任务操作记录 |
@@ -512,7 +512,7 @@ node scripts/build.mjs --check && npm test
 
 - 数据：CC-BY-4.0（保留对 NVD、GitHub Security Advisories、OSV、DSH Discussions、DSH Releases 及其作者/维护者的署名；各来源本身仍受其各自条款约束）。
 - 构建/查询代码：MIT。
-- 引用建议：`dsh-advisory-feed v0.1-seed (snapshot 2026-12-17)`，并同时引用具体条目的公开来源 URL；不要将本 feed 表述为官方公告或安全认证。
+- 引用建议：`dsh-advisory-feed v0.1-seed (snapshot 2026-12-28)`，并同时引用具体条目的公开来源 URL；不要将本 feed 表述为官方公告或安全认证。
 
 ---
 

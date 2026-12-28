@@ -3,23 +3,23 @@
   "feed_id": "dsh-advisory-feed",
   "feed_version": "v0.1-seed",
   "title": "DSH Plugin-Level CVE / Advisory / Recall Feed (v0.1 seed)",
-  "snapshot_date": "2026-12-17",
-  "generated_at": "2026-12-17T04:46:16.288Z",
+  "snapshot_date": "2026-12-28",
+  "generated_at": "2026-12-28T17:04:17.786Z",
   "license": "Data: CC-BY-4.0; build/query code: MIT",
   "disclaimer": "Public-source seed feed for DSH plugins and adjacent DSH components. It is not a security certification and makes no safe/secure conclusion: absence of an entry is not evidence that a package or version is safe. Summaries omit PoC code and unfixed exploit steps. Severity/CVSS are reproduced from public sources (NVD, GHSA, OSV, or reporter self-assessment as noted); community reports are not independently confirmed unless stated. Recall advice is advisory only; this feed performs no yanks or removals.",
   "scope_note": "This seed feed is focused on DSH plugin-level CVE/advisory/recall data. No public plugin-specific CVE/GHSA/OSV advisory was found, so adjacent non-plugin-level entries are included and clearly marked (plugin_level: false, scope fields). Release review and runtime verification are recorded in release_review. See coverage and key_findings.",
   "coverage": {
-    "total_advisories": 36,
+    "total_advisories": 37,
     "by_scope": {
       "plugin_runtime": 1,
       "plugin_ecosystem": 1,
       "bundled_package": 3,
-      "host": 15,
+      "host": 16,
       "dependency": 14,
       "runtime_dependency": 2
     },
     "by_kind": {
-      "cve": 14,
+      "cve": 15,
       "dependency-advisory": 14,
       "runtime-advisory": 2,
       "community-report": 4,
@@ -30,14 +30,14 @@
       "critical": 3,
       "high": 14,
       "medium": 13,
-      "low": 2,
+      "low": 3,
       "unscored": 4
     },
     "plugin_level_entries": 2,
     "plugin_specific_entries": 0,
     "plugin_mechanism_entries": 2,
-    "nvd_dsh_cves_observed": 14,
-    "nvd_dsh_cves_in_feed": 14,
+    "nvd_dsh_cves_observed": 15,
+    "nvd_dsh_cves_in_feed": 15,
     "nvd_runtime_cves_in_feed": 2,
     "dependency_advisories": 14,
     "discussion_reports": 6,
@@ -69,21 +69,21 @@
         },
         {
           "query": "\"deepseek-harness\" repo:github/advisory-database",
-          "total_count": 10,
-          "paths": 10
+          "total_count": 11,
+          "paths": 11
         },
         {
           "query": "\"dsh-\" repo:github/advisory-database",
-          "total_count": 4,
-          "paths": 4
+          "total_count": 7,
+          "paths": 7
         }
       ],
-      "unique_paths": 10,
+      "unique_paths": 13,
       "reviewed_paths": 1
     },
     "discussion_search": {
       "query": "repo:deepseek-ai/deepseek-harness security OR vulnerability OR CVE OR 漏洞 OR 安全",
-      "discussion_count": 4040,
+      "discussion_count": 4283,
       "sampled": 50
     },
     "release_review": {
@@ -96,17 +96,17 @@
       "new_advisories_for_reviewed_releases": 0,
       "lockfile_exposed_dependency_advisories": 8,
       "lockfile_not_matched_dependency_advisories": 6,
-      "runtime_desktop_tags_checked": 38,
+      "runtime_desktop_tags_checked": 44,
       "runtime_entries_verified": 2
     },
     "raw_snapshot": {
-      "fetched_at": "2026-12-17T04:46:16.288Z",
-      "snapshot_date": "2026-12-17",
+      "fetched_at": "2026-12-28T17:04:17.786Z",
+      "snapshot_date": "2026-12-28",
       "nvd_queries": [
         {
           "name": "deepseek-harness",
-          "total_results": 7,
-          "matched_dsh": 7
+          "total_results": 8,
+          "matched_dsh": 8
         },
         {
           "name": "deepseek harness",
@@ -115,30 +115,30 @@
         },
         {
           "name": "deepseek",
-          "total_results": 36,
-          "matched_dsh": 14
+          "total_results": 42,
+          "matched_dsh": 15
         }
       ],
-      "ghsa_records": 30,
+      "ghsa_records": 31,
       "osv_pinned_queries": 12,
       "discussion_threads": 19,
       "release_reviews": 1,
-      "runtime_desktop_tags": 38
+      "runtime_desktop_tags": 44
     }
   },
   "key_findings": [
-    "No public plugin-specific CVE, GHSA, or OSV advisory was found for any third-party DSH plugin in the 23-package community sample as of 2026-12-17. The feed therefore marks every entry with an explicit scope; none is a third-party plugin CVE.",
-    "14 NVD CVEs match DeepSeek Harness (host/bundled-level, none third-party-plugin-specific). One of them, CVE-2026-82533, is also backed by the GitHub-reviewed package advisory GHSA-8m2g-8cgm-3vcp for official package @deepseek-ai/dsh-client-connection. Two additional NVD runtime CVEs are tracked: CVE-2026-111497 (embedded Node/Brotli) and CVE-2026-115570 (embedded Electron eMudhra certificates).",
+    "No public plugin-specific CVE, GHSA, or OSV advisory was found for any third-party DSH plugin in the 23-package community sample as of 2026-12-28. The feed therefore marks every entry with an explicit scope; none is a third-party plugin CVE.",
+    "15 NVD CVEs match DeepSeek Harness (host/bundled-level, none third-party-plugin-specific). One of them, CVE-2026-82533, is also backed by the GitHub-reviewed package advisory GHSA-8m2g-8cgm-3vcp for official package @deepseek-ai/dsh-client-connection. Two additional NVD runtime CVEs are tracked: CVE-2026-111497 (embedded Node/Brotli) and CVE-2026-115570 (embedded Electron eMudhra certificates).",
     "2 plugin-level entries are public DSH Discussions reports about the plugin mechanism (DSH-DISC-587 trust boundary; DSH-DISC-9977 dynamic-plugin node:vm escape). Neither has a CVE or a stated fixed version as of the snapshot.",
     "14 dependency advisories were seeded from OSV/GHSA for packages DSH pinned or declared in DSH Discussions #10847, #15548 and #12376, alongside 2 NVD runtime advisories (Node/Brotli; Electron eMudhra certificates).",
     "OSV returned 0 advisories for 23 community DSH plugin/ecosystem packages sampled; 1 of 9 official @deepseek-ai/dsh-* packages sampled had an advisory (GHSA-8m2g-8cgm-3vcp, which maps to CVE-2026-82533). This sample is not exhaustive.",
     "DSH v0.3.0-rc.3 (released 2026-12-16) was reviewed: the repository security-advisories list is empty and the release notes name no CVE/GHSA/vulnerability fix. The tag lockfile still resolves affected versions for 8 of 14 seeded dependency advisories (MCP client 2.2.0, MCP server 2.2.0, MCP SDK 1.31.0, tar 7.5.22, fflate 0.8.2 via libreoffice-kit 0.2.5; the lockfile also resolves fflate 0.8.3, but the nested 0.8.2 copy keeps GHSA-px8p-9vwx-vf98 exposed) and resolves Electron 44.11.5 (fixed for CVE-2026-115570; bundles Node 24.22.3, fixed for CVE-2026-111497); 6 seeded dependency advisories are not matched by the resolved versions. No advisory was added in this refresh. No new plugin-specific CVE was found.",
-    "Runtime verification across 38 DSH Desktop release tags: 31 tags (0.1.5-alpha.1 through 0.2.3-alpha.1) declare/lock Electron 44.0.0/44.7.0 and are affected by CVE-2026-115570; they embed Node 24.18.1/24.21.0, inside the CVE-2026-111497 affected range. 7 tags (0.2.3-alpha.2 onward, including 0.3.0-rc.3) resolve Electron 44.11.5 and Node 24.22.3 (fixed for both). Derived from release-tag package.json/pnpm-lock.yaml and Electron release metadata; shipped binaries were not inspected.",
-    "As observed on 2026-12-17, deepseek-ai/deepseek-harness has no SECURITY.md (repository root and org .github) and GitHub private vulnerability reporting is disabled; multiple public Discussions request a private channel (#1932, #4661, #5001, #6471, #8645, #12690).",
+    "Runtime verification across 44 DSH Desktop release tags: 31 tags (0.1.5-alpha.1 through 0.2.3-alpha.1) declare/lock Electron 44.0.0/44.7.0 and are affected by CVE-2026-115570; they embed Node 24.18.1/24.21.0, inside the CVE-2026-111497 affected range. 13 tags (0.2.3-alpha.2 onward, including 0.3.0-rc.3) resolve Electron 44.11.5 and Node 24.22.3 (fixed for both). Derived from release-tag package.json/pnpm-lock.yaml and Electron release metadata; shipped binaries were not inspected.",
+    "As observed on 2026-12-28, deepseek-ai/deepseek-harness has no SECURITY.md (repository root and org .github) and GitHub private vulnerability reporting is disabled; multiple public Discussions request a private channel (#1932, #4661, #5001, #6471, #8645, #12690).",
     "No documented plugin-level yank/recall mechanism was found; every entry has yank_available: false and recall_advice is advisory-only. DSH-DISC-14203 proposes a submit → review → publish → recall flow, and notes recall is manual today."
   ],
   "release_review": {
-    "reviewed_at": "2026-12-17T04:46:16.288Z",
+    "reviewed_at": "2026-12-28T17:04:17.786Z",
     "policy": "Reviews DSH release notes, published repository security advisories, release-tag lockfiles and runtime pins. It does not conclude that a release is safe; absence of an advisory is not evidence of security.",
     "reviewed_releases": [
       {
@@ -592,7 +592,13 @@
               "0.3.0-alpha.1",
               "0.3.0-rc.1",
               "0.3.0-rc.2",
-              "0.3.0-rc.3"
+              "0.3.0-rc.3",
+              "0.3.0-rc.4",
+              "0.3.0-rc.5",
+              "0.4.0-alpha.1",
+              "0.4.0-alpha.2",
+              "0.4.0-alpha.3",
+              "0.4.0-rc.1"
             ]
           },
           "CVE-2026-111497": {
@@ -637,7 +643,13 @@
               "0.3.0-alpha.1",
               "0.3.0-rc.1",
               "0.3.0-rc.2",
-              "0.3.0-rc.3"
+              "0.3.0-rc.3",
+              "0.3.0-rc.4",
+              "0.3.0-rc.5",
+              "0.4.0-alpha.1",
+              "0.4.0-alpha.2",
+              "0.4.0-alpha.3",
+              "0.4.0-rc.1"
             ]
           }
         },
@@ -652,7 +664,7 @@
       }
     ],
     "runtime_matrix": {
-      "desktop_tags_checked": 38,
+      "desktop_tags_checked": 44,
       "electron_releases_url": "https://releases.electronjs.org/releases.json",
       "electron_versions": {
         "44.11.5": {
@@ -1018,6 +1030,60 @@
           "electron_source": "lockfile",
           "lockfile_url": "https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.3.0-rc.3/pnpm-lock.yaml",
           "node_version": "24.22.3"
+        },
+        {
+          "tag": "dsh-v0.3.0-rc.4",
+          "dsh_version": "0.3.0-rc.4",
+          "release_url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.3.0-rc.4",
+          "electron_specifier": "^44.11.5",
+          "electron_version": "44.11.5",
+          "electron_source": "package.json specifier",
+          "node_version": "24.22.3"
+        },
+        {
+          "tag": "dsh-v0.3.0-rc.5",
+          "dsh_version": "0.3.0-rc.5",
+          "release_url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.3.0-rc.5",
+          "electron_specifier": "^44.11.5",
+          "electron_version": "44.11.5",
+          "electron_source": "package.json specifier",
+          "node_version": "24.22.3"
+        },
+        {
+          "tag": "dsh-v0.4.0-alpha.1",
+          "dsh_version": "0.4.0-alpha.1",
+          "release_url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.4.0-alpha.1",
+          "electron_specifier": "^44.11.5",
+          "electron_version": "44.11.5",
+          "electron_source": "package.json specifier",
+          "node_version": "24.22.3"
+        },
+        {
+          "tag": "dsh-v0.4.0-alpha.2",
+          "dsh_version": "0.4.0-alpha.2",
+          "release_url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.4.0-alpha.2",
+          "electron_specifier": "^44.11.5",
+          "electron_version": "44.11.5",
+          "electron_source": "package.json specifier",
+          "node_version": "24.22.3"
+        },
+        {
+          "tag": "dsh-v0.4.0-alpha.3",
+          "dsh_version": "0.4.0-alpha.3",
+          "release_url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.4.0-alpha.3",
+          "electron_specifier": "^44.11.5",
+          "electron_version": "44.11.5",
+          "electron_source": "package.json specifier",
+          "node_version": "24.22.3"
+        },
+        {
+          "tag": "dsh-v0.4.0-rc.1",
+          "dsh_version": "0.4.0-rc.1",
+          "release_url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.4.0-rc.1",
+          "electron_specifier": "^44.11.5",
+          "electron_version": "44.11.5",
+          "electron_source": "package.json specifier",
+          "node_version": "24.22.3"
         }
       ],
       "errors": [],
@@ -1034,7 +1100,7 @@
       "notes": "The feed policy is 90-day coordinated disclosure with a 7-day author-response window before any public write-up; unfixed exploit details are not published; the feed never concludes that a version is safe. This policy is the feed’s own editorial policy, not an official DSH policy."
     },
     "observed_repo_state": {
-      "checked_at": "2026-12-17T04:46:16.288Z",
+      "checked_at": "2026-12-28T17:04:17.786Z",
       "security_md_root": "absent",
       "security_md_org_github": "absent",
       "private_vulnerability_reporting_enabled": false,
@@ -1130,17 +1196,17 @@
         "url": "https://github.com/deepseek-ai/deepseek-harness/discussions/14203",
         "created_at": "2026-11-24T00:40:01Z",
         "category": "Ideas",
-        "comments_total": 3,
-        "last_comment_at": "2026-12-06T12:21:41Z"
+        "comments_total": 5,
+        "last_comment_at": "2026-12-25T12:21:07Z"
       }
     ],
     "seed_disclosure_summary": {
-      "public_cve_entries": 16,
+      "public_cve_entries": 17,
       "public_ghsa_entries": 14,
       "public_discussion_no_advisory": 4,
       "public_design_or_supply_chain": 2,
       "entries_with_fixed_version": 18,
-      "entries_without_fixed_version": 18
+      "entries_without_fixed_version": 19
     }
   },
   "methodology": {
@@ -1174,7 +1240,7 @@
   },
   "limitations": [
     "Public sources only. Zero-days, private reports, and unindexed issues are not represented.",
-    "The snapshot is dated 2026-12-17 and will go stale; re-run fetch + build and triage new findings.",
+    "The snapshot is dated 2026-12-28 and will go stale; re-run fetch + build and triage new findings.",
     "All 14 DSH NVD entries are status \"Deferred\" (VulDB/VulnCheck records); CVE-2026-111497 is \"Analyzed\" and CVE-2026-115570 is \"Awaiting Analysis\" (CVSS from GitHub). NVD has not independently analyzed the DSH entries, and several do not state a fixed version.",
     "Some NVD records describe declared design limitations (e.g. code-mode worker; dynamic-plugin vm sandbox) and severity may be disputed.",
     "Community reports from DSH Discussions are not independently confirmed unless verification_notes state otherwise; they have no CVE/GHSA and may be single-reporter.",
@@ -1195,7 +1261,7 @@
       "queries": [
         {
           "name": "deepseek-harness",
-          "total_results": 7
+          "total_results": 8
         },
         {
           "name": "deepseek harness",
@@ -1203,15 +1269,15 @@
         },
         {
           "name": "deepseek",
-          "total_results": 36
+          "total_results": 42
         }
       ],
       "direct_cves": [
         "CVE-2026-111497",
         "CVE-2026-115570"
       ],
-      "cve_count": 16,
-      "accessed_at": "2026-12-17T04:46:16.288Z",
+      "cve_count": 17,
+      "accessed_at": "2026-12-28T17:04:17.786Z",
       "notes": "NVD keyword queries plus direct CVE lookup; NVD raw records are stored unmodified."
     },
     {
@@ -1219,7 +1285,7 @@
       "name": "GitHub Security Advisories REST API + github/advisory-database code search",
       "endpoint": "https://api.github.com/advisories/{ghsa_id}",
       "advisory_db": "github/advisory-database",
-      "ghsa_count": 30,
+      "ghsa_count": 31,
       "discovery_queries": [
         {
           "query": "\"@deepseek-ai\" repo:github/advisory-database",
@@ -1228,16 +1294,16 @@
         },
         {
           "query": "\"deepseek-harness\" repo:github/advisory-database",
-          "total_count": 10,
+          "total_count": 11,
           "error": null
         },
         {
           "query": "\"dsh-\" repo:github/advisory-database",
-          "total_count": 4,
+          "total_count": 7,
           "error": null
         }
       ],
-      "accessed_at": "2026-12-17T04:46:16.288Z",
+      "accessed_at": "2026-12-28T17:04:17.786Z",
       "notes": "GHSA REST records for curated IDs; github/advisory-database code search helps discover/review DSH records."
     },
     {
@@ -1247,7 +1313,7 @@
       "pinned_query_count": 12,
       "community_packages_checked": 23,
       "official_packages_checked": 9,
-      "accessed_at": "2026-12-17T04:46:16.288Z",
+      "accessed_at": "2026-12-28T17:04:17.786Z",
       "notes": "Pinned dependency queries verify DSH exposure; package-name queries sample plugin coverage."
     },
     {
@@ -1257,9 +1323,9 @@
       "repo": "deepseek-ai/deepseek-harness",
       "thread_count": 19,
       "search_query": "repo:deepseek-ai/deepseek-harness security OR vulnerability OR CVE OR 漏洞 OR 安全",
-      "search_discussion_count": 4040,
+      "search_discussion_count": 4283,
       "bodies_persisted": false,
-      "accessed_at": "2026-12-17T04:46:16.288Z",
+      "accessed_at": "2026-12-28T17:04:17.786Z",
       "notes": "Discussion metadata and search counts; full bodies intentionally not persisted."
     },
     {
@@ -1272,7 +1338,7 @@
       ],
       "repo_security_advisories_count": 0,
       "repo_security_advisories_status": 200,
-      "runtime_desktop_tags": 38,
+      "runtime_desktop_tags": 44,
       "runtime_lockfile_tags": [
         "dsh-v0.2.2-rc.5",
         "dsh-v0.2.3-alpha.1",
@@ -1291,7 +1357,7 @@
       ],
       "electron_releases_url": "https://releases.electronjs.org/releases.json",
       "errors": [],
-      "accessed_at": "2026-12-17T04:46:16.288Z",
+      "accessed_at": "2026-12-28T17:04:17.786Z",
       "notes": "DSH release notes, published repository security advisories, release-tag package.json/pnpm-lock.yaml and Electron release metadata; used for release_review and runtime verification."
     }
   ],
@@ -1608,6 +1674,76 @@
         "nvd": "CVE-2026-82533",
         "ghsa": [
           "GHSA-8m2g-8cgm-3vcp"
+        ],
+        "discussions": []
+      }
+    },
+    {
+      "id": "CVE-2026-155214",
+      "aliases": [
+        "GHSA-2cr2-mhc2-cvqc"
+      ],
+      "kind": "cve",
+      "scope": "host",
+      "plugin_level": false,
+      "target_plugin": null,
+      "title": "DSH sandbox-local profile link following (up to 0.3.0-rc.3)",
+      "summary": "NVD/VulDB report a link-following issue (CWE-59) in the local sandbox profile handling (packages/sandbox/sandbox-local/src/profiles.ts) in DeepSeek Harness up to 0.3.0-rc.3. The attack must be carried out locally; NVD states the exploit is publicly available and might be used. No fixed release is named in the public record.",
+      "package": {
+        "name": "@deepseek-ai/dsh",
+        "ecosystem": "npm",
+        "component": "packages/sandbox/sandbox-local/src/profiles.ts"
+      },
+      "affected_versions": "<= 0.3.0-rc.3 (NVD: up to 0.3.0-rc.3; OSV lists 0.3.0-rc.1/rc.2/rc.3)",
+      "affected_ranges": [
+        {
+          "introduced": "0.0.0",
+          "last_affected": "0.3.0-rc.3"
+        }
+      ],
+      "version_matching": "semver",
+      "fixed_version": null,
+      "fixed_versions": [],
+      "severity": "low",
+      "cvss": {
+        "version": "3.1",
+        "score": 3.3,
+        "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:N",
+        "source": "cna@vuldb.com (secondary)",
+        "v4": {
+          "score": 1.9,
+          "vector": "CVSS:4.0/AV:L/AC:L/AT:N/PR:L/UI:N/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N/E:P/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X"
+        }
+      },
+      "cwe": [
+        "CWE-59"
+      ],
+      "sources": [
+        {
+          "type": "nvd",
+          "label": "NVD — CVE-2026-155214",
+          "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155214"
+        },
+        {
+          "type": "ghsa",
+          "label": "GitHub Advisory — GHSA-2cr2-mhc2-cvqc",
+          "url": "https://github.com/advisories/GHSA-2cr2-mhc2-cvqc"
+        }
+      ],
+      "discovered_date": "2026-12-18",
+      "verification_status": "authoritative-nvd",
+      "verification_notes": "NVD record published 2026-12-18 (status: Deferred); GHSA-2cr2-mhc2-cvqc mirrors the record (unreviewed). Primary CVSS is v3.1 (3.3, low, VulDB secondary); NVD v4.0 (1.9, low) is also recorded. OSV lists Git ranges covering 0.3.0-rc.1 through 0.3.0-rc.3 and cites a public proof of concept.",
+      "disclosure_status": "public-cve",
+      "disclosure_notes": "Public CVE via VulDB and NVD; GHSA-2cr2-mhc2-cvqc is an unreviewed mirror. The record references a public proof-of-concept repository; this feed intentionally does not link or reproduce it.",
+      "vendor_response": "unknown",
+      "recall_advice": "No fixed version is stated. Upgrade to a release newer than 0.3.0-rc.3 only after confirming an upstream fix; do not rely on the local sandbox profile boundary for untrusted local code. Advisory-only: no plugin-level yank.",
+      "replacement": null,
+      "yank_available": false,
+      "notes": "Non-plugin-level (host sandbox-local profile handling).",
+      "provenance": {
+        "nvd": "CVE-2026-155214",
+        "ghsa": [
+          "GHSA-2cr2-mhc2-cvqc"
         ],
         "discussions": []
       }
@@ -4305,7 +4441,13 @@
           "0.3.0-alpha.1",
           "0.3.0-rc.1",
           "0.3.0-rc.2",
-          "0.3.0-rc.3"
+          "0.3.0-rc.3",
+          "0.3.0-rc.4",
+          "0.3.0-rc.5",
+          "0.4.0-alpha.1",
+          "0.4.0-alpha.2",
+          "0.4.0-alpha.3",
+          "0.4.0-rc.1"
         ]
       },
       "notes": "Non-plugin-level runtime dependency. Electron 44.7.0 bundles Node 24.21.0 and Electron 44.11.5 bundles Node 24.22.3; the DSH upgrade therefore also moves the embedded Node runtime above the CVE-2026-111497 fix line (24.22.1). NVD has not independently analyzed the record (status Awaiting Analysis); CVSS is from GitHub. DSH release-tag evidence is in raw/releases.json.",
@@ -4467,7 +4609,13 @@
           "0.3.0-alpha.1",
           "0.3.0-rc.1",
           "0.3.0-rc.2",
-          "0.3.0-rc.3"
+          "0.3.0-rc.3",
+          "0.3.0-rc.4",
+          "0.3.0-rc.5",
+          "0.4.0-alpha.1",
+          "0.4.0-alpha.2",
+          "0.4.0-alpha.3",
+          "0.4.0-rc.1"
         ]
       },
       "notes": "Non-plugin-level runtime dependency. NVD record also lists non-Node Brotli CPEs; this entry only maps the Node.js runtime range relevant to DSH. The 0.3.0-rc.3 embedded Node version is verified indirectly via its Electron 44.11.5 pin and public Electron release metadata (Node 24.22.3); shipped binaries were not inspected. See raw/releases.json runtime matrix.",

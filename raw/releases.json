@@ -1,8 +1,56 @@
 {
-  "fetched_at": "2026-12-17T04:46:16.288Z",
+  "fetched_at": "2026-12-28T17:04:17.786Z",
   "source": "GitHub Releases API + repository security advisories + release-tag package.json/pnpm-lock.yaml + Electron release metadata",
   "repo": "deepseek-ai/deepseek-harness",
   "releases": [
+    {
+      "tag_name": "dsh-v0.4.0-rc.1",
+      "name": "v0.4.0-rc.1",
+      "html_url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.4.0-rc.1",
+      "published_at": "2026-12-26T16:14:27Z",
+      "prerelease": true,
+      "draft": false
+    },
+    {
+      "tag_name": "dsh-v0.4.0-alpha.3",
+      "name": "v0.4.0-alpha.3",
+      "html_url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.4.0-alpha.3",
+      "published_at": "2026-12-26T16:13:57Z",
+      "prerelease": true,
+      "draft": false
+    },
+    {
+      "tag_name": "dsh-v0.4.0-alpha.2",
+      "name": "v0.4.0-alpha.2",
+      "html_url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.4.0-alpha.2",
+      "published_at": "2026-12-26T07:14:45Z",
+      "prerelease": true,
+      "draft": false
+    },
+    {
+      "tag_name": "dsh-v0.4.0-alpha.1",
+      "name": "v0.4.0-alpha.1",
+      "html_url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.4.0-alpha.1",
+      "published_at": "2026-12-23T13:50:08Z",
+      "prerelease": true,
+      "draft": false
+    },
+    {
+      "tag_name": "dsh-v0.3.0-rc.5",
+      "name": "v0.3.0-rc.5",
+      "html_url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.3.0-rc.5",
+      "published_at": "2026-12-23T08:32:45Z",
+      "prerelease": true,
+      "draft": false
+    },
+    {
+      "tag_name": "dsh-v0.3.0-rc.4",
+      "name": "v0.3.0-rc.4",
+      "html_url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.3.0-rc.4",
+      "published_at": "2026-12-17T11:51:53Z",
+      "prerelease": true,
+      "draft": false
+    },
     {
       "tag_name": "dsh-v0.3.0-rc.3",
       "name": "v0.3.0-rc.3",
@@ -32,54 +80,6 @@
       "name": "v0.3.0-alpha.1",
       "html_url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.3.0-alpha.1",
       "published_at": "2026-12-11T13:42:33Z",
-      "prerelease": true,
-      "draft": false
-    },
-    {
-      "tag_name": "dsh-v0.2.3-alpha.4",
-      "name": "v0.2.3-alpha.4",
-      "html_url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.2.3-alpha.4",
-      "published_at": "2026-12-05T14:16:33Z",
-      "prerelease": true,
-      "draft": false
-    },
-    {
-      "tag_name": "dsh-v0.2.3-alpha.3",
-      "name": "v0.2.3-alpha.3",
-      "html_url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.2.3-alpha.3",
-      "published_at": "2026-11-28T12:36:49Z",
-      "prerelease": true,
-      "draft": false
-    },
-    {
-      "tag_name": "dsh-v0.2.3-alpha.2",
-      "name": "v0.2.3-alpha.2",
-      "html_url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.2.3-alpha.2",
-      "published_at": "2026-11-22T11:00:39Z",
-      "prerelease": true,
-      "draft": false
-    },
-    {
-      "tag_name": "dsh-v0.2.3-alpha.1",
-      "name": "v0.2.3-alpha.1",
-      "html_url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.2.3-alpha.1",
-      "published_at": "2026-11-22T03:19:36Z",
-      "prerelease": true,
-      "draft": false
-    },
-    {
-      "tag_name": "dsh-v0.2.2-rc.5",
-      "name": "v0.2.2-rc.5",
-      "html_url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.2.2-rc.5",
-      "published_at": "2026-11-18T12:51:39Z",
-      "prerelease": true,
-      "draft": false
-    },
-    {
-      "tag_name": "dsh-v0.2.2-rc.4",
-      "name": "v0.2.2-rc.4",
-      "html_url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.2.2-rc.4",
-      "published_at": "2026-11-17T17:53:41Z",
       "prerelease": true,
       "draft": false
     }
@@ -725,6 +725,78 @@
         ],
         "electron_source": "lockfile",
         "lockfile_url": "https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.3.0-rc.3/pnpm-lock.yaml",
+        "electron_version": "44.11.5",
+        "node_version": "24.22.3"
+      },
+      {
+        "tag": "dsh-v0.3.0-rc.4",
+        "dsh_version": "0.3.0-rc.4",
+        "release_url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.3.0-rc.4",
+        "electron_specifier": "^44.11.5",
+        "electron_versions": [
+          "44.11.5"
+        ],
+        "electron_source": "package.json specifier",
+        "electron_version": "44.11.5",
+        "node_version": "24.22.3"
+      },
+      {
+        "tag": "dsh-v0.3.0-rc.5",
+        "dsh_version": "0.3.0-rc.5",
+        "release_url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.3.0-rc.5",
+        "electron_specifier": "^44.11.5",
+        "electron_versions": [
+          "44.11.5"
+        ],
+        "electron_source": "package.json specifier",
+        "electron_version": "44.11.5",
+        "node_version": "24.22.3"
+      },
+      {
+        "tag": "dsh-v0.4.0-alpha.1",
+        "dsh_version": "0.4.0-alpha.1",
+        "release_url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.4.0-alpha.1",
+        "electron_specifier": "^44.11.5",
+        "electron_versions": [
+          "44.11.5"
+        ],
+        "electron_source": "package.json specifier",
+        "electron_version": "44.11.5",
+        "node_version": "24.22.3"
+      },
+      {
+        "tag": "dsh-v0.4.0-alpha.2",
+        "dsh_version": "0.4.0-alpha.2",
+        "release_url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.4.0-alpha.2",
+        "electron_specifier": "^44.11.5",
+        "electron_versions": [
+          "44.11.5"
+        ],
+        "electron_source": "package.json specifier",
+        "electron_version": "44.11.5",
+        "node_version": "24.22.3"
+      },
+      {
+        "tag": "dsh-v0.4.0-alpha.3",
+        "dsh_version": "0.4.0-alpha.3",
+        "release_url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.4.0-alpha.3",
+        "electron_specifier": "^44.11.5",
+        "electron_versions": [
+          "44.11.5"
+        ],
+        "electron_source": "package.json specifier",
+        "electron_version": "44.11.5",
+        "node_version": "24.22.3"
+      },
+      {
+        "tag": "dsh-v0.4.0-rc.1",
+        "dsh_version": "0.4.0-rc.1",
+        "release_url": "https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.4.0-rc.1",
+        "electron_specifier": "^44.11.5",
+        "electron_versions": [
+          "44.11.5"
+        ],
+        "electron_source": "package.json specifier",
         "electron_version": "44.11.5",
         "node_version": "24.22.3"
       }

@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-17T04:46:16.288Z",
+  "fetched_at": "2026-12-28T17:04:17.786Z",
   "source": "GitHub Security Advisories REST API + github/advisory-database code search",
   "api_base": "https://api.github.com/advisories",
   "advisories": {
@@ -366,6 +366,34 @@
         "https://github.com/advisories/GHSA-pcwh-62r9-5qxh"
       ],
       "html_url": "https://github.com/advisories/GHSA-pcwh-62r9-5qxh"
+    },
+    "GHSA-2cr2-mhc2-cvqc": {
+      "ghsa_id": "GHSA-2cr2-mhc2-cvqc",
+      "cve_id": "CVE-2026-155214",
+      "summary": "A vulnerability was identified in deepseek-ai deepseek-harness up to 0.3.0-rc.3. This affects an ...",
+      "description": "A vulnerability was identified in deepseek-ai deepseek-harness up to 0.3.0-rc.3. This affects an unknown part of the file packages/sandbox/sandbox-local/src/profiles.ts. Such manipulation leads to link following. The attack must be carried out locally. The exploit is publicly available and might be used.",
+      "severity": "low",
+      "cvss": {
+        "vector_string": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:N",
+        "score": 3.3
+      },
+      "cwe_ids": [],
+      "published_at": "2026-12-18T09:31:12Z",
+      "updated_at": "2026-12-18T09:31:14Z",
+      "withdrawn_at": null,
+      "vulnerabilities": [],
+      "references": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-155214",
+        "https://github.com/deepseek-ai/deepseek-harness",
+        "https://github.com/deepseek-ai/deepseek-harness/discussions/14801",
+        "https://github.com/rockmelodies/dsh-hardlink-poc",
+        "https://vuldb.com/cve/CVE-2026-155214",
+        "https://vuldb.com/submit/1134796",
+        "https://vuldb.com/vuln/460749",
+        "https://vuldb.com/vuln/460749/cti",
+        "https://github.com/advisories/GHSA-2cr2-mhc2-cvqc"
+      ],
+      "html_url": "https://github.com/advisories/GHSA-2cr2-mhc2-cvqc"
     },
     "GHSA-9v8h-qqgm-4m35": {
       "ghsa_id": "GHSA-9v8h-qqgm-4m35",
@@ -1105,13 +1133,14 @@
       },
       {
         "query": "\"deepseek-harness\" repo:github/advisory-database",
-        "total_count": 10,
+        "total_count": 11,
         "paths": [
           "advisories/unreviewed/2026/10/GHSA-wc99-rg5g-w3c8/GHSA-wc99-rg5g-w3c8.json",
           "advisories/unreviewed/2026/12/GHSA-57f4-hq9x-xg3f/GHSA-57f4-hq9x-xg3f.json",
           "advisories/unreviewed/2026/12/GHSA-pcwh-62r9-5qxh/GHSA-pcwh-62r9-5qxh.json",
           "advisories/unreviewed/2026/09/GHSA-23q9-h232-4q79/GHSA-23q9-h232-4q79.json",
           "advisories/unreviewed/2026/09/GHSA-rh7q-h525-wx9f/GHSA-rh7q-h525-wx9f.json",
+          "advisories/unreviewed/2026/12/GHSA-2cr2-mhc2-cvqc/GHSA-2cr2-mhc2-cvqc.json",
           "advisories/unreviewed/2026/10/GHSA-5mvr-2xwh-9v9q/GHSA-5mvr-2xwh-9v9q.json",
           "advisories/unreviewed/2026/11/GHSA-h3m7-c9pq-7995/GHSA-h3m7-c9pq-7995.json",
           "advisories/unreviewed/2026/09/GHSA-vcc3-4jvw-qx89/GHSA-vcc3-4jvw-qx89.json",
@@ -1121,10 +1150,13 @@
       },
       {
         "query": "\"dsh-\" repo:github/advisory-database",
-        "total_count": 4,
+        "total_count": 7,
         "paths": [
           "advisories/unreviewed/2026/10/GHSA-wc99-rg5g-w3c8/GHSA-wc99-rg5g-w3c8.json",
           "advisories/unreviewed/2026/12/GHSA-57f4-hq9x-xg3f/GHSA-57f4-hq9x-xg3f.json",
+          "advisories/unreviewed/2026/12/GHSA-629m-6mwx-hh77/GHSA-629m-6mwx-hh77.json",
+          "advisories/unreviewed/2026/12/GHSA-47h8-6w98-rxx6/GHSA-47h8-6w98-rxx6.json",
+          "advisories/unreviewed/2026/12/GHSA-2cr2-mhc2-cvqc/GHSA-2cr2-mhc2-cvqc.json",
           "advisories/unreviewed/2026/11/GHSA-h3m7-c9pq-7995/GHSA-h3m7-c9pq-7995.json",
           "advisories/github-reviewed/2026/09/GHSA-8m2g-8cgm-3vcp/GHSA-8m2g-8cgm-3vcp.json"
         ]
@@ -1149,6 +1181,9 @@
       "advisories/unreviewed/2026/09/GHSA-rh7q-h525-wx9f/GHSA-rh7q-h525-wx9f.json": {
         "reviewed": false
       },
+      "advisories/unreviewed/2026/12/GHSA-2cr2-mhc2-cvqc/GHSA-2cr2-mhc2-cvqc.json": {
+        "reviewed": false
+      },
       "advisories/unreviewed/2026/10/GHSA-5mvr-2xwh-9v9q/GHSA-5mvr-2xwh-9v9q.json": {
         "reviewed": false
       },
@@ -1160,6 +1195,12 @@
       },
       "advisories/unreviewed/2026/09/GHSA-m9ww-cpfc-8cf2/GHSA-m9ww-cpfc-8cf2.json": {
         "reviewed": false
+      },
+      "advisories/unreviewed/2026/12/GHSA-629m-6mwx-hh77/GHSA-629m-6mwx-hh77.json": {
+        "reviewed": false
+      },
+      "advisories/unreviewed/2026/12/GHSA-47h8-6w98-rxx6/GHSA-47h8-6w98-rxx6.json": {
+        "reviewed": false
       }
     },
     "reviewed": {
@@ -1169,10 +1210,13 @@
       "GHSA-pcwh-62r9-5qxh": false,
       "GHSA-23q9-h232-4q79": false,
       "GHSA-rh7q-h525-wx9f": false,
+      "GHSA-2cr2-mhc2-cvqc": false,
       "GHSA-5mvr-2xwh-9v9q": false,
       "GHSA-h3m7-c9pq-7995": false,
       "GHSA-vcc3-4jvw-qx89": false,
-      "GHSA-m9ww-cpfc-8cf2": false
+      "GHSA-m9ww-cpfc-8cf2": false,
+      "GHSA-629m-6mwx-hh77": false,
+      "GHSA-47h8-6w98-rxx6": false
     }
   }
 }

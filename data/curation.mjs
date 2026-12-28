@@ -16,7 +16,7 @@
 //   - "unscored" means the public source did not assign a severity/CVSS.
 
 // ---------------------------------------------------------------------------
-// NVD CVE entries: all 14 DSH-related CVEs found in NVD, plus the embedded
+// NVD CVE entries: all 15 DSH-related CVEs found in NVD, plus the embedded
 // Node.js/Brotli CVE linked to DSH Desktop 0.2.1-rc.2.
 // ---------------------------------------------------------------------------
 export const NVD_CURATION = {
@@ -553,6 +553,32 @@ export const NVD_CURATION = {
     },
     notes:
       'Non-plugin-level runtime dependency. Electron 44.7.0 bundles Node 24.21.0 and Electron 44.11.5 bundles Node 24.22.3; the DSH upgrade therefore also moves the embedded Node runtime above the CVE-2026-111497 fix line (24.22.1). NVD has not independently analyzed the record (status Awaiting Analysis); CVSS is from GitHub. DSH release-tag evidence is in raw/releases.json.',
+  },
+
+  'CVE-2026-155214': {
+    title: 'DSH sandbox-local profile link following (up to 0.3.0-rc.3)',
+    summary:
+      'NVD/VulDB report a link-following issue (CWE-59) in the local sandbox profile handling (packages/sandbox/sandbox-local/src/profiles.ts) in DeepSeek Harness up to 0.3.0-rc.3. The attack must be carried out locally; NVD states the exploit is publicly available and might be used. No fixed release is named in the public record.',
+    scope: 'host',
+    package: {
+      name: '@deepseek-ai/dsh',
+      ecosystem: 'npm',
+      component: 'packages/sandbox/sandbox-local/src/profiles.ts',
+    },
+    affected_versions: '<= 0.3.0-rc.3 (NVD: up to 0.3.0-rc.3; OSV lists 0.3.0-rc.1/rc.2/rc.3)',
+    affected_ranges: [{ introduced: '0.0.0', last_affected: '0.3.0-rc.3' }],
+    fixed_version: null,
+    verification_status: 'authoritative-nvd',
+    verification_notes:
+      'NVD record published 2026-12-18 (status: Deferred); GHSA-2cr2-mhc2-cvqc mirrors the record (unreviewed). Primary CVSS is v3.1 (3.3, low, VulDB secondary); NVD v4.0 (1.9, low) is also recorded. OSV lists Git ranges covering 0.3.0-rc.1 through 0.3.0-rc.3 and cites a public proof of concept.',
+    disclosure_status: 'public-cve',
+    disclosure_notes:
+      'Public CVE via VulDB and NVD; GHSA-2cr2-mhc2-cvqc is an unreviewed mirror. The record references a public proof-of-concept repository; this feed intentionally does not link or reproduce it.',
+    vendor_response: 'unknown',
+    recall_advice:
+      'No fixed version is stated. Upgrade to a release newer than 0.3.0-rc.3 only after confirming an upstream fix; do not rely on the local sandbox profile boundary for untrusted local code. Advisory-only: no plugin-level yank.',
+    replacement: null,
+    notes: 'Non-plugin-level (host sandbox-local profile handling).',
   },
 }
 

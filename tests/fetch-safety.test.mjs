@@ -52,7 +52,7 @@ test('fetch --dry-run is offline, prints no secrets, and does not modify raw sna
   assert.match(r.stdout, /NVD keyword queries: deepseek-harness, deepseek harness, deepseek/)
   assert.match(r.stdout, /NVD direct CVEs: CVE-2026-111497, CVE-2026-115570/)
   assert.match(r.stdout, /OSV pinned queries: 12/)
-  assert.match(r.stdout, /GHSA IDs: 30/)
+  assert.match(r.stdout, /GHSA IDs: 31/)
   assert.match(r.stdout, /DSH release reviews: dsh-v0\.3\.0-rc\.3/)
   assert.match(r.stdout, /DSH runtime lockfile tags: dsh-v0\.2\.2-rc\.5/)
   assert.match(r.stdout, /no network, no credentials loaded/)

@@ -23,21 +23,21 @@ test('feed metadata and snapshot counts are internally consistent', () => {
 
   const c = feed.coverage
   assert.equal(c.total_advisories, feed.advisories.length)
-  assert.equal(c.total_advisories, 36)
+  assert.equal(c.total_advisories, 37)
   assert.deepEqual(c.by_scope, {
     plugin_runtime: 1,
     plugin_ecosystem: 1,
     bundled_package: 3,
-    host: 15,
+    host: 16,
     dependency: 14,
     runtime_dependency: 2,
   })
-  assert.deepEqual(c.by_severity, { critical: 3, high: 14, medium: 13, low: 2, unscored: 4 })
+  assert.deepEqual(c.by_severity, { critical: 3, high: 14, medium: 13, low: 3, unscored: 4 })
   assert.equal(c.plugin_level_entries, 2)
   assert.equal(c.plugin_mechanism_entries, 2)
   assert.equal(c.plugin_specific_entries, 0)
-  assert.equal(c.nvd_dsh_cves_observed, 14)
-  assert.equal(c.nvd_dsh_cves_in_feed, 14)
+  assert.equal(c.nvd_dsh_cves_observed, 15)
+  assert.equal(c.nvd_dsh_cves_in_feed, 15)
   assert.equal(c.nvd_runtime_cves_in_feed, 2)
   assert.equal(c.dependency_advisories, 14)
   assert.equal(c.discussion_reports, 6)
@@ -51,10 +51,10 @@ test('feed metadata and snapshot counts are internally consistent', () => {
   assert.equal(c.release_review.new_plugin_specific_cves, 0)
   assert.equal(c.release_review.lockfile_exposed_dependency_advisories, 8)
   assert.equal(c.release_review.lockfile_not_matched_dependency_advisories, 6)
-  assert.equal(c.release_review.runtime_desktop_tags_checked, 38)
+  assert.equal(c.release_review.runtime_desktop_tags_checked, 44)
 })
 
-test('snapshot contains all 14 DSH NVD CVEs and the embedded Node/Electron runtime CVEs', () => {
+test('snapshot contains all 15 DSH NVD CVEs and the embedded Node/Electron runtime CVEs', () => {
   const dshCves = [
     'CVE-2026-82533',
     'CVE-2026-82033',
@@ -70,6 +70,7 @@ test('snapshot contains all 14 DSH NVD CVEs and the embedded Node/Electron runti
     'CVE-2026-116368',
     'CVE-2026-142226',
     'CVE-2026-150619',
+    'CVE-2026-155214',
   ]
   for (const id of [...dshCves, 'CVE-2026-111497', 'CVE-2026-115570']) {
     const a = feed.advisories.find((x) => x.id === id)
@@ -97,7 +98,7 @@ test('snapshot contains all 14 DSH NVD CVEs and the embedded Node/Electron runti
   assert.equal(electron.dsh_exposure.verified_versions[0], '0.1.5-alpha.1')
   assert.equal(electron.dsh_exposure.verified_versions.at(-1), '0.2.3-alpha.1')
   assert.equal(electron.dsh_exposure.verified_fixed_versions[0], '0.2.3-alpha.2')
-  assert.equal(electron.dsh_exposure.verified_fixed_versions.at(-1), '0.3.0-rc.3')
+  assert.equal(electron.dsh_exposure.verified_fixed_versions.at(-1), '0.4.0-rc.1')
   assert.ok(runtime.dsh_exposure.verified_fixed_versions.includes('0.3.0-rc.3'))
 })
 

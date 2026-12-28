@@ -19,10 +19,10 @@ test('list supports filters and JSON output', () => {
   assert.equal(all.status, 0)
   const parsed = JSON.parse(all.stdout)
   assert.equal(parsed.count, feed.advisories.length)
-  assert.equal(parsed.advisories.length, 36)
+  assert.equal(parsed.advisories.length, 37)
 
   const host = JSON.parse(runNode('query.mjs', ['list', '--scope', 'host', '--json']).stdout)
-  assert.equal(host.advisories.length, 15)
+  assert.equal(host.advisories.length, 16)
   assert.equal(host.advisories.every((a) => a.scope === 'host'), true)
 
   const plugin = JSON.parse(runNode('query.mjs', ['list', '--plugin-level', '--json']).stdout)
@@ -101,6 +101,7 @@ test('DSH version checks combine host ranges, commit/design undecidables and rep
     'CVE-2026-116368',
     'CVE-2026-142226',
     'CVE-2026-150619',
+    'CVE-2026-155214',
     'CVE-2026-82033',
     'CVE-2026-82533',
   ])
@@ -114,7 +115,8 @@ test('DSH version checks combine host ranges, commit/design undecidables and rep
   assert.ok(ids(b.groups.affected).includes('CVE-2026-82033')) // fixed in alpha.2
 
   const c = check('@deepseek-ai/dsh@0.3.0-rc.1')
-  assert.equal(c.groups.affected.length, 0)
+  assert.equal(c.groups.affected.length, 1)
+  assert.deepEqual(ids(c.groups.affected), ['CVE-2026-155214'])
   assert.equal(c.groups.notMatched.length, 13)
   assert.deepEqual(ids(c.groups.undecidable), ['CVE-2026-95182', 'CVE-2026-95183', 'DSH-DISC-15079', 'DSH-DISC-587', 'DSH-DISC-9977'])
   assert.deepEqual(
@@ -123,7 +125,7 @@ test('DSH version checks combine host ranges, commit/design undecidables and rep
   )
 
   const d = check('@deepseek-ai/dsh@0.2.1-rc.2')
-  assert.deepEqual(ids(d.groups.affected), ['CVE-2026-142226', 'CVE-2026-150619', 'DSH-DISC-14801'])
+  assert.deepEqual(ids(d.groups.affected), ['CVE-2026-142226', 'CVE-2026-150619', 'CVE-2026-155214', 'DSH-DISC-14801'])
   assert.deepEqual(
     d.dependencyExposures.map((x) => x.id).sort(),
     [
@@ -139,7 +141,8 @@ test('DSH version checks combine host ranges, commit/design undecidables and rep
   )
 
   const e = check('@deepseek-ai/dsh@0.3.0-rc.3')
-  assert.equal(e.groups.affected.length, 0)
+  assert.equal(e.groups.affected.length, 1)
+  assert.deepEqual(ids(e.groups.affected), ['CVE-2026-155214'])
   assert.equal(e.groups.notMatched.length, 13)
   assert.equal(e.dependencyExposures.length, 8)
   assert.deepEqual(
@@ -198,12 +201,12 @@ test('text output includes disclaimer and undecidable explanations', () => {
   const r = runNode('query.mjs', ['check', '@deepseek-ai/dsh@0.3.0-rc.1'])
   assert.equal(r.status, 0)
   assert.match(r.stdout, /not a security certification/i)
-  assert.match(r.stdout, /Version-matched advisories \(AFFECTED\): 0/)
+  assert.match(r.stdout, /Version-matched advisories \(AFFECTED\): 1/)
   assert.match(r.stdout, /Cannot be decided from version alone/)
   assert.match(r.stdout, /commit-only range in public source/)
   assert.match(r.stdout, /not evidence that a package or version is safe/)
   assert.match(r.stdout, /Dependency\/runtime advisories reported or release-verified for exactly DSH 0\.3\.0-rc\.1: 5/)
-  assert.doesNotMatch(r.stdout, /\[AFFECTED\]/)
+  assert.match(r.stdout, /\[AFFECTED\] CVE-2026-155214/)
 })
 
 test('unknown packages and --fail-on-affected exit codes behave as documented', () => {
@@ -242,7 +245,7 @@ test('stats, report and --feed alternate path work', () => {
   const stats = runNode('query.mjs', ['stats'])
   assert.equal(stats.status, 0)
   const s = JSON.parse(stats.stdout)
-  assert.equal(s.coverage.total_advisories, 36)
+  assert.equal(s.coverage.total_advisories, 37)
   assert.equal(s.coverage.plugin_specific_entries, 0)
   assert.ok(s.key_findings.length >= 9)
 

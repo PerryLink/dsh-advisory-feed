@@ -77,8 +77,10 @@ test('README local links and referenced files exist', () => {
     'reports/advisories-2026-12-14.md',
     'reports/advisories-2026-12-15.md',
     'reports/advisories-2026-12-17.md',
+    'reports/advisories-2026-12-28.md',
     'reports/changes-2026-12-15.md',
     'reports/changes-2026-12-17.md',
+    'reports/changes-2026-12-28.md',
     'SECURITY.md',
     'DISCLOSURE.md',
     'scripts/diff.mjs',
@@ -107,8 +109,10 @@ test('deliverable has no hard-coded workspace absolute paths or real-user paths'
     'DISCLOSURE.md',
     'reports/advisories-2026-12-15.md',
     'reports/advisories-2026-12-17.md',
+    'reports/advisories-2026-12-28.md',
     'reports/changes-2026-12-15.md',
     'reports/changes-2026-12-17.md',
+    'reports/changes-2026-12-28.md',
   ]
   for (const f of files) {
     const text = readFileSync(join(ROOT, f), 'utf8')

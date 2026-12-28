@@ -1,9 +1,9 @@
 {
-  "fetched_at": "2026-12-17T04:46:16.288Z",
-  "fetched_date": "2026-12-17",
+  "fetched_at": "2026-12-28T17:04:17.786Z",
+  "fetched_date": "2026-12-28",
   "feed_version": "0.1.0",
   "tool": "cve-feed/scripts/fetch.mjs",
-  "node_version": "v24.22.3",
+  "node_version": "v24.24.0",
   "sources": [
     {
       "id": "nvd",
@@ -12,7 +12,7 @@
       "queries": [
         {
           "name": "deepseek-harness",
-          "total_results": 7
+          "total_results": 8
         },
         {
           "name": "deepseek harness",
@@ -20,21 +20,21 @@
         },
         {
           "name": "deepseek",
-          "total_results": 36
+          "total_results": 42
         }
       ],
       "direct_cves": [
         "CVE-2026-111497",
         "CVE-2026-115570"
       ],
-      "cve_count": 16
+      "cve_count": 17
     },
     {
       "id": "ghsa",
       "name": "GitHub Security Advisories REST API + github/advisory-database code search",
       "endpoint": "https://api.github.com/advisories/{ghsa_id}",
       "advisory_db": "github/advisory-database",
-      "ghsa_count": 30,
+      "ghsa_count": 31,
       "discovery_queries": [
         {
           "query": "\"@deepseek-ai\" repo:github/advisory-database",
@@ -43,12 +43,12 @@
         },
         {
           "query": "\"deepseek-harness\" repo:github/advisory-database",
-          "total_count": 10,
+          "total_count": 11,
           "error": null
         },
         {
           "query": "\"dsh-\" repo:github/advisory-database",
-          "total_count": 4,
+          "total_count": 7,
           "error": null
         }
       ]
@@ -68,7 +68,7 @@
       "repo": "deepseek-ai/deepseek-harness",
       "thread_count": 19,
       "search_query": "repo:deepseek-ai/deepseek-harness security OR vulnerability OR CVE OR 漏洞 OR 安全",
-      "search_discussion_count": 4040,
+      "search_discussion_count": 4283,
       "bodies_persisted": false
     },
     {
@@ -81,7 +81,7 @@
       ],
       "repo_security_advisories_count": 0,
       "repo_security_advisories_status": 200,
-      "runtime_desktop_tags": 38,
+      "runtime_desktop_tags": 44,
       "runtime_lockfile_tags": [
         "dsh-v0.2.2-rc.5",
         "dsh-v0.2.3-alpha.1",

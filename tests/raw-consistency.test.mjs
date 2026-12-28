@@ -27,18 +27,18 @@ const nvdPrimary = (cve) => {
 
 test('raw NVD snapshot covers all DSH CVEs and the feed reproduces raw facts', () => {
   const qByName = Object.fromEntries(raw.nvd.queries.map((q) => [q.name, q]))
-  assert.equal(qByName['deepseek-harness'].total_results, 7)
-  assert.equal(qByName['deepseek-harness'].matched_dsh_ids.length, 7)
+  assert.equal(qByName['deepseek-harness'].total_results, 8)
+  assert.equal(qByName['deepseek-harness'].matched_dsh_ids.length, 8)
   assert.equal(qByName['deepseek harness'].total_results, 7)
-  assert.equal(qByName['deepseek'].total_results, 36)
-  assert.equal(qByName['deepseek'].matched_dsh_ids.length, 14)
+  assert.equal(qByName['deepseek'].total_results, 42)
+  assert.equal(qByName['deepseek'].matched_dsh_ids.length, 15)
 
   const dshIds = [...new Set(raw.nvd.queries.flatMap((q) => q.matched_dsh_ids))].sort()
-  assert.equal(dshIds.length, 14)
+  assert.equal(dshIds.length, 15)
   assert.equal(raw.nvd.cves['CVE-2026-111497'].id, 'CVE-2026-111497')
   assert.equal(raw.nvd.cves['CVE-2026-115570'].id, 'CVE-2026-115570')
   assert.deepEqual(raw.nvd.direct.map((d) => d.id).sort(), ['CVE-2026-111497', 'CVE-2026-115570'])
-  assert.equal(Object.keys(raw.nvd.cves).length, 16)
+  assert.equal(Object.keys(raw.nvd.cves).length, 17)
 
   const nvdEntries = feed.advisories.filter((a) => a.provenance?.nvd)
   assert.deepEqual(nvdEntries.map((a) => a.id).sort(), Object.keys(raw.nvd.cves).sort())
@@ -64,9 +64,9 @@ test('raw NVD snapshot covers all DSH CVEs and the feed reproduces raw facts', (
     }
   }
 
-  // The 14 DSH CVEs are distinct from the runtime CVE.
+  // The 15 DSH CVEs are distinct from the runtime CVE.
   const feedDsh = nvdEntries.filter((a) => dshIds.includes(a.id))
-  assert.equal(feedDsh.length, 14)
+  assert.equal(feedDsh.length, 15)
   assert.equal(feedDsh.every((a) => a.plugin_level === false), true)
   const feedRuntime = nvdEntries.filter((a) => raw.nvd.direct.some((d) => d.id === a.id))
   assert.equal(feedRuntime.length, 2)
@@ -151,7 +151,7 @@ test('OSV discovery snapshot matches coverage in the feed', () => {
   assert.equal(feed.coverage.osv_plugin_coverage.official_packages_checked, 9)
   assert.equal(feed.coverage.osv_plugin_coverage.official_packages_with_advisories, 1)
   assert.equal(feed.coverage.raw_snapshot.osv_pinned_queries, 12)
-  assert.equal(feed.coverage.raw_snapshot.ghsa_records, 30)
+  assert.equal(feed.coverage.raw_snapshot.ghsa_records, 31)
   assert.equal(raw.ghsa.discovery.reviewed['GHSA-8m2g-8cgm-3vcp'], true)
   assert.equal(raw.metadata.sources.find((s) => s.id === 'ghsa').discovery_queries.every((q) => q.error === null), true)
 })
@@ -238,7 +238,7 @@ test('feed snapshot metadata matches raw metadata', () => {
   assert.equal(feed.coverage.raw_snapshot.discussion_threads, 19)
   assert.equal(feed.coverage.raw_snapshot.nvd_queries.length, 3)
   assert.equal(feed.coverage.raw_snapshot.release_reviews, 1)
-  assert.equal(feed.coverage.raw_snapshot.runtime_desktop_tags, 38)
+  assert.equal(feed.coverage.raw_snapshot.runtime_desktop_tags, 44)
   assert.equal(feed.coverage.discussion_search.discussion_count, raw.discussions.discovery.discussion_count)
   const ghsaDiscovery = raw.ghsa.discovery.queries
   assert.equal(feed.coverage.ghsa_advisory_database_discovery.unique_paths, Object.keys(raw.ghsa.discovery.paths).length)

@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-17T04:46:16.288Z",
+  "fetched_at": "2026-12-28T17:04:17.786Z",
   "source": "OSV API v1 (package name query, no version)",
   "note": "Community packages are third-party DSH plugins/ecosystem tools; official packages are @deepseek-ai/dsh-* packages (not third-party plugins).",
   "community": {

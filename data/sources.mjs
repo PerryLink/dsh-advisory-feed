@@ -210,10 +210,10 @@ export const OSV_OFFICIAL_PACKAGES = [
 // ---------------------------------------------------------------------------
 // GitHub Security Advisories (GHSA)
 // ---------------------------------------------------------------------------
-// 16 advisories tied to DSH CVEs / the embedded Node and Electron runtimes, plus 14
+// 17 advisories tied to DSH CVEs / the embedded Node and Electron runtimes, plus 14
 // dependency advisories seeded from #10847, #15548 and #12376.
 export const GHSA_IDS = [
-  // DSH host / runtime CVEs (14 DSH + Node CVE-2026-111497 + Electron CVE-2026-115570)
+  // DSH host / runtime CVEs (15 DSH + Node CVE-2026-111497 + Electron CVE-2026-115570)
   'GHSA-8m2g-8cgm-3vcp', // CVE-2026-82533 (GitHub-reviewed)
   'GHSA-23q9-h232-4q79', // CVE-2026-101078
   'GHSA-m9ww-cpfc-8cf2', // CVE-2026-101102
@@ -228,6 +228,7 @@ export const GHSA_IDS = [
   'GHSA-h3m7-c9pq-7995', // CVE-2026-82033
   'GHSA-57f4-hq9x-xg3f', // CVE-2026-142226
   'GHSA-pcwh-62r9-5qxh', // CVE-2026-150619
+  'GHSA-2cr2-mhc2-cvqc', // CVE-2026-155214 (NVD/VulDB host sandbox-local profile link following)
   'GHSA-9v8h-qqgm-4m35', // CVE-2026-111497 (Node/Brotli)
   'GHSA-jr5w-w6x2-84p9', // CVE-2026-115570 (Electron eMudhra intermediate certificates)
   // Dependency advisories relevant to DSH-pinned versions

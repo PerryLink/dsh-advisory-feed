@@ -48,7 +48,7 @@ test('raw release review captures DSH v0.3.0-rc.3 release, advisories and lockfi
 test('runtime matrix maps DSH Desktop tags to Electron and bundled Node versions', () => {
   const matrix = raw.runtime_matrix
   assert.equal(matrix.tag_min, '0.1.5-alpha.1')
-  assert.equal(matrix.tags.length, 38)
+  assert.equal(matrix.tags.length, 44)
   assert.deepEqual(matrix.errors, [])
   for (const [version, data] of Object.entries({
     '44.0.0': '24.18.1',
@@ -74,7 +74,7 @@ test('runtime matrix maps DSH Desktop tags to Electron and bundled Node versions
   assert.equal(byTag['dsh-v0.3.0-rc.3'].node_version, '24.22.3')
   assert.deepEqual(
     matrix.tags.filter((t) => t.electron_version === '44.11.5').map((t) => t.dsh_version),
-    ['0.2.3-alpha.2', '0.2.3-alpha.3', '0.2.3-alpha.4', '0.3.0-alpha.1', '0.3.0-rc.1', '0.3.0-rc.2', '0.3.0-rc.3'],
+    ['0.2.3-alpha.2', '0.2.3-alpha.3', '0.2.3-alpha.4', '0.3.0-alpha.1', '0.3.0-rc.1', '0.3.0-rc.2', '0.3.0-rc.3', '0.3.0-rc.4', '0.3.0-rc.5', '0.4.0-alpha.1', '0.4.0-alpha.2', '0.4.0-alpha.3', '0.4.0-rc.1'],
   )
 })
 
@@ -103,10 +103,10 @@ test('feed release_review exposes lockfile matches and runtime verification with
   assert.match(rev.conclusion, /No new plugin-specific or host CVE\/GHSA\/OSV advisory was found/)
   assert.match(rev.release_notes_review, /No CVE, GHSA, vulnerability fix or exploit detail is named/)
   assert.equal(rev.runtime_verification['CVE-2026-115570'].affected_dsh_versions.length, 31)
-  assert.equal(rev.runtime_verification['CVE-2026-115570'].fixed_dsh_versions.length, 7)
+  assert.equal(rev.runtime_verification['CVE-2026-115570'].fixed_dsh_versions.length, 13)
   assert.equal(rev.runtime_verification['CVE-2026-111497'].affected_dsh_versions.at(-1), '0.2.3-alpha.1')
   assert.equal(rev.runtime_verification['CVE-2026-111497'].fixed_dsh_versions[0], '0.2.3-alpha.2')
-  assert.equal(rr.runtime_matrix.desktop_tags_checked, 38)
+  assert.equal(rr.runtime_matrix.desktop_tags_checked, 44)
   assert.match(rr.runtime_matrix.note, /Shipped DSH Desktop binaries were not inspected/)
 })
 

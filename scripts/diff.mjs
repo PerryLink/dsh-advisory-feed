@@ -112,7 +112,7 @@ function readJson(path) {
 }
 
 function gitShowFeed(ref) {
-  const r = spawnSync('git', ['show', `${ref}:advisories.json`], { encoding: 'utf8', maxBuffer: 32 * 1024 * 1024 })
+  const r = spawnSync('git', ['show', `${ref}:advisories.json`], { encoding: 'utf8', maxBuffer: 32 * 1024 * 1024, windowsHide: true })
   if (r.status !== 0) return null
   try {
     return JSON.parse(r.stdout)
